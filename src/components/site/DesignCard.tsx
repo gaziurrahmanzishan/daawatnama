@@ -20,7 +20,7 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
           <HeroFrame design={design} />
           <div className="absolute inset-x-0 bottom-8 text-center">
             <p className={`text-[10px] uppercase ${bn ? "" : "tracking-[0.3em]"}`} style={{ color: c.muted }}>{bn ? "সাদর আমন্ত্রণ" : "You're invited"}</p>
-            <p className="mt-2 text-3xl" style={{ fontFamily: bn ? design.fonts.bnDisplay : design.fonts.script, color: c.accent }}>
+            <p className="mt-2 px-3 text-[1.65rem] leading-tight" style={{ fontFamily: bn ? design.fonts.bnDisplay : design.fonts.script, color: c.accent }}>
               {single ? (bn ? "আয়েশা" : "Ayesha") : bn ? "আরিয়ান ও মেহরিন" : "Ariyan & Mehrin"}
             </p>
             <Divider design={design} className="!h-6 !w-40" />
@@ -32,12 +32,12 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
       </Link>
       <div className="mt-3 flex items-start justify-between gap-2 px-1">
         <div>
-          <p className="text-lg font-semibold">{t(design.name, lang)}</p>
-          <p className="text-sm text-ink-soft">{t(design.tagline, lang)}</p>
+          <h3 className="t-h3">{t(design.name, lang)}</h3>
+          <p className="t-small">{t(design.tagline, lang)}</p>
           <p className="mt-1 text-xs text-ink-soft">{design.occasions.slice(0, 3).map((o) => t(OCCASIONS.find((x) => x.id === o)!.label, lang)).join(" · ")}</p>
         </div>
         <div className="text-right">
-          <p className="font-semibold text-sindoor">৳{num(design.price, lang)}</p>
+          <p className="t-num text-lg text-sindoor">৳{num(design.price, lang)}</p>
           <Link href={`/start?design=${design.id}`} className="mt-1 inline-flex btn btn-primary px-3 py-1.5 text-xs">{bn ? "এটা দিয়ে বানান" : "Use this"}</Link>
         </div>
       </div>

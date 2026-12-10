@@ -4,7 +4,7 @@ import { EXTRA_DESIGNS } from "./catalog";
 export type Tier = "classic" | "standard" | "premium";
 
 export const TIERS: { id: Tier; name: BiText; blurb: BiText }[] = [
-  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, blurb: { bn: "রাজকীয় ৩ডি দৃশ্য, সেলাই করা সোনালি লেখা, সবচেয়ে জমকালো", en: "Royal 3D scenes, gold-stitched lettering, the most lavish" } },
+  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, blurb: { bn: "রাজকীয় ৩ডি দৃশ্য আর জরির কারুকাজ, সবচেয়ে জমকালো", en: "Royal 3D scenes and gold zari detail, the most lavish" } },
   { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, blurb: { bn: "দেশি কারুকাজ আর ফুলের থিম, গল্প ও গ্যালারিসহ", en: "Bangladeshi craft and floral themes, with story and gallery" } },
   { id: "classic", name: { bn: "ক্লাসিক", en: "Classic" }, blurb: { bn: "সহজ, সুন্দর আর সাশ্রয়ী", en: "Simple, lovely and affordable" } },
 ];

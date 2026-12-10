@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { DESIGNS, TIER_PRICE, type Tier } from "@/designs/registry";
@@ -7,24 +8,34 @@ import { siteLang } from "@/lib/site-lang";
 
 export const metadata = { title: "Pricing" };
 
-const TIERS: { id: Tier; name: { bn: string; en: string }; perks: { bn: string; en: string }[] }[] = [
-  { id: "classic", name: { bn: "ক্লাসিক", en: "Classic" }, perks: [
-    { bn: "সব মূল ফিচার", en: "All core features" },
-    { bn: "৩০০টি ব্যক্তিগত অতিথি লিংক", en: "300 personal guest links" },
-    { bn: "RSVP, শুভকামনা, ম্যাপ, কাউন্টডাউন", en: "RSVP, wishes, map, countdown" },
+// Every feature is in every package; packages differ only in how rich the design is.
+const TIERS: { id: Tier; name: { bn: string; en: string }; pitch: { bn: string; en: string }; perks: { bn: string; en: string }[] }[] = [
+  { id: "classic", name: { bn: "ক্লাসিক", en: "Classic" }, pitch: { bn: "ছোট আয়োজন, ঘরোয়া দাওয়াত", en: "For intimate, homely events" }, perks: [
+    { bn: "সহজ, পরিচ্ছন্ন আর মিষ্টি ডিজাইন", en: "Simple, clean and charming designs" },
+    { bn: "কাগজ, ঘুড়ি, চা-বাগান, নৌকার মতো হালকা থিম", en: "Light themes: paper, kites, tea gardens, boats" },
+    { bn: "সব ফিচার: নামে নামে লিংক, RSVP, শুভকামনা", en: "Every feature: named links, RSVP, wishes" },
   ] },
-  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, perks: [
-    { bn: "ক্লাসিকের সবকিছু", en: "Everything in Classic" },
-    { bn: "গ্যালারি ও আমাদের গল্প", en: "Photo gallery & love story" },
-    { bn: "ব্যাকগ্রাউন্ড মিউজিক", en: "Background music" },
-    { bn: "৫টি AI কভার আর্ট", en: "5 AI cover artworks" },
+  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, pitch: { bn: "সবচেয়ে বেশি পছন্দের", en: "Most loved" }, perks: [
+    { bn: "নকশি কাঁথা, শাপলা, আলপনা, মেহেদির কারুকাজ", en: "Nakshi kantha, shapla, alpona and mehedi craft" },
+    { bn: "ফুল আর রঙে ভরা, উৎসবের আমেজ", en: "Full of flowers, colour and festivity" },
+    { bn: "সব ফিচার: নামে নামে লিংক, RSVP, শুভকামনা", en: "Every feature: named links, RSVP, wishes" },
   ] },
-  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, perks: [
-    { bn: "স্ট্যান্ডার্ডের সবকিছু", en: "Everything in Standard" },
-    { bn: "রাজকীয় প্রিমিয়াম ডিজাইন", en: "Royal premium designs" },
-    { bn: "২০টি AI কভার আর্ট", en: "20 AI cover artworks" },
-    { bn: "নিজের পছন্দের লিংক নাম অগ্রাধিকার", en: "Priority custom link name" },
+  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, pitch: { bn: "সবচেয়ে জমকালো আয়োজনের জন্য", en: "For the grandest celebrations" }, perks: [
+    { bn: "জামদানি, বেনারসি, রাজমহলের রাজকীয় ডিজাইন", en: "Royal jamdani, benarosi and palace designs" },
+    { bn: "রাজকীয় ৩ডি খোলার দৃশ্য আর জরির কারুকাজ", en: "Royal 3D openings and gold zari detail" },
+    { bn: "সব ফিচার: নামে নামে লিংক, RSVP, শুভকামনা", en: "Every feature: named links, RSVP, wishes" },
   ] },
+];
+
+const ALL = [
+  { bn: "৩০০ জন পর্যন্ত অতিথির নামে আলাদা লিংক", en: "Up to 300 personal guest links" },
+  { bn: "পরিবার ও দল ধরে আলাদা অনুষ্ঠান দেখানো", en: "Show different events to different groups" },
+  { bn: "প্রতিটি অনুষ্ঠানের RSVP ও প্লেটের হিসাব", en: "RSVP and plate count for every event" },
+  { bn: "শুভকামনার দেয়াল, আপনার অনুমোদনসহ", en: "Wishes wall with your approval" },
+  { bn: "পথনির্দেশ বাটন ও ক্যালেন্ডারে যোগ করা", en: "Directions button and add to calendar" },
+  { bn: "আমাদের গল্প, গ্যালারি, ড্রেস কোড, গান", en: "Story, gallery, dress code, music" },
+  { bn: "বাংলা, ইংরেজি বা দুই ভাষায় দাওয়াত", en: "Bangla, English or both" },
+  { bn: "প্রকাশের পরেও যতবার খুশি বদলানো", en: "Edit as often as you like, even after publishing" },
 ];
 
 export default async function Pricing() {
@@ -33,24 +44,49 @@ export default async function Pricing() {
   return (
     <>
       <SiteHeader lang={lang} />
-      <main className="mx-auto max-w-6xl px-5 py-12">
-        <h1 className="text-center text-5xl" style={{ fontFamily: "var(--font-brand)" }}>{bn ? "সহজ মূল্য" : "Simple pricing"}</h1>
-        <p className="mt-2 text-center text-ink-soft">{bn ? "বানানো ও প্রিভিউ সম্পূর্ণ ফ্রি। শুধু প্রকাশের সময় একবার পেমেন্ট।" : "Building and previewing is free. Pay once when you publish."}</p>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {TIERS.map((tier) => (
-            <div key={tier.id} className={`rounded-[32px] border p-8 ${tier.id === "standard" ? "border-sindoor bg-white shadow-xl" : "border-ink/10 bg-white/60"}`}>
-              <p className="text-lg font-semibold">{t(tier.name, lang)}</p>
-              <p className="mt-2 text-5xl font-semibold" style={{ fontFamily: "var(--font-brand)" }}>৳{num(TIER_PRICE[tier.id], lang)}</p>
-              <p className="text-sm text-ink-soft">{bn ? "প্রতি দাওয়াত, একবার" : "per invitation, once"}</p>
-              <ul className="mt-6 space-y-2">
-                {tier.perks.map((p, i) => <li key={i}>✓ {t(p, lang)}</li>)}
-              </ul>
-              <p className="mt-6 text-sm text-ink-soft">{bn ? "ডিজাইন: " : "Designs: "}{DESIGNS.filter((d) => d.tier === tier.id).map((d) => t(d.name, lang)).join(", ")}</p>
-              <Link href="/designs" className="mt-6 block btn btn-dark py-3 text-center text-paper hover:bg-sindoor">{bn ? "শুরু করুন" : "Get started"}</Link>
-            </div>
-          ))}
+      <main className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+        <div className="section-head t-center">
+          <p className="t-eyebrow centered">{bn ? "মূল্য" : "Pricing"}</p>
+          <h1 className="t-h1">{bn ? "একবারই পেমেন্ট, সারাজীবনের স্মৃতি" : "Pay once, keep it forever"}</h1>
+          <p className="t-lead">{bn ? "বানানো ও প্রিভিউ সম্পূর্ণ ফ্রি। পছন্দ হলে প্রকাশের সময় একবার পেমেন্ট, কোনো সাবস্ক্রিপশন নেই।" : "Building and previewing are free. Pay once when you publish. No subscription."}</p>
         </div>
-        <p className="mt-10 text-center text-sm text-ink-soft">{bn ? "নিজের মতো কাস্টম ডিজাইন লাগলে যোগাযোগ করুন, আলাদা দাম জানানো হবে।" : "Need a fully custom design? Contact us for a quote."}</p>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {TIERS.map((tier) => {
+            const hot = tier.id === "standard";
+            const names = DESIGNS.filter((d) => d.tier === tier.id);
+            return (
+              <div key={tier.id} className={`relative flex flex-col rounded-[32px] border p-8 ${hot ? "border-sindoor bg-white shadow-xl" : "border-ink/10 bg-white/70"}`}>
+                {hot && <span className="absolute -top-3 left-8 rounded-full bg-sindoor px-3 py-1 text-xs font-bold text-paper">{bn ? "সবচেয়ে জনপ্রিয়" : "Most popular"}</span>}
+                <h2 className="t-h3">{t(tier.name, lang)}</h2>
+                <p className="t-small">{t(tier.pitch, lang)}</p>
+                <p className="t-num mt-5 text-5xl">৳{num(TIER_PRICE[tier.id], lang)}</p>
+                <p className="t-small">{bn ? "প্রতি দাওয়াত, একবারই" : "per invitation, once"}</p>
+                <ul className="mt-6 space-y-3">
+                  {tier.perks.map((p, i) => (
+                    <li key={i} className="flex gap-2.5"><Icon name="tick" className="mt-0.5 h-5 w-5 shrink-0 text-leaf" /><span>{t(p, lang)}</span></li>
+                  ))}
+                </ul>
+                <p className="t-small mt-6 border-t border-ink/10 pt-4">
+                  <b className="text-ink">{bn ? `${num(names.length, lang)}টি ডিজাইন: ` : `${names.length} designs: `}</b>
+                  {names.map((d) => t(d.name, lang)).join(", ")}
+                </p>
+                <Link href={`/designs#${tier.id}`} className={`btn mt-auto w-full py-3 ${hot ? "btn-primary" : "btn-dark"}`} style={{ marginTop: "1.75rem" }}>
+                  {bn ? `${t(tier.name, lang)} ডিজাইনগুলো দেখুন` : `See ${t(tier.name, lang)} designs`}
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+
+        <section className="card mt-14 p-8 md:p-10">
+          <h2 className="t-h2 text-center">{bn ? "সব প্যাকেজেই যা যা পাচ্ছেন" : "Included in every package"}</h2>
+          <ul className="mx-auto mt-8 grid max-w-4xl gap-x-10 gap-y-3 sm:grid-cols-2">
+            {ALL.map((a, i) => (
+              <li key={i} className="flex gap-2.5"><Icon name="tick" className="mt-0.5 h-5 w-5 shrink-0 text-sindoor" /><span>{t(a, lang)}</span></li>
+            ))}
+          </ul>
+        </section>
+        <p className="t-small mt-10 text-center">{bn ? "একদম নিজের মতো কাস্টম ডিজাইন চান? হোয়াটসঅ্যাপে লিখুন, দাম জানিয়ে দেব।" : "Want a fully custom design? Message us on WhatsApp for a quote."}</p>
       </main>
       <SiteFooter lang={lang} />
     </>

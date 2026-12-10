@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
+import { siteLang } from "@/lib/site-lang";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -12,9 +13,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og-default.jpg"] },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const lang = await siteLang();
   return (
-    <html lang="bn" className={`${fontVariables} h-full antialiased`}>
+    <html lang={lang} className={`${fontVariables} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );

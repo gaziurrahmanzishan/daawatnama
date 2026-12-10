@@ -11,7 +11,7 @@ export default async function SiteHeader({ lang }: { lang: Lang }) {
     <header className="sticky top-0 z-30 border-b border-ink/10 bg-paper/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Link href="/"><Logo /></Link>
-        <nav className="hidden items-center gap-6 text-sm md:flex">
+        <nav className="hidden items-center gap-7 text-[0.95rem] md:flex">
           <Link href="/designs" className="hover:text-sindoor">{bn ? "ডিজাইন" : "Designs"}</Link>
           <Link href="/#features" className="hover:text-sindoor">{bn ? "ফিচার" : "Features"}</Link>
           <Link href="/pricing" className="hover:text-sindoor">{bn ? "মূল্য" : "Pricing"}</Link>
@@ -20,7 +20,7 @@ export default async function SiteHeader({ lang }: { lang: Lang }) {
         <div className="flex items-center gap-2">
           <LangToggle lang={lang} />
           <Link href={user ? "/dashboard" : "/login"} className="btn btn-dark px-4 py-2 text-sm text-paper hover:bg-sindoor">
-            {user ? (bn ? "ড্যাশবোর্ড" : "Dashboard") : bn ? "শুরু করুন" : "Get started"}
+            {user ? (bn ? "আমার দাওয়াত" : "My invitations") : bn ? "দাওয়াত বানান" : "Get started"}
           </Link>
         </div>
       </div>

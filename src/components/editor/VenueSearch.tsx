@@ -20,7 +20,7 @@ export default function VenueSearch({ lang, onPick }: { lang: Lang; onPick: (r: 
   }, [q]);
   return (
     <div className="relative">
-      <Label hint="OpenStreetMap">{bn ? "ভেন্যু খুঁজুন (ম্যাপে বসাতে)" : "Search venue (for the map)"}</Label>
+      <Label hint="OpenStreetMap">{bn ? "ভেন্যু খুঁজুন (পথনির্দেশ বাটনের জন্য)" : "Search venue (for the directions button)"}</Label>
       <input className={inputCls} value={q} onChange={(e) => setQ(e.target.value)} placeholder={bn ? "যেমন: Bashundhara Convention" : "e.g. Bashundhara Convention"} onFocus={() => setOpen(true)} />
       {open && results.length > 0 && (
         <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-xl border border-ink/10 bg-white shadow-lg">

@@ -12,7 +12,7 @@ export default async function NewInvitation({ searchParams }: PageProps<"/dashbo
   const chosen = typeof design === "string" ? design : DESIGNS[0].id;
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
-      <h1 className="text-4xl" style={{ fontFamily: "var(--font-brand)" }}>{bn ? "নতুন দাওয়াত" : "New invitation"}</h1>
+      <h1 className="t-h1">{bn ? "নতুন দাওয়াত" : "New invitation"}</h1>
       <form action={createInvitation} className="mt-8 space-y-8">
         <fieldset>
           <legend className="font-semibold">{bn ? "১. কোন অনুষ্ঠান?" : "1. What's the occasion?"}</legend>

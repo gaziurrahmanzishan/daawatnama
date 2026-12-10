@@ -18,9 +18,12 @@ export default async function DesignsPage({ searchParams }: PageProps<"/designs"
     <>
       <SiteHeader lang={lang} />
       <main className="mx-auto max-w-6xl px-5 py-12">
-        <h1 className="text-5xl" style={{ fontFamily: "var(--font-brand)" }}>{bn ? "ডিজাইন" : "Designs"}</h1>
-        <p className="mt-2 text-ink-soft">{bn ? "যেকোনো ডিজাইনে ক্লিক করে পুরো ডেমো দেখুন।" : "Click any design to open its full demo."}</p>
-        <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto">
+        <div className="section-head">
+          <p className="t-eyebrow">{bn ? `${num(DESIGNS.length, lang)}টি নিজস্ব ডিজাইন` : `${DESIGNS.length} original designs`}</p>
+          <h1 className="t-h1">{bn ? "আপনার অনুষ্ঠানের ডিজাইন বাছুন" : "Choose a design for your day"}</h1>
+          <p className="t-lead">{bn ? "যেকোনো ডিজাইনে চাপ দিলে পুরো নমুনা খুলবে, ঠিক যেভাবে অতিথিরা দেখবেন। পছন্দ হলে “এটা দিয়ে বানান”।" : "Tap any design to open the full sample, exactly as your guests will see it. Love it? Hit “Use this”."}</p>
+        </div>
+        <div className="no-scrollbar mt-8 flex gap-2 overflow-x-auto">
           <Link href="/designs" className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm ${!occasion ? "border-ink bg-ink text-paper" : "border-ink/15"}`}>{bn ? "সব" : "All"}</Link>
           {OCCASIONS.map((o) => (
             <Link key={o.id} href={`/designs?occasion=${o.id}`} className={`whitespace-nowrap rounded-full border px-4 py-1.5 text-sm ${occasion === o.id ? "border-ink bg-ink text-paper" : "border-ink/15"}`}>
@@ -42,11 +45,11 @@ export default async function DesignsPage({ searchParams }: PageProps<"/designs"
             <section key={tr.id} id={tr.id} className="mt-14 scroll-mt-24">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink/10 pb-4">
                 <div>
-                  <h2 className="text-3xl" style={{ fontFamily: "var(--font-brand)" }}>{t(tr.name, lang)}</h2>
-                  <p className="mt-1 text-sm text-ink-soft">{t(tr.blurb, lang)}</p>
+                  <h2 className="t-h2">{t(tr.name, lang)}</h2>
+                  <p className="t-body mt-1">{t(tr.blurb, lang)}</p>
                 </div>
                 <p className="text-right">
-                  <span className="text-2xl font-semibold text-sindoor">৳{num(TIER_PRICE[tr.id], lang)}</span>
+                  <span className="t-num text-3xl text-sindoor">৳{num(TIER_PRICE[tr.id], lang)}</span>
                   <span className="block text-xs text-ink-soft">{bn ? `${num(items.length, lang)}টি ডিজাইন · একবারই পেমেন্ট` : `${items.length} designs · pay once`}</span>
                 </p>
               </div>

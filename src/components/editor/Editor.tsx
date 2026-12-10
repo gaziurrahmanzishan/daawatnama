@@ -318,7 +318,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
             <button type="button" className="btn btn-ghost px-4 py-2 text-sm" onClick={() => set("heroImage", d.art)}>{L("ডিজাইনের ছবি", "Design's art")}</button>
             <button type="button" className="btn btn-ghost px-4 py-2 text-sm" onClick={() => set("heroImage", undefined)}>{L("ছবি ছাড়া", "No image")}</button>
           </div>
-          <AiArt lang={lang} onDone={(u) => set("heroImage", u)} />
+          {process.env.NEXT_PUBLIC_AI_ART === "1" && <AiArt lang={lang} onDone={(u) => set("heroImage", u)} />}
         </div></Panel>
           <Panel label={L("খোলার অ্যানিমেশন ও রং", "Opening & colour")}><div className="space-y-5">
           <div>

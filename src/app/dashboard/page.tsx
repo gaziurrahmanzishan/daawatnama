@@ -17,14 +17,18 @@ export default async function Dashboard() {
   const list = (data ?? []) as Invitation[];
   return (
     <main className="mx-auto max-w-6xl px-5 py-10">
-      <div className="flex items-center justify-between">
-        <h1 className="text-4xl" style={{ fontFamily: "var(--font-brand)" }}>{bn ? "আমার দাওয়াত" : "My invitations"}</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="t-h1">{bn ? "আমার দাওয়াত" : "My invitations"}</h1>
+          <p className="t-body mt-1">{bn ? "খসড়া সাজান, অতিথি যোগ করুন, উত্তরগুলো দেখুন।" : "Finish drafts, add guests and follow the replies."}</p>
+        </div>
         <Link href="/designs" className="btn btn-primary px-5 py-2.5 text-paper">+ {bn ? "নতুন দাওয়াত" : "New invitation"}</Link>
       </div>
       {list.length === 0 ? (
         <div className="mt-10 rounded-3xl border border-dashed border-ink/20 p-12 text-center">
-          <p className="text-lg">{bn ? "এখনো কোনো দাওয়াত বানাননি।" : "No invitations yet."}</p>
-          <Link href="/designs" className="mt-4 inline-block btn btn-dark px-5 py-2.5 text-paper">{bn ? "প্রথমটা বানান" : "Create your first"}</Link>
+          <h2 className="t-h3">{bn ? "এখনো কোনো দাওয়াত বানানো হয়নি" : "No invitations yet"}</h2>
+          <p className="t-body mx-auto mt-2 max-w-md">{bn ? "একটা ডিজাইন বেছে নিন, নাম আর তারিখ লিখুন। দশ মিনিটেই আপনার প্রথম দাওয়াত তৈরি হয়ে যাবে।" : "Pick a design and add your names and date. Your first invitation takes about ten minutes."}</p>
+          <Link href="/designs" className="mt-6 inline-flex btn btn-primary px-6 py-3">{bn ? "প্রথম দাওয়াত বানান" : "Create your first"}</Link>
         </div>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -36,7 +40,7 @@ export default async function Dashboard() {
               {inv.status !== "published" && !(inv as Invitation & { paid?: boolean }).paid && <DeleteDraft id={inv.id} bn={bn} />}
               <Link href={`/dashboard/${inv.id}`} className="group block">
                 <div className="flex h-28 items-end p-5" style={{ background: d.colors.bg, color: d.colors.accent }}>
-                  <span className="text-3xl" style={{ fontFamily: bn ? d.fonts.bnDisplay : d.fonts.script }}>{inviteTitle(inv, lang)}</span>
+                  <span className="line-clamp-1 text-3xl" style={{ fontFamily: bn ? d.fonts.bnDisplay : d.fonts.script }}>{inviteTitle(inv, lang)}</span>
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between text-sm">
