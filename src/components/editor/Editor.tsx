@@ -48,7 +48,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
       const { error } = await createClient().from("invitations").update({ data, design, slug: cleanSlug }).eq("id", initial.id);
       if (error) {
         setSave("error");
-        setSaveErr(error.code === "23505" ? L("এই লিংক নামটা আগেই নেওয়া হয়েছে", "That link name is taken") : error.message.includes("slug") ? L("লিংক নাম শুধু ইংরেজি অক্ষর, সংখ্যা ও - (৩-৪০ অক্ষর)", "Link name: a-z, 0-9 and - (3-40 chars)") : error.message);
+        setSaveErr(error.code === "23505" ? L("এই লিংক নামটা আগেই নেওয়া হয়েছে", "That link name is taken") : error.message.includes("upgrade_required") ? L("পেমেন্ট হয়ে গেছে, তাই এর চেয়ে দামি ডিজাইনে যেতে হলে বাকি টাকা দিতে হবে। আমাদের WhatsApp-এ জানান।", "This invitation is paid, so moving to a pricier design needs the difference paid. Message us on WhatsApp.") : error.message.includes("slug") ? L("লিংক নাম শুধু ইংরেজি অক্ষর, সংখ্যা ও - (৩-৪০ অক্ষর)", "Link name: a-z, 0-9 and - (3-40 chars)") : error.message);
       } else { setSave("saved"); setSaveErr(""); }
     }, 900);
     return () => clearTimeout(h);

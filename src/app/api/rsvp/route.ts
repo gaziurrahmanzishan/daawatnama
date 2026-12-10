@@ -1,6 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { notifyRsvp } from "@/lib/email/notify";
 import { z } from "zod";
+import { clientIp, rateLimited, tooMany } from "@/lib/rate-limit";
 import { createPublicClient } from "@/lib/supabase/server";
 
 const Body = z.object({
@@ -14,6 +15,7 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  if (rateLimited(`rsvp:${clientIp(req)}`, 20, 10 * 60_000)) return tooMany();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const b = parsed.data;
@@ -26,8 +28,13 @@ export async function POST(req: Request) {
     let { error } = await sb.rpc("submit_rsvp", b.side ? { ...args, p_side: b.side } : args);
     // Older database without the p_side parameter: save the answer without the side.
     if (error && b.side && /p_side|function/i.test(error.message)) ({ error } = await sb.rpc("submit_rsvp", args));
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: publicError(error.message) }, { status: /slow_down|limit_reached/.test(error.message) ? 429 : 400 });
   }
   after(() => notifyRsvp(b.invitationId, b.name, b.answers, b.note || undefined));
   return NextResponse.json({ ok: true });
+}
+
+/** Pass on only the known reasons, never raw database messages. */
+function publicError(msg: string) {
+  return msg.match(/not_found|rsvp_closed|bad_event|slow_down|limit_reached/)?.[0] ?? "failed";
 }
