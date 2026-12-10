@@ -67,3 +67,9 @@ body {
 
 .wish-track { scrollbar-width: none; }
 .wish-track::-webkit-scrollbar { display: none; }
+
+/* Dove flap: two pre-lit frames (wings up / wings down) swapped quickly. */
+@keyframes dove-flap-a { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+@keyframes dove-flap-b { 0%,49% { opacity: 0; } 50%,100% { opacity: 1; } }
+.dove-a { animation: dove-flap-a .32s infinite; }
+.dove-b { animation: dove-flap-b .32s infinite; }

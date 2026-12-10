@@ -67,3 +67,33 @@ export function RopeAndBead({ rope, bead, target, steps, onStep }: {
     </>
   );
 }
+
+const FLOCK = [
+  { x: -38, y: -118, s: 0.95, d: 0, t: 2.6 },
+  { x: 34, y: -125, s: 0.8, d: 0.12, t: 2.8 },
+  { x: -12, y: -130, s: 0.7, d: 0.25, t: 2.5 },
+  { x: 46, y: -105, s: 1.05, d: 0.35, t: 2.9 },
+  { x: -48, y: -100, s: 0.75, d: 0.45, t: 2.7 },
+  { x: 18, y: -122, s: 0.6, d: 0.55, t: 2.4 },
+];
+
+/** White doves that burst out from behind the box and fly up and away, flapping. */
+export function Doves({ up, down, play }: { up: string; down: string; play: boolean }) {
+  if (!play) return null;
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-40 overflow-hidden">
+      {FLOCK.map((b, i) => (
+        <motion.div key={i} className="absolute top-[50%] w-[40vw] max-w-[210px]"
+          style={{ aspectRatio: "1", left: "calc(50% - min(20vw, 105px))", marginTop: "calc(-1 * min(20vw, 105px))", filter: "drop-shadow(0 10px 14px rgba(0,0,0,.35))" }}
+          initial={{ x: "0vw", y: "0vh", scale: 0.45 * b.s, opacity: 0 }}
+          animate={{ x: `${b.x}vw`, y: `${b.y}vh`, scale: b.s, opacity: [0, 1, 1, 1] }}
+          transition={{ duration: b.t + 0.8, delay: b.d, ease: [0.25, 0.05, 0.45, 1] }}>
+          <div className="relative h-full w-full" style={{ transform: b.x < 0 ? "scaleX(-1)" : undefined }}>
+            <img src={up} alt="" className="dove-a absolute inset-0 h-full w-full" style={{ animationDelay: `${-i * 0.07}s` }} />
+            <img src={down} alt="" className="dove-b absolute inset-0 h-full w-full" style={{ animationDelay: `${-i * 0.07}s` }} />
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  );
+}

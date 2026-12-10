@@ -113,6 +113,7 @@ export const DESIGNS: Design[] = [
       stage: "/art/jamdani/stage2.webp", card: "/art/jamdani/card.webp", curtain: "/art/jamdani/curtain.webp",
       chandelier: { off: "/art/jamdani/chandelier-off.webp", on: "/art/jamdani/chandelier-on.webp" },
       border: "/art/jamdani/border.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
+      doves: { up: "/art/jamdani/dove-up.webp", down: "/art/jamdani/dove-down.webp" },
     },
   },
   {

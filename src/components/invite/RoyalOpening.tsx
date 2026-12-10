@@ -1,5 +1,6 @@
 "use client";
 
+import { Doves } from "./SceneLayers";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Design } from "@/designs/registry";
@@ -22,6 +23,8 @@ export type Layers = {
   coverAspect?: number;
   /** Where an empty locket sits on the cover (fractions of the cover), to engrave the monogram. */
   locket?: { x: number; y: number; w: number };
+  /** Dove flap frames (wings up / wings down) for a flock that flies out on tap. */
+  doves?: { up: string; down: string };
 };
 
 type Props = {
@@ -205,6 +208,7 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
           </motion.p>
         </div>
       )}
+      {layers.doves && <Doves up={layers.doves.up} down={layers.doves.down} play={stage >= 1} />}
     </motion.div>
   );
 }
