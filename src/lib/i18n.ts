@@ -98,7 +98,7 @@ export const UI = {
   forEvents: { bn: "আপনার জন্য অনুষ্ঠান", en: "Your celebrations" },
   and: { bn: "ও", en: "&" },
   error: { bn: "কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।", en: "Something went wrong, please try again." },
-  saveTheDate: { bn: "তারিখটা মনে রাখুন", en: "Save the date" },
+  saveTheDate: { bn: "শুভ দিনটি", en: "Save the date" },
   tapToReveal: { bn: "ছুঁয়ে দিন, তারিখ দেখুন", en: "Tap to reveal the date" },
   schedule: { bn: "দিনের সময়সূচি", en: "The day's timeline" },
   dressPalette: { bn: "পোশাকের রং", en: "Dress code" },

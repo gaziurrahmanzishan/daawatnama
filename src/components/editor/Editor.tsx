@@ -144,7 +144,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
                 <VenueSearch lang={lang} onPick={(v) => updateEvent(e.id, { venueName: { bn: e.venueName.bn || v.name, en: v.name }, address: { bn: e.address.bn || v.address, en: v.address }, lat: v.lat, lng: v.lng })} />
                 <BiField label={L("ভেন্যুর নাম", "Venue name")} value={e.venueName} onChange={(v) => updateEvent(e.id, { venueName: v })} />
                 <BiField label={L("ঠিকানা", "Address")} value={e.address} onChange={(v) => updateEvent(e.id, { address: v })} />
-                {e.lat && <p className="text-xs text-leaf">📍 {L("ম্যাপে লোকেশন বসানো হয়েছে", "Map pin set")} ({e.lat.toFixed(4)}, {e.lng?.toFixed(4)}) <button type="button" className="ml-2 text-red-600" onClick={() => updateEvent(e.id, { lat: undefined, lng: undefined })}>{L("সরান", "clear")}</button></p>}
+                {e.lat && <p className="text-xs text-leaf">📍 {L("ডিরেকশন বাটনের লোকেশন বসানো হয়েছে", "Location set for the directions button")} ({e.lat.toFixed(4)}, {e.lng?.toFixed(4)}) <button type="button" className="ml-2 text-red-600" onClick={() => updateEvent(e.id, { lat: undefined, lng: undefined })}>{L("সরান", "clear")}</button></p>}
                 <BiField label={L("পোশাক (ঐচ্ছিক)", "Dress code (optional)")} value={e.dressCode ?? emptyBi} onChange={(v) => updateEvent(e.id, { dressCode: v })} />
                 <div>
                   <Label hint={L("৬টা পর্যন্ত", "up to 6")}>{L("পোশাকের রং", "Dress-code colours")}</Label>
@@ -295,7 +295,6 @@ export default function Editor({ initial, lang, welcome }: Props) {
           <Toggle label={L("শুরুতে বিসমিল্লাহ দেখান", "Show Bismillah at the top")} checked={!!data.bismillah} onChange={(v) => set("bismillah", v)} />
           <Toggle label={L("ছুঁয়ে তারিখ দেখার কার্ড (Save the date)", "Tap-to-reveal \"Save the date\" card")} checked={!!data.dateReveal} onChange={(v) => set("dateReveal", v)} />
           <Toggle label={L("পোশাকের রঙের অংশ দেখান", "Show the dress-code palette")} checked={!!data.sections.dressCode} onChange={(v) => set("sections", { ...data.sections, dressCode: v })} />
-          <Toggle label={L("ম্যাপ দেখান", "Show maps")} checked={data.sections.map} onChange={(v) => set("sections", { ...data.sections, map: v })} />
         </div>
       ),
     },

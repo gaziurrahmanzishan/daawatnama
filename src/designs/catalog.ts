@@ -19,7 +19,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "arch",
     art: "/art/jamdani.webp", artFilter: "sepia(.25) saturate(1.1)",
-    skin: {heading: "satin", button: "silk", storyCards: true},
+    skin: {button: "silk", storyCards: true},
   },
   {
     id: "mosleen", family: "jamdani",
@@ -31,7 +31,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "petals",
     art: "/art/jamdani.webp", artFilter: "grayscale(.6) brightness(1.08)",
-    skin: {heading: "satin", button: "silk", storyCards: true},
+    skin: {button: "silk", storyCards: true},
   },
   {
     id: "benarosi", family: "jamdani",
@@ -55,7 +55,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "moon",
     art: "/art/noor.webp", artFilter: "hue-rotate(10deg) saturate(.7) brightness(.95)",
-    skin: {heading: "satin", button: "silk"},
+    skin: {button: "silk"},
   },
   {
     id: "jharbati", family: "jamdani",
@@ -67,7 +67,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "royal",
     art: "/art/jamdani.webp", artFilter: "sepia(.35) saturate(.9)",
-    skin: {heading: "satin", button: "silk", storyCards: true},
+    skin: {button: "silk", storyCards: true},
   },
   {
     id: "panna", family: "noor",
@@ -79,7 +79,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "arch",
     art: "/art/noor.webp", artFilter: "hue-rotate(95deg) saturate(.9)",
-    skin: {heading: "satin", button: "silk"},
+    skin: {button: "silk"},
   },
   {
     id: "nilambori", family: "jamdani",
@@ -91,7 +91,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "royal",
     art: "/art/jamdani.webp", artFilter: "hue-rotate(200deg) saturate(.85)",
-    skin: {heading: "satin", button: "silk", storyCards: true},
+    skin: {button: "silk", storyCards: true},
   },
   {
     id: "sheeshmahal", family: "noor",
@@ -103,7 +103,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-greatvibes)", display: "var(--f-italiana)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "lantern",
     art: "/art/noor.webp", artFilter: "hue-rotate(250deg) saturate(1.1)",
-    skin: {heading: "satin", button: "silk"},
+    skin: {button: "silk"},
   },
   {
     id: "podmo", family: "shapla",
@@ -115,7 +115,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "bloom",
     art: "/art/shapla.webp", artFilter: "hue-rotate(-15deg) saturate(1.1)",
-    skin: {heading: "running", button: "kantha", storyCards: true},
+    skin: {button: "kantha", storyCards: true},
   },
   {
     id: "alpona", family: "nakshi",
@@ -127,7 +127,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-greatvibes)", display: "var(--f-fraunces)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "ink",
     art: "/art/nakshi.webp", artFilter: "sepia(.4) saturate(1.2)",
-    skin: {heading: "running", button: "kantha", storyCards: true, page: "repeating-radial-gradient(circle at 50% 0, rgba(178,69,42,.05) 0 2px, transparent 2px 14px), #f6ece1"},
+    skin: {button: "kantha", storyCards: true, page: "repeating-radial-gradient(circle at 50% 0, rgba(178,69,42,.05) 0 2px, transparent 2px 14px), #f6ece1"},
   },
   {
     id: "terracotta", family: "nakshi",
@@ -139,7 +139,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-fraunces)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "gate",
     art: "/art/nakshi.webp", artFilter: "sepia(.5) saturate(1.3) hue-rotate(-10deg)",
-    skin: {heading: "running", button: "kantha"},
+    skin: {button: "kantha"},
   },
   {
     id: "mehedi", family: "genda",
@@ -163,7 +163,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "petals",
     art: "/art/shapla.webp", artFilter: "hue-rotate(25deg) brightness(1.05)",
-    skin: {heading: "running", button: "kantha", storyCards: true},
+    skin: {button: "kantha", storyCards: true},
   },
   {
     id: "krishnochura", family: "genda",
@@ -175,7 +175,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "petals",
     art: "/art/genda.webp", artFilter: "hue-rotate(-20deg) saturate(1.3)",
-    skin: {heading: "running", button: "kantha", storyCards: true},
+    skin: {button: "kantha", storyCards: true},
   },
   {
     id: "josna", family: "shapla",
@@ -187,7 +187,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "moon",
     art: "/art/shapla.webp", artFilter: "hue-rotate(180deg) saturate(.5) brightness(.85)",
-    skin: {heading: "running", button: "kantha"},
+    skin: {button: "kantha"},
   },
   {
     id: "moyurponkhi", family: "nakshi",
@@ -199,7 +199,7 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)", bnDisplay: "var(--f-un)", bnBody: "var(--f-un)" },
     defaultOpening: "scroll",
     art: "/art/nakshi.webp", artFilter: "hue-rotate(150deg) saturate(.9)",
-    skin: {heading: "running", button: "kantha", storyCards: true},
+    skin: {button: "kantha", storyCards: true},
   },
   {
     id: "rojonigondha", family: "kagoj",

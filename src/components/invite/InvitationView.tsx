@@ -4,17 +4,21 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getDesign } from "@/designs/registry";
-import { Ampersand, Backdrop, Divider, HeroFrame } from "@/designs/ornaments";
-import { Chandelier, SideBorders } from "./SceneLayers";
+import { Backdrop, Divider } from "@/designs/ornaments";
+import { lookFor, patternCss, RADIUS } from "@/designs/looks";
+import { SideBorders } from "./SceneLayers";
+import Hero, { Name } from "./Hero";
+import SectionTitle from "./SectionTitle";
+import Story from "./Story";
 import Stitched from "./Stitched";
-import { formatDate, formatShortDate, formatTime, num, t, UI } from "@/lib/i18n";
+import { formatDate, formatShortDate, num, t, UI } from "@/lib/i18n";
 import type { Invitation, Lang, Viewer } from "@/lib/types";
 import Opening from "./Opening";
 import Countdown from "./Countdown";
 import Events from "./Events";
 import RsvpForm, { type ExistingRsvp } from "./RsvpForm";
 import Wishes from "./Wishes";
-import DateReveal from "./DateReveal";
+import DateReveal, { btn, btnStyle } from "./DateReveal";
 import Schedule from "./Schedule";
 import DressCode from "./DressCode";
 
@@ -52,7 +56,12 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   const themed = { ...design, colors };
   const stitch = !!design.skin?.heading;
   const stitchVariant = design.skin?.heading ?? "satin";
-  const hs = { stitch, bn, thread: colors.accent, outline: colors.accent2, variant: stitchVariant };
+  const look = lookFor(design.id);
+  const radius = RADIUS[look.radius];
+  const pattern = design.layers?.fabric ? undefined : patternCss(look.pattern, colors.line, colors.accent);
+  const st = { design: themed, look, lang };
+  let sectionNo = 0;
+  const next = () => ++sectionNo;
   // Sections printed on an ivory card image need dark ink.
   const onCard = !!design.layers?.card;
   const mAccent = onCard ? "#8a2232" : colors.accent;
@@ -66,6 +75,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     const ids = viewer?.group?.event_ids;
     return ids && ids.length ? d.events.filter((e) => ids.includes(e.id)) : d.events;
   }, [d.events, viewer?.group?.event_ids]);
+  const monogram = single ? initial(t(d.hostA.name, "en")) : `${initial(t(d.hostA.name, "en"))}&${initial(t(d.hostB.name, "en"))}`;
   const firstEvent = [...events].sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0];
 
   // Count the visit once the card is opened.
@@ -104,7 +114,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           title={coupleTitle}
           subtitle={firstEvent ? formatShortDate(firstEvent.date, lang) : t(d.headline, lang)}
           guestName={viewer?.guest?.name ?? viewer?.group?.name}
-          monogram={single ? initial(t(d.hostA.name, "en")) : `${initial(t(d.hostA.name, "en"))}&${initial(t(d.hostB.name, "en"))}`}
+          monogram={monogram}
           heroImage={d.heroImage}
           layers={design.layers}
           onOpen={onOpen}
@@ -132,65 +142,21 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
       {!design.layers?.fabric && !design.skin?.page && <Backdrop design={themed} />}
       {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
 
-      <main className="relative mx-auto max-w-xl px-5 pb-16">
-        {/* HERO */}
-        <section className="relative mx-auto mt-6 min-h-[560px] overflow-hidden rounded-[28px]" style={{ background: colors.surface }}>
-          {(d.heroImage || design.layers?.chandelier) && (
-            <motion.img
-              src={d.heroImage || design.layers?.stage}
-              alt=""
-              onError={(e) => { e.currentTarget.style.display = "none"; }}
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ opacity: design.dark ? 0.55 : 0.9, filter: d.heroImage === design.art ? design.artFilter : undefined }}
-              initial={{ scale: 1.12 }}
-              animate={opened ? { scale: 1 } : {}}
-              transition={{ duration: 3, ease: "easeOut" }}
-            />
-          )}
-          <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${colors.surface}00 0%, ${colors.surface}cc 45%, ${colors.surface}f2 70%)` }} />
-          <HeroFrame design={themed} />
-          {design.layers?.chandelier && <Chandelier off={design.layers.chandelier.off} on={design.layers.chandelier.on} play={opened} delay={preview ? 0.3 : 3.6} />}
-          <div className={`relative flex min-h-[560px] flex-col items-center justify-end px-8 pb-14 text-center ${design.layers?.chandelier ? "pt-72" : "pt-40"}`}>
-            {d.quote && t(d.quote, lang) && (
-              <motion.p {...reveal} className="mb-5 max-w-sm text-sm italic opacity-80">{t(d.quote, lang)}</motion.p>
-            )}
-            <motion.p {...reveal} className="text-xs uppercase tracking-[0.3em]" style={{ color: colors.muted }}>
-              {t(d.headline, lang)}
-            </motion.p>
-            <motion.div {...reveal} className="mt-4 w-full">
-              {stitch ? <Stitched variant={stitchVariant} text={t(d.hostA.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
-                : <h1 className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>{t(d.hostA.name, lang)}</h1>}
-            </motion.div>
-            {!single && (
-              <>
-                <Ampersand design={themed} />
-                <motion.div {...reveal} className=" w-full">
-              {stitch ? <Stitched variant={stitchVariant} text={t(d.hostB.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
-                : <h1 className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>{t(d.hostB.name, lang)}</h1>}
-            </motion.div>
-              </>
-            )}
-            {single && t(d.hostA.parents, lang) && (
-              <p className="mt-2 text-lg" style={{ fontFamily: "var(--f-heading)" }}>{t(d.hostA.parents, lang)}</p>
-            )}
-            {firstEvent && (
-              <motion.p {...reveal} className="mt-6 text-sm tracking-widest" style={{ fontFamily: "var(--f-heading)" }}>
-                {formatDate(firstEvent.date, lang)}
-              </motion.p>
-            )}
-          </div>
-        </section>
+      {pattern && <div aria-hidden className="pointer-events-none absolute inset-0 z-0" style={{ background: pattern, opacity: design.dark ? 0.3 : 0.4 }} />}
+
+      <main className="relative z-[1] mx-auto max-w-xl px-5 pb-16">
+        <Hero design={themed} look={look} d={d} lang={lang} opened={opened} preview={preview} single={single} firstEvent={firstEvent} monogram={monogram} />
 
         {(viewer?.guest || viewer?.group) && (
-          <motion.div {...reveal} className="mt-10 text-center">
-            <p className="text-sm" style={{ color: colors.muted }}>{t(UI.dear, lang)}</p>
-            <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{viewer.guest?.name ?? viewer.group?.name}</p>
+          <motion.div {...reveal} className="mx-auto mt-12 max-w-xs px-6 py-5 text-center" style={{ borderTop: `1px solid ${colors.line}`, borderBottom: `1px solid ${colors.line}` }}>
+            <p className="text-[11px] uppercase tracking-[0.35em]" style={{ color: colors.muted }}>{t(UI.dear, lang)}</p>
+            <p className="mt-1 text-2xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{viewer.guest?.name ?? viewer.group?.name}</p>
             <p className="mt-1 text-sm" style={{ color: colors.muted }}>{t(UI.youAreInvited, lang)}</p>
           </motion.div>
         )}
 
         {/* MESSAGE + PARENTS */}
-        <motion.section {...reveal} className={`mt-12 text-center ${design.layers?.card ? "relative px-10 py-14 sm:px-14" : ""}`}
+        <motion.section {...reveal} className={`mt-16 text-center ${design.layers?.card ? "relative px-10 py-14 sm:px-14" : ""}`}
           style={design.layers?.card ? { background: `url(${design.layers.card}) center/100% 100% no-repeat`, color: "#3a2416", filter: "drop-shadow(0 18px 30px rgba(0,0,0,.35))" } : undefined}>
           {d.bismillah && (
             <div className="mb-8">
@@ -199,14 +165,14 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
             </div>
           )}
           <Divider design={themed} />
-          <p className="mx-auto mt-6 max-w-md text-lg leading-relaxed">{t(d.message, lang)}</p>
+          <p className="mx-auto mt-6 max-w-md text-[1.15rem] leading-relaxed">{t(d.message, lang)}</p>
           {!single && (
-            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            <div className="mt-10 grid grid-cols-2 gap-6">
               {[d.hostA, d.hostB].map((p, i) => (
-                <div key={i}>
-                  {p.photo && <img src={p.photo} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full object-cover" style={{ border: `3px solid ${mAccent}` }} />}
+                <div key={i} className={i ? "border-l pl-4" : "pr-2"} style={{ borderColor: onCard ? "#c9a24a66" : colors.line }}>
+                  {p.photo && <img src={p.photo} alt="" className="mx-auto mb-3 h-24 w-24 rounded-full object-cover" style={{ border: `3px solid ${mAccent}` }} />}
                   <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: mAccent }}>{t(p.name, lang)}</p>
-                  <p className="mt-1 text-sm" style={{ color: mMuted }}>{t(p.parents, lang)}</p>
+                  <p className="mt-1 text-sm leading-snug" style={{ color: mMuted }}>{t(p.parents, lang)}</p>
                 </div>
               ))}
             </div>
@@ -215,9 +181,12 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* SAVE THE DATE */}
         {d.dateReveal && firstEvent && (
-          <motion.section {...reveal} className="mt-16">
-            <DateReveal date={firstEvent.date} lang={lang} design={themed} preview={preview} />
-          </motion.section>
+          <section className="mt-20">
+            <SectionTitle {...st} title={t(UI.saveTheDate, lang)} label={bn ? "তারিখ" : "Save the date"} index={next()} />
+            <div className="mt-8">
+              <DateReveal event={firstEvent} events={events} coupleTitle={coupleTitle} lang={lang} design={themed} look={look} preview={preview} />
+            </div>
+          </section>
         )}
 
         {/* COUNTDOWN */}
@@ -228,73 +197,43 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         )}
 
         {/* EVENTS */}
-        <motion.section {...reveal} className="mt-14">
-          <H2 s={hs} className="text-center text-3xl">{t(viewer?.group ? UI.forEvents : UI.events, lang)}</H2>
-          <Divider design={themed} className="mt-2" />
-          <Events events={events} lang={lang} design={themed} showMap={d.sections.map} coupleTitle={coupleTitle} />
+        <motion.section {...reveal} className="mt-20">
+          <SectionTitle {...st} title={t(viewer?.group ? UI.forEvents : UI.events, lang)} label={bn ? "অনুষ্ঠান" : "The celebrations"} index={next()} />
+          <Events events={events} lang={lang} design={themed} look={look} coupleTitle={coupleTitle} />
         </motion.section>
 
         {/* DAY TIMELINE */}
         {d.sections.schedule && (d.schedule?.length ?? 0) > 0 && (
-          <motion.section {...reveal} className="mt-16">
-            <H2 s={hs} className="text-center text-3xl">{t(UI.schedule, lang)}</H2>
-            {firstEvent && <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(firstEvent.title, lang)} · {formatShortDate(firstEvent.date, lang)}</p>}
-            <Divider design={themed} className="mt-2" />
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={t(UI.schedule, lang)} label={bn ? "সন্ধ্যার আয়োজন" : "How the evening unfolds"} index={next()}
+              sub={firstEvent ? `${t(firstEvent.title, lang)} · ${formatShortDate(firstEvent.date, lang)}` : undefined} />
             <Schedule items={d.schedule!} lang={lang} design={themed} />
           </motion.section>
         )}
 
         {/* DRESS CODE */}
         {d.sections.dressCode && events.some((e) => e.dressColors?.length) && (
-          <motion.section {...reveal} className="mt-16">
-            <H2 s={hs} className="text-center text-3xl">{t(UI.dressPalette, lang)}</H2>
-            <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(UI.dressPaletteSub, lang)}</p>
-            <Divider design={themed} className="mt-2" />
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={t(UI.dressPalette, lang)} label={bn ? "সাজপোশাক" : "What to wear"} sub={t(UI.dressPaletteSub, lang)} index={next()} />
             <DressCode events={events} lang={lang} design={themed} />
           </motion.section>
         )}
 
         {/* STORY */}
         {d.sections.story && d.story.length > 0 && (
-          <motion.section {...reveal} className="mt-16">
-            <H2 s={hs} className="text-center text-3xl">{t(UI.story, lang)}</H2>
-            <Divider design={themed} className="mt-2" />
-{design.skin?.storyCards ? (
-            <ol className="relative mx-4 mt-8 space-y-7">
-              {d.story.map((s, k) => (
-                <motion.li key={s.id} className="story-card relative rounded-2xl px-6 py-5 text-center"
-                  style={{ rotate: k % 2 ? 1.2 : -1.2 }}
-                  initial={{ opacity: 0, y: 28, rotate: k % 2 ? 4 : -4 }} whileInView={{ opacity: 1, y: 0, rotate: k % 2 ? 1.2 : -1.2 }}
-                  viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, ease: "easeOut" }}>
-                  <span className="mx-auto mb-2 inline-block rounded-full px-3 py-0.5 text-xs tracking-widest" style={{ background: colors.accent, color: "#fff8e8" }}>{num(s.year, lang)}</span>
-                  <p className="text-xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{t(s.title, lang)}</p>
-                  <p className="mt-1 text-sm leading-relaxed" style={{ color: colors.muted }}>{t(s.text, lang)}</p>
-                </motion.li>
-              ))}
-            </ol>
-          ) : (
-                        <ol className="relative mt-8 space-y-8 border-l pl-6" style={{ borderColor: colors.line }}>
-              {d.story.map((s) => (
-                <li key={s.id} className="relative">
-                  <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full" style={{ background: colors.accent }} />
-                  <p className="text-xs tracking-widest" style={{ color: colors.accent }}>{num(s.year, lang)}</p>
-                  <p className="text-xl" style={{ fontFamily: "var(--f-heading)" }}>{t(s.title, lang)}</p>
-                  <p className="mt-1" style={{ color: colors.muted }}>{t(s.text, lang)}</p>
-                </li>
-              ))}
-            </ol>
-          )}
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={single ? (bn ? "পথচলার গল্প" : "Little milestones") : t(UI.story, lang)} label={bn ? "গল্প" : "Our story"} index={next()} />
+            <Story items={d.story} design={themed} look={look} lang={lang} />
           </motion.section>
         )}
 
         {/* GALLERY */}
         {d.sections.gallery && d.gallery.length > 0 && (
-          <motion.section {...reveal} className="mt-16">
-            <H2 s={hs} className="text-center text-3xl">{t(UI.gallery, lang)}</H2>
-            <Divider design={themed} className="mt-2" />
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={t(UI.gallery, lang)} label={bn ? "ছবি" : "Moments"} index={next()} />
             <div className="mt-6 columns-2 gap-3">
               {d.gallery.map((src, i) => (
-                <img key={i} src={src} alt="" className="mb-3 w-full rounded-2xl object-cover" loading="lazy" />
+                <img key={i} src={src} alt="" className="mb-3 w-full object-cover" style={{ borderRadius: radius }} loading="lazy" />
               ))}
             </div>
           </motion.section>
@@ -302,12 +241,9 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* RSVP */}
         {d.rsvp.enabled && events.length > 0 && (
-          <motion.section {...reveal} className="mt-16">
-            <H2 s={hs} className="text-center text-3xl">{t(UI.rsvp, lang)}</H2>
-            {d.rsvp.deadline && (
-              <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(UI.rsvpBy, lang)} {formatShortDate(d.rsvp.deadline, lang)}</p>
-            )}
-            <Divider design={themed} className="mt-2" />
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={t(UI.rsvp, lang)} label={bn ? "আসবেন তো?" : "Will you join us"} index={next()}
+              sub={d.rsvp.deadline ? `${t(UI.rsvpBy, lang)} ${formatShortDate(d.rsvp.deadline, lang)}` : undefined} />
             <RsvpForm
               invitationId={invitation.id}
               events={events}
@@ -325,48 +261,59 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* WISHES */}
         {d.wishes.enabled && (
-          <motion.section {...reveal} className="mt-16">
-            <H2 s={hs} className="text-center text-3xl">{t(UI.wishes, lang)}</H2>
-            <Divider design={themed} className="mt-2" />
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={t(UI.wishes, lang)} label={bn ? "দোয়া ও ভালোবাসা" : "Leave a wish"} index={next()} />
             <Wishes invitationId={invitation.id} lang={lang} design={themed} guestCode={viewer?.guest?.code} guestName={viewer?.guest?.name} disabled={preview || isDemo} />
           </motion.section>
         )}
 
         {/* CONTACTS */}
         {d.sections.contacts && d.contacts.length > 0 && (
-          <motion.section {...reveal} className="mt-16 text-center">
-            <H2 s={hs} className="text-3xl">{t(UI.contacts, lang)}</H2>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <motion.section {...reveal} className="mt-20">
+            <SectionTitle {...st} title={t(UI.contacts, lang)} label={bn ? "কোনো প্রশ্ন?" : "Questions?"} index={next()} />
+            <div className="mt-7 grid gap-3">
               {d.contacts.map((c) => (
-                <a key={c.id} href={`tel:${c.phone}`} className="rounded-2xl border px-5 py-3 text-left" style={{ borderColor: colors.line, background: colors.surface }}>
-                  <span className="block text-xs" style={{ color: colors.muted }}>{t(c.label, lang)}</span>
-                  <span className="block">{num(c.phone, lang)}</span>
-                </a>
+                <div key={c.id} className="flex items-center gap-4 px-5 py-4" style={{ background: colors.surface, border: `1px solid ${colors.line}`, borderRadius: radius }}>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ background: `${colors.accent}18`, color: colors.accent }}>
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+                  </span>
+                  <div className="min-w-0 flex-1 text-left">
+                    <p className="text-sm" style={{ fontFamily: "var(--f-heading)", color: colors.ink }}>{t(c.label, lang)}</p>
+                    <p className="text-xs tabular-nums" style={{ color: colors.muted }}>{num(c.phone, lang)}</p>
+                  </div>
+                  <a href={`tel:${c.phone}`} className={btn(themed, false)} style={{ ...btnStyle(themed, false), padding: "0.45rem 1rem", fontSize: "0.8rem" }}>{bn ? "কল করুন" : "Call"}</a>
+                </div>
               ))}
             </div>
           </motion.section>
         )}
 
-        <footer className="mt-20 text-center">
-          {stitch && (
-            <motion.div {...reveal} className="mb-8">
-              <p className="text-sm tracking-[0.3em]" style={{ color: colors.muted }}>{t(UI.withLove, lang)}</p>
-              <div className="mt-3"><Stitched variant={stitchVariant} text={coupleTitle} size={bn ? 44 : 50} thread={colors.accent} outline={colors.accent2} maxWidth={340} /></div>
-            </motion.div>
+        {/* CLOSING */}
+        <motion.section {...reveal} className="relative mt-24 overflow-hidden px-6 pb-12 pt-14 text-center" style={{ background: colors.surface, borderRadius: radius, boxShadow: `0 0 0 1px ${colors.line}, 0 30px 60px -40px ${colors.ink}88` }}>
+          {(d.heroImage || design.layers?.stage) && (
+            <img src={d.heroImage || design.layers?.stage} alt="" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 w-full object-cover"
+              style={{ opacity: 0.35, filter: d.heroImage === design.art ? design.artFilter : undefined, maskImage: "linear-gradient(#000, transparent)", WebkitMaskImage: "linear-gradient(#000, transparent)" }} />
           )}
-          {d.hashtag && <p className="text-lg" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
-          <Divider design={themed} className="mt-4" />
-          <Link href="/" className="mt-4 inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</Link>
+          <div className="relative">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-sm" style={{ border: `1px solid ${colors.accent2}`, color: colors.accent, fontFamily: design.fonts.display, background: colors.surface }}>{monogram}</span>
+            <p className="mt-6 text-[11px] uppercase tracking-[0.4em]" style={{ color: colors.muted }}>{bn ? "আপনার অপেক্ষায়" : "We can't wait to see you"}</p>
+            <p className="mt-2 text-sm" style={{ color: colors.muted }}>{t(UI.withLove, lang)}</p>
+            <div className="mt-4">
+              {stitch ? <Stitched variant={stitchVariant} text={coupleTitle} size={bn ? 44 : 50} thread={colors.accent} outline={colors.accent2} maxWidth={320} />
+                : <Name text={coupleTitle} design={themed} look={look} lang={lang} size={single ? 0.8 : 0.62} />}
+            </div>
+            {firstEvent && <p className="mt-5 text-sm tracking-[0.2em]" style={{ fontFamily: "var(--f-heading)", color: colors.ink }}>{formatDate(firstEvent.date, lang)}</p>}
+            {d.hashtag && <p className="mt-4 text-lg" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
+            <Divider design={themed} className="mt-6" />
+          </div>
+        </motion.section>
+
+        <footer className="mt-10 text-center">
+          <Link href="/" className="inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</Link>
         </footer>
       </main>
     </div>
   );
-}
-
-function H2({ s, className, children }: { s: { stitch: boolean; bn: boolean; thread: string; outline: string; variant: "satin" | "running" }; className?: string; children: string }) {
-  return s.stitch
-    ? <h2 className={className}><Stitched variant={s.variant} text={children} size={s.bn ? 40 : 44} font="var(--f-heading)" thread={s.thread} outline={s.outline} maxWidth={330} /></h2>
-    : <h2 className={className} style={{ fontFamily: "var(--f-heading)" }}>{children}</h2>;
 }
 
 const initial = (s: string) => (s.trim()[0] ?? "").toUpperCase();

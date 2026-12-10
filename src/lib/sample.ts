@@ -79,7 +79,7 @@ const weddingData = (): InvitationData => ({
     { id: "t4", time: "20:30", title: { bn: "নৈশভোজ", en: "Dinner is served" }, icon: "dinner" },
     { id: "t5", time: "22:00", title: { bn: "কনে বিদায়", en: "The Bidaay" }, icon: "palki" },
   ],
-  sections: { story: true, gallery: true, contacts: true, map: true, dressCode: true, schedule: true },
+  sections: { story: true, gallery: true, contacts: true, map: false, dressCode: true, schedule: true },
   defaultLang: "bn",
   hashtag: "#AriyanWedsMehrin",
 });
@@ -96,7 +96,6 @@ const holudData = (): InvitationData => {
     },
     quote: undefined,
     events: [base.events[0]],
-    story: [],
     bismillah: false,
     schedule: [
       { id: "t1", time: "16:00", title: { bn: "অতিথিদের আগমন", en: "Guests arrive" }, icon: "lantern" },
@@ -127,9 +126,15 @@ const birthdayData = (): InvitationData => ({
       venueName: { bn: "রংমহল কিডস ক্যাফে", en: "Rongmohol Kids Café" },
       address: { bn: "ধানমন্ডি ২৭, ঢাকা", en: "Dhanmondi 27, Dhaka" },
       lat: 23.7561, lng: 90.3743,
+      dressCode: { bn: "রঙিন আর আরামদায়ক, গোলাপি-হলুদ হলে দারুণ", en: "Bright and comfy, pinks and yellows welcome" },
+      dressColors: ["#f7a8c4", "#ffd166", "#8ecae6", "#b9e4a6"],
     },
   ],
-  story: [],
+  story: [
+    { id: "s1", year: "2022", title: { bn: "প্রথম হাসি", en: "First smile" }, text: { bn: "যে হাসিতে পুরো বাড়ি আলো হয়ে গিয়েছিল।", en: "The smile that lit up the whole house." } },
+    { id: "s2", year: "2024", title: { bn: "প্রথম পা", en: "First steps" }, text: { bn: "টলমল পায়ে বারান্দা থেকে দাদুর কোলে।", en: "Wobbly steps from the veranda into grandpa's arms." } },
+    { id: "s3", year: "2027", title: { bn: "এবার পাঁচ!", en: "Now she's five!" }, text: { bn: "কেক, বেলুন আর আপনাদের সবার দোয়া চাই।", en: "Cake, balloons and all your blessings, please." } },
+  ],
   bismillah: false,
   rsvp: { enabled: true, maxHeadcount: 4, askSide: false },
   schedule: [
@@ -137,7 +142,7 @@ const birthdayData = (): InvitationData => ({
     { id: "t2", time: "18:30", title: { bn: "কেক কাটা", en: "Cake cutting" }, icon: "cake" },
     { id: "t3", time: "19:00", title: { bn: "খাওয়াদাওয়া", en: "Dinner" }, icon: "dinner" },
   ],
-  sections: { story: false, gallery: true, contacts: true, map: true, dressCode: false, schedule: true },
+  sections: { story: true, gallery: true, contacts: true, map: false, dressCode: true, schedule: true },
   hashtag: "#AyeshaTurns5",
 });
 
