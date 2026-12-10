@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getDesign } from "@/designs/registry";
@@ -24,16 +25,13 @@ type Props = {
 export default function InvitationView({ invitation, viewer, existingRsvps = [], preview, previewLang }: Props) {
   const design = getDesign(invitation.design);
   const d = invitation.data;
-  const [lang, setLang] = useState<Lang>(previewLang ?? d.defaultLang ?? "bn");
+  const [ownLang, setLang] = useState<Lang>(d.defaultLang ?? "bn");
+  const lang = previewLang ?? ownLang;
   const [opened, setOpened] = useState(!!preview);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const bn = lang === "bn";
   const isDemo = invitation.id.startsWith("demo-");
-
-  useEffect(() => {
-    if (previewLang) setLang(previewLang);
-  }, [previewLang]);
 
   const colors = { ...design.colors, accent: d.accent || design.colors.accent };
   const style = {
@@ -281,7 +279,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         <footer className="mt-20 text-center">
           {d.hashtag && <p className="text-lg" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
           <Divider design={themed} className="mt-4" />
-          <a href="/" className="mt-4 inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</a>
+          <Link href="/" className="mt-4 inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</Link>
         </footer>
       </main>
     </div>
