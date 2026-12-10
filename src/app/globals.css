@@ -175,3 +175,5 @@ body {
 @keyframes phone-float { 0%, 100% { transform: rotate(8deg) translateY(0); } 50% { transform: rotate(6.5deg) translateY(-8px); } }
 .send-btn.maroon { background: linear-gradient(110deg, #7a1f35 0%, #9a2a45 45%, #7a1f35 100%); background-size: 220% 100%; box-shadow: 0 12px 26px -12px rgb(122 31 53 / .8); }
 @media (prefers-reduced-motion: reduce) { .toran-drop, .login-phone { animation: none; } }
+/* Editor: lift the WhatsApp button above the Back/Next bar */
+body:has(.editor-bar) .wa-float { bottom: 5.5rem; }
