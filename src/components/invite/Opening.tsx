@@ -6,6 +6,7 @@ import type { Design } from "@/designs/registry";
 import { t, UI } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 export { OPENINGS } from "@/designs/openings";
+import RoyalOpening, { type Layers } from "./RoyalOpening";
 
 
 type Props = {
@@ -15,12 +16,24 @@ type Props = {
   title: string;
   subtitle: string;
   guestName?: string | null;
+  monogram?: string;
+  heroImage?: string;
+  layers?: Layers;
   onOpen: () => void;
 };
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
-export default function Opening({ design, lang, opening, title, subtitle, guestName, onOpen }: Props) {
+export default function Opening(props: Props) {
+  const [royalDone, setRoyalDone] = useState(false);
+  if (props.opening === "royal") {
+    if (royalDone) return null;
+    return <RoyalOpening design={props.design} lang={props.lang} title={props.title} subtitle={props.subtitle} monogram={props.monogram ?? ""} guestName={props.guestName} heroImage={props.heroImage} layers={props.layers} onOpen={props.onOpen} onDone={() => setRoyalDone(true)} />;
+  }
+  return <ClassicOpening {...props} />;
+}
+
+function ClassicOpening({ design, lang, opening, title, subtitle, guestName, onOpen }: Props) {
   const [phase, setPhase] = useState<"cover" | "opening" | "done">("cover");
   const c = design.colors;
   const bn = lang === "bn";

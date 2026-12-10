@@ -28,6 +28,8 @@ export type Design = {
     bnBody: string; // body (bangla)
   };
   defaultOpening: string;
+  /** Optional image layers for the 3D "royal" opening (see RoyalOpening). */
+  layers?: { cover?: string; curtain?: string; valance?: string };
   /** Path under /public to the AI-generated hero art (Gemini). */
   art: string;
 };
@@ -93,7 +95,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-notoserifbn)",
     },
-    defaultOpening: "gate",
+    defaultOpening: "royal",
     art: "/art/jamdani.webp",
   },
   {

@@ -93,6 +93,9 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           title={coupleTitle}
           subtitle={firstEvent ? formatShortDate(firstEvent.date, lang) : t(d.headline, lang)}
           guestName={viewer?.guest?.name ?? viewer?.group?.name}
+          monogram={single ? initial(t(d.hostA.name, "en")) : `${initial(t(d.hostA.name, "en"))}&${initial(t(d.hostB.name, "en"))}`}
+          heroImage={d.heroImage}
+          layers={design.layers}
           onOpen={onOpen}
         />
       )}
@@ -322,3 +325,5 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     </div>
   );
 }
+
+const initial = (s: string) => (s.trim()[0] ?? "").toUpperCase();
