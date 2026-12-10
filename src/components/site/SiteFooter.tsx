@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { Lang } from "@/lib/types";
 import Logo from "./Logo";
+import WhatsAppButton from "./WhatsAppButton";
 
 export default function SiteFooter({ lang }: { lang: Lang }) {
   const bn = lang === "bn";
   return (
     <footer className="mt-24 border-t border-ink/10 bg-paper-2">
+      <WhatsAppButton bn={bn} />
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />

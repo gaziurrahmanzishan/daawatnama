@@ -9,6 +9,8 @@ import { adminEmails, sendEmail, siteUrl } from "@/lib/email/send";
 import { adminNewPaymentEmail, paymentReceivedEmail } from "@/lib/email/templates";
 import { inviteTitle } from "@/lib/invite";
 import type { InvitationData } from "@/lib/types";
+import { bkashConfigured } from "@/lib/bkash";
+import { activeMethods, getPublicSettings, PROVIDERS } from "@/lib/settings";
 
 async function submitPayment(form: FormData) {
   "use server";
@@ -44,8 +46,9 @@ async function setStatus(form: FormData) {
   revalidatePath(`/dashboard/${inv}`, "layout");
 }
 
-export default async function PublishPage({ params }: PageProps<"/dashboard/[id]/publish">) {
+export default async function PublishPage({ params, searchParams }: PageProps<"/dashboard/[id]/publish">) {
   const { id } = await params;
+  const { pay } = await searchParams;
   const { sb } = await getUser();
   const lang = await siteLang();
   const bn = lang === "bn";
@@ -60,11 +63,21 @@ export default async function PublishPage({ params }: PageProps<"/dashboard/[id]
   const link = `${origin}/${inv!.slug}`;
   const qr = await QRCode.toDataURL(link, { margin: 1, width: 360, color: { dark: "#1d1b16", light: "#ffffff" } });
   const pending = (orders ?? []).find((o) => o.status === "pending");
-  const bkash = process.env.NEXT_PUBLIC_BKASH_NUMBER;
+  const methods = activeMethods(await getPublicSettings());
+  const gateway = bkashConfigured();
+  const KIND_BN = { personal: "Send Money", merchant: "Payment", agent: "Cash In" } as const;
+  const payMsg: Record<string, [string, string, string]> = {
+    success: ["bg-leaf/10 text-leaf", "পেমেন্ট সফল হয়েছে! আপনার দাওয়াত এখন লাইভ।", "Payment successful! Your invitation is live."],
+    failed: ["bg-red-50 text-red-700", "পেমেন্ট হয়নি। আবার চেষ্টা করুন বা নিচের নম্বরে Send Money করুন।", "Payment failed. Try again or use Send Money below."],
+    cancelled: ["bg-turmeric/20", "পেমেন্ট বাতিল করা হয়েছে।", "Payment cancelled."],
+    error: ["bg-red-50 text-red-700", "কিছু একটা সমস্যা হয়েছে। টাকা কেটে থাকলে সাপোর্টে যোগাযোগ করুন।", "Something went wrong. If money was deducted, contact support."],
+  };
+  const msg = typeof pay === "string" ? payMsg[pay] : undefined;
 
   return (
     <main className="mx-auto grid max-w-6xl gap-8 px-5 py-8 md:grid-cols-[1fr_320px]">
       <div className="space-y-6">
+        {msg && <div className={`rounded-2xl p-4 text-sm ${msg[0]}`}>{bn ? msg[1] : msg[2]}</div>}
         {inv!.paid ? (
           <section className="rounded-3xl border border-leaf/30 bg-leaf/5 p-6">
             <h2 className="text-xl font-semibold text-leaf">✓ {bn ? "পেমেন্ট সম্পন্ন" : "Paid"}</h2>
@@ -86,18 +99,44 @@ export default async function PublishPage({ params }: PageProps<"/dashboard/[id]
               </div>
             ) : (
               <>
-                <ol className="mt-5 list-decimal space-y-1 pl-5 text-sm">
-                  <li>{bn ? "বিকাশ/নগদ অ্যাপ থেকে Send Money করুন:" : "Send Money with bKash/Nagad to:"} <b>{bkash || (bn ? "(নম্বর শীঘ্রই যোগ হবে)" : "(number coming soon)")}</b></li>
-                  <li>{bn ? `পরিমাণ: ৳${num(design.price, lang)}, রেফারেন্সে লিখুন: ${inv!.slug}` : `Amount: ৳${design.price}, reference: ${inv!.slug}`}</li>
-                  <li>{bn ? "নিচে ট্রানজেকশন আইডি দিন" : "Enter the transaction ID below"}</li>
-                </ol>
-                <form action={submitPayment} className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <input type="hidden" name="inv" value={id} />
-                  <select name="method" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm"><option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
-                  <input name="sender" required placeholder={bn ? "যে নম্বর থেকে পাঠিয়েছেন" : "Sender number"} className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm" />
-                  <input name="trx" required placeholder="TrxID" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm sm:col-span-2" />
-                  <button className="btn btn-primary py-3 text-paper sm:col-span-2">{bn ? "পেমেন্ট জমা দিন" : "Submit payment"}</button>
-                </form>
+                {gateway && (
+                  <form action="/api/bkash/create" method="post" className="mt-5">
+                    <input type="hidden" name="inv" value={id} />
+                    <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#e2136e] py-3.5 font-semibold text-white shadow-md transition hover:brightness-110">
+                      {bn ? `বিকাশ দিয়ে পে করুন · ৳${num(design.price, lang)}` : `Pay with bKash · ৳${design.price}`}
+                    </button>
+                    <p className="mt-1.5 text-center text-xs text-ink-soft">{bn ? "পেমেন্ট হলেই দাওয়াত সাথে সাথে লাইভ হবে" : "Goes live instantly after payment"}</p>
+                  </form>
+                )}
+                {methods.length > 0 ? (
+                  <>
+                    {gateway && <p className="mt-6 text-center text-xs text-ink-soft">{bn ? "অথবা নিজে টাকা পাঠান" : "or send money manually"}</p>}
+                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {methods.map((m) => (
+                        <div key={m.id} className="rounded-2xl border border-ink/10 bg-paper p-3 text-sm">
+                          <p className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: PROVIDERS[m.provider].color }} /><b>{PROVIDERS[m.provider].name}</b><span className="text-xs text-ink-soft">{KIND_BN[m.kind]}</span></p>
+                          <p className="mt-1 font-mono text-lg tracking-wide">{m.number}</p>
+                          {m.note && <p className="text-xs text-ink-soft">{m.note}</p>}
+                        </div>
+                      ))}
+                    </div>
+                    <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm">
+                      <li>{bn ? `উপরের যেকোনো নম্বরে ৳${num(design.price, lang)} পাঠান, রেফারেন্সে লিখুন: ${inv!.slug}` : `Send ৳${design.price} to any number above, reference: ${inv!.slug}`}</li>
+                      <li>{bn ? "নিচে ট্রানজেকশন আইডি দিন" : "Enter the transaction ID below"}</li>
+                    </ol>
+                    <form action={submitPayment} className="mt-4 grid gap-3 sm:grid-cols-2">
+                      <input type="hidden" name="inv" value={id} />
+                      <select name="method" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm">
+                        {[...new Set(methods.map((m) => m.provider))].map((p) => <option key={p} value={p}>{PROVIDERS[p].name}</option>)}
+                      </select>
+                      <input name="sender" required placeholder={bn ? "যে নম্বর থেকে পাঠিয়েছেন" : "Sender number"} className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm" />
+                      <input name="trx" required placeholder="TrxID" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm sm:col-span-2" />
+                      <button className="btn btn-primary py-3 text-paper sm:col-span-2">{bn ? "পেমেন্ট জমা দিন" : "Submit payment"}</button>
+                    </form>
+                  </>
+                ) : !gateway && (
+                  <p className="mt-5 rounded-2xl bg-turmeric/20 p-4 text-sm">{bn ? "পেমেন্ট নম্বর শীঘ্রই যোগ হবে। এখনই প্রকাশ করতে সাপোর্টে যোগাযোগ করুন।" : "Payment numbers coming soon. Contact support to publish now."}</p>
+                )}
               </>
             )}
             {isAdmin && (

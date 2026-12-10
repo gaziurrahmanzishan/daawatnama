@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Logo from "@/components/site/Logo";
 import LangToggle from "@/components/site/LangToggle";
+import WhatsAppButton from "@/components/site/WhatsAppButton";
 import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
 import { signOut } from "./actions";
@@ -26,6 +27,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
         </div>
       </header>
       {children}
+      <WhatsAppButton bn={bn} />
     </div>
   );
 }
