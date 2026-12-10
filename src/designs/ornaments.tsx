@@ -56,7 +56,7 @@ function Star8({ x, y, r, fill, stroke }: { x: number; y: number; r: number; fil
 export function Divider({ design, className }: P) {
   const { accent, accent2, ink, muted } = design.colors;
   const cls = `mx-auto block h-10 w-64 ${className ?? ""}`;
-  switch (design.id) {
+  switch (design.family ?? design.id) {
     case "nakshi":
       return (
         <svg viewBox="0 0 260 40" className={cls} aria-hidden>
@@ -136,7 +136,7 @@ export function Backdrop({ design }: { design: Design }) {
   const id = `bd-${design.id}`;
   let tile: React.ReactNode = null;
   let size = 60;
-  switch (design.id) {
+  switch (design.family ?? design.id) {
     case "nakshi":
       size = 48;
       tile = (
@@ -203,7 +203,7 @@ export function Backdrop({ design }: { design: Design }) {
 export function HeroFrame({ design }: { design: Design }) {
   const { accent, accent2, ink } = design.colors;
   const svgCls = "pointer-events-none absolute inset-0 h-full w-full";
-  switch (design.id) {
+  switch (design.family ?? design.id) {
     case "nakshi":
       return (
         <svg viewBox="0 0 400 560" preserveAspectRatio="none" className={svgCls} aria-hidden>

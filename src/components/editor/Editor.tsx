@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import InvitationView from "@/components/invite/InvitationView";
 import { OPENINGS } from "@/designs/openings";
-import { DESIGNS, OCCASIONS, getDesign } from "@/designs/registry";
+import { DESIGNS, OCCASIONS, TIERS, getDesign } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/browser";
 import type { BiText, EventItem, Invitation, InvitationData, Lang, Occasion } from "@/lib/types";
@@ -78,7 +78,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
                 <button key={x.id} type="button" onClick={() => { setDesign(x.id); set("opening", x.defaultOpening); if (!data.heroImage || data.heroImage.startsWith("/art/")) set("heroImage", x.art); }}
                   className={`overflow-hidden rounded-2xl border-2 text-left ${design === x.id ? "border-sindoor" : "border-transparent ring-1 ring-ink/10"}`}>
                   <span className="flex h-14 items-center justify-center text-xl" style={{ background: x.colors.bg, color: x.colors.accent, fontFamily: bn ? x.fonts.bnDisplay : x.fonts.script }}>{t(x.name, lang)}</span>
-                  <span className="flex justify-between bg-white px-2 py-1 text-[11px]"><span className="capitalize">{x.tier}</span><b>৳{num(x.price, lang)}</b></span>
+                  <span className="flex justify-between bg-white px-2 py-1 text-[11px]"><span>{t(TIERS.find((tt) => tt.id === x.tier)!.name, lang)}</span><b>৳{num(x.price, lang)}</b></span>
                 </button>
               ))}
             </div>

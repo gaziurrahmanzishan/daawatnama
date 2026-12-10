@@ -1,9 +1,18 @@
 import type { BiText, Occasion } from "@/lib/types";
+import { EXTRA_DESIGNS } from "./catalog";
 
-export type Tier = "classic" | "signature" | "premium";
+export type Tier = "classic" | "standard" | "premium";
+
+export const TIERS: { id: Tier; name: BiText; blurb: BiText }[] = [
+  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, blurb: { bn: "রাজকীয় ৩ডি দৃশ্য, সেলাই করা সোনালি লেখা, সবচেয়ে জমকালো", en: "Royal 3D scenes, gold-stitched lettering, the most lavish" } },
+  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, blurb: { bn: "দেশি কারুকাজ আর ফুলের থিম, গল্প ও গ্যালারিসহ", en: "Bangladeshi craft and floral themes, with story and gallery" } },
+  { id: "classic", name: { bn: "ক্লাসিক", en: "Classic" }, blurb: { bn: "সহজ, সুন্দর আর সাশ্রয়ী", en: "Simple, lovely and affordable" } },
+];
 
 export type Design = {
   id: string;
+  /** Ornament set (divider, backdrop, frame) borrowed from one of the original designs. Defaults to id. */
+  family?: string;
   name: BiText;
   tagline: BiText;
   occasions: Occasion[];
@@ -52,23 +61,25 @@ export type Design = {
   videoPoster?: string;
   /** Path under /public to the AI-generated hero art (Gemini). */
   art: string;
+  /** CSS filter to recolour borrowed art until the design gets its own image. */
+  artFilter?: string;
 };
 
 // Keep in sync with public.design_prices in Supabase (used by TrxID auto-match, migration 0006).
 export const TIER_PRICE: Record<Tier, number> = {
   classic: 690,
-  signature: 1290,
+  standard: 1290,
   premium: 2190,
 };
 
-export const DESIGNS: Design[] = [
+const BASE_DESIGNS: Design[] = [
   {
     id: "nakshi",
     name: { bn: "নকশি", en: "Nakshi" },
     tagline: { bn: "কাঁথার সেলাইয়ে বোনা ভালোবাসা", en: "Love, stitched like a kantha" },
     occasions: ["wedding", "engagement", "anniversary"],
-    tier: "signature",
-    price: TIER_PRICE.signature,
+    tier: "standard",
+    price: TIER_PRICE.standard,
     dark: false,
     colors: {
       bg: "#f6efe2", surface: "#fffaf1", ink: "#1f2a5a", muted: "#5b6285",
@@ -138,8 +149,8 @@ export const DESIGNS: Design[] = [
     name: { bn: "শাপলা", en: "Shapla" },
     tagline: { bn: "জলের ওপর ফোটা শান্ত শাপলা", en: "Calm as a lily on still water" },
     occasions: ["walima", "engagement", "wedding", "aqiqah"],
-    tier: "signature",
-    price: TIER_PRICE.signature,
+    tier: "standard",
+    price: TIER_PRICE.standard,
     dark: false,
     colors: {
       bg: "#eef5f1", surface: "#f8fcfa", ink: "#123f3c", muted: "#4f7470",
@@ -210,6 +221,8 @@ export const DESIGNS: Design[] = [
     art: "/art/kagoj.webp",
   },
 ];
+
+export const DESIGNS: Design[] = [...BASE_DESIGNS, ...EXTRA_DESIGNS];
 
 export function getDesign(id: string | null | undefined): Design {
   return DESIGNS.find((d) => d.id === id) ?? DESIGNS[0];

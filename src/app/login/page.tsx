@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <Link href="/" className="mb-8 flex justify-center"><Logo /></Link>
         {picked && (
           <div className="mb-4 flex items-center gap-3 card card-sm p-3">
-            <img src={picked.art} alt="" className="h-16 w-12 rounded-lg object-cover" />
+            <img src={picked.art} style={{ filter: picked.artFilter }} alt="" className="h-16 w-12 rounded-lg object-cover" />
             <div className="min-w-0 flex-1">
               <p className="text-xs text-ink-soft">{bn ? "আপনার বেছে নেওয়া ডিজাইন" : "Your design"}</p>
               <p className="font-semibold">{t(picked.name, lang)} <span className="text-sm font-normal text-sindoor">৳{num(picked.price, lang)}</span></p>

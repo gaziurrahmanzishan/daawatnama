@@ -13,14 +13,14 @@ const TIERS: { id: Tier; name: { bn: string; en: string }; perks: { bn: string; 
     { bn: "৩০০টি ব্যক্তিগত অতিথি লিংক", en: "300 personal guest links" },
     { bn: "RSVP, শুভকামনা, ম্যাপ, কাউন্টডাউন", en: "RSVP, wishes, map, countdown" },
   ] },
-  { id: "signature", name: { bn: "সিগনেচার", en: "Signature" }, perks: [
+  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, perks: [
     { bn: "ক্লাসিকের সবকিছু", en: "Everything in Classic" },
     { bn: "গ্যালারি ও আমাদের গল্প", en: "Photo gallery & love story" },
     { bn: "ব্যাকগ্রাউন্ড মিউজিক", en: "Background music" },
     { bn: "৫টি AI কভার আর্ট", en: "5 AI cover artworks" },
   ] },
   { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, perks: [
-    { bn: "সিগনেচারের সবকিছু", en: "Everything in Signature" },
+    { bn: "স্ট্যান্ডার্ডের সবকিছু", en: "Everything in Standard" },
     { bn: "রাজকীয় প্রিমিয়াম ডিজাইন", en: "Royal premium designs" },
     { bn: "২০টি AI কভার আর্ট", en: "20 AI cover artworks" },
     { bn: "নিজের পছন্দের লিংক নাম অগ্রাধিকার", en: "Priority custom link name" },
@@ -38,7 +38,7 @@ export default async function Pricing() {
         <p className="mt-2 text-center text-ink-soft">{bn ? "বানানো ও প্রিভিউ সম্পূর্ণ ফ্রি। শুধু প্রকাশের সময় একবার পেমেন্ট।" : "Building and previewing is free. Pay once when you publish."}</p>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {TIERS.map((tier) => (
-            <div key={tier.id} className={`rounded-[32px] border p-8 ${tier.id === "signature" ? "border-sindoor bg-white shadow-xl" : "border-ink/10 bg-white/60"}`}>
+            <div key={tier.id} className={`rounded-[32px] border p-8 ${tier.id === "standard" ? "border-sindoor bg-white shadow-xl" : "border-ink/10 bg-white/60"}`}>
               <p className="text-lg font-semibold">{t(tier.name, lang)}</p>
               <p className="mt-2 text-5xl font-semibold" style={{ fontFamily: "var(--font-brand)" }}>৳{num(TIER_PRICE[tier.id], lang)}</p>
               <p className="text-sm text-ink-soft">{bn ? "প্রতি দাওয়াত, একবার" : "per invitation, once"}</p>

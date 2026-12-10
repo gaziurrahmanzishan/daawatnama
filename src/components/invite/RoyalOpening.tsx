@@ -95,7 +95,7 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
       <div className="absolute inset-0" style={{ background: c.bg }}>
         {(layers.stage || heroImage) && (
           <motion.img src={layers.stage || heroImage} alt="" className="absolute inset-0 h-full w-full object-cover"
-            style={{ opacity: design.dark ? 0.6 : 0.95 }}
+            style={{ opacity: design.dark ? 0.6 : 0.95, filter: !layers.stage && heroImage === design.art ? design.artFilter : undefined }}
             initial={{ scale: 1.25 }} animate={stage >= 3 ? { scale: 1.02 } : {}} transition={{ duration: 2.6, ease: "easeOut" }} />
         )}
         <div className="absolute inset-0" style={{ background: `radial-gradient(70% 55% at 50% 50%, transparent, ${c.bg}aa)` }} />

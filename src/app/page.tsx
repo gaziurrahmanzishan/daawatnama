@@ -145,7 +145,7 @@ export default async function Home() {
             <div>
               <h2 className="text-4xl" style={{ fontFamily: "var(--font-brand)" }}>{bn ? "একবারই পেমেন্ট, কোনো সাবস্ক্রিপশন নেই" : "Pay once. No subscription."}</h2>
               <p className="mt-2 text-paper/70">
-                {bn ? `ক্লাসিক ৳${num(TIER_PRICE.classic, lang)} · সিগনেচার ৳${num(TIER_PRICE.signature, lang)} · প্রিমিয়াম ৳${num(TIER_PRICE.premium, lang)}` : `Classic ৳${TIER_PRICE.classic} · Signature ৳${TIER_PRICE.signature} · Premium ৳${TIER_PRICE.premium}`}
+                {bn ? `ক্লাসিক ৳${num(TIER_PRICE.classic, lang)} · স্ট্যান্ডার্ড ৳${num(TIER_PRICE.standard, lang)} · প্রিমিয়াম ৳${num(TIER_PRICE.premium, lang)}` : `Classic ৳${TIER_PRICE.classic} · Standard ৳${TIER_PRICE.standard} · Premium ৳${TIER_PRICE.premium}`}
               </p>
             </div>
             <Link href="/pricing" className="mt-6 inline-block rounded-full bg-turmeric px-6 py-3 text-ink md:mt-0">{bn ? "বিস্তারিত দেখুন" : "See pricing"}</Link>

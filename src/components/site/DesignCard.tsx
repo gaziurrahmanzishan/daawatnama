@@ -15,7 +15,7 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
       <Link href={`/demo-${design.id}`} target="_blank" className="relative block aspect-[3/4] overflow-hidden rounded-3xl shadow-sm ring-1 ring-ink/10 transition group-hover:-translate-y-1 group-hover:shadow-xl" style={{ background: c.bg, color: c.ink }}>
         <Backdrop design={design} />
         <div className="absolute inset-3 overflow-hidden rounded-2xl" style={{ background: c.surface }}>
-          {artExists(design.art) && <img src={design.art} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
+          {artExists(design.art) && <img src={design.art} alt="" style={{ filter: design.artFilter }} className="absolute inset-0 h-full w-full object-cover opacity-80" />}
           <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${c.surface}00, ${c.surface}e6 55%)` }} />
           <HeroFrame design={design} />
           <div className="absolute inset-x-0 bottom-8 text-center">

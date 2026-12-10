@@ -141,7 +141,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
               alt=""
               onError={(e) => { e.currentTarget.style.display = "none"; }}
               className="absolute inset-0 h-full w-full object-cover"
-              style={{ opacity: design.dark ? 0.55 : 0.9 }}
+              style={{ opacity: design.dark ? 0.55 : 0.9, filter: d.heroImage === design.art ? design.artFilter : undefined }}
               initial={{ scale: 1.12 }}
               animate={opened ? { scale: 1 } : {}}
               transition={{ duration: 3, ease: "easeOut" }}
