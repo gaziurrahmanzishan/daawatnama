@@ -30,9 +30,9 @@ export async function GET(req: Request, ctx: RouteContext<"/api/export/[id]">) {
     });
     body = csv([["Event", "Date", "Time", "Venue", "Replies attending", "Total plates (headcount)", "Declined"], ...rows]);
   } else {
-    const { data: rsvps } = await sb.from("rsvps").select("event_id,name,phone,attending,headcount,note,created_at,guests(name)").eq("invitation_id", id).order("created_at");
-    body = csv([["Event", "Name", "Guest link", "Phone", "Attending", "Headcount", "Note", "Replied at"],
-      ...(rsvps ?? []).map((r) => [evName(r.event_id), r.name, (r.guests as unknown as { name: string } | null)?.name, r.phone, r.attending ? "Yes" : "No", r.headcount, r.note, r.created_at])]);
+    const { data: rsvps } = await sb.from("rsvps").select("event_id,name,phone,attending,headcount,note,side,created_at,guests(name)").eq("invitation_id", id).order("created_at");
+    body = csv([["Event", "Name", "Guest link", "Side", "Phone", "Attending", "Headcount", "Note", "Replied at"],
+      ...(rsvps ?? []).map((r) => [evName(r.event_id), r.name, (r.guests as unknown as { name: string } | null)?.name, r.side === "a" ? (data.hostA?.name.en || data.hostA?.name.bn) : r.side === "b" ? (data.hostB?.name.en || data.hostB?.name.bn) : "", r.phone, r.attending ? "Yes" : "No", r.headcount, r.note, r.created_at])]);
   }
   return new Response(body, {
     headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${inv.slug}-${type}.csv"` },
