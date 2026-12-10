@@ -46,7 +46,7 @@ export default async function Pricing() {
                 {tier.perks.map((p, i) => <li key={i}>✓ {t(p, lang)}</li>)}
               </ul>
               <p className="mt-6 text-sm text-ink-soft">{bn ? "ডিজাইন: " : "Designs: "}{DESIGNS.filter((d) => d.tier === tier.id).map((d) => t(d.name, lang)).join(", ")}</p>
-              <Link href="/dashboard/new" className="mt-6 block btn btn-dark py-3 text-center text-paper hover:bg-sindoor">{bn ? "শুরু করুন" : "Get started"}</Link>
+              <Link href="/designs" className="mt-6 block btn btn-dark py-3 text-center text-paper hover:bg-sindoor">{bn ? "শুরু করুন" : "Get started"}</Link>
             </div>
           ))}
         </div>

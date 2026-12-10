@@ -38,7 +38,7 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
         </div>
         <div className="text-right">
           <p className="font-semibold text-sindoor">৳{num(design.price, lang)}</p>
-          <Link href={`/dashboard/new?design=${design.id}`} className="text-xs underline">{bn ? "এটা নিন" : "Use this"}</Link>
+          <Link href={`/start?design=${design.id}`} className="mt-1 inline-flex btn btn-primary px-3 py-1.5 text-xs">{bn ? "এটা দিয়ে বানান" : "Use this"}</Link>
         </div>
       </div>
     </div>

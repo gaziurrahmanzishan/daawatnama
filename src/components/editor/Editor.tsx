@@ -12,12 +12,12 @@ import VenueSearch from "./VenueSearch";
 import AiArt from "./AiArt";
 import ScheduleIcon, { ICON_LABEL, SCHEDULE_ICONS } from "@/components/invite/ScheduleIcon";
 
-type Props = { initial: Invitation; lang: Lang };
+type Props = { initial: Invitation; lang: Lang; welcome?: boolean };
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const emptyBi: BiText = { bn: "", en: "" };
 
-export default function Editor({ initial, lang }: Props) {
+export default function Editor({ initial, lang, welcome }: Props) {
   const bn = lang === "bn";
   const L = (b: string, e: string) => (bn ? b : e);
   const [data, setData] = useState<InvitationData>(initial.data);
@@ -27,6 +27,7 @@ export default function Editor({ initial, lang }: Props) {
   const [save, setSave] = useState<"saved" | "saving" | "dirty" | "error">("saved");
   const [saveErr, setSaveErr] = useState("");
   const [previewLang, setPreviewLang] = useState<Lang>(initial.data.defaultLang);
+  const [showWelcome, setShowWelcome] = useState(!!welcome);
   const [mobilePreview, setMobilePreview] = useState(false);
   const first = useRef(true);
 
@@ -371,6 +372,22 @@ export default function Editor({ initial, lang }: Props) {
   return (
     <div className={`mx-auto grid max-w-6xl gap-6 px-5 py-6 lg:grid-cols-[1fr_400px] ${data.langMode && data.langMode !== "both" ? `lang-only-${data.langMode}` : ""}`}>
       <div className={mobilePreview ? "hidden lg:block" : ""}>
+        {showWelcome && (
+          <div className="mb-5 card border-sindoor-200 bg-sindoor-50 p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-lg font-semibold">{L("স্বাগতম! আপনার দাওয়াত তৈরি হয়ে গেছে 🎉", "Welcome! Your invitation is ready to edit 🎉")}</p>
+                <p className="mt-1 text-sm text-ink-soft">{L("নমুনা লেখা বসানো আছে, শুধু নিজেরটা দিয়ে বদলে দিন। যা বদলাবেন, প্রিভিউতে সাথে সাথে দেখবেন। সব নিজে থেকেই সেভ হয়।", "Sample text is filled in; just replace it with yours. Every change shows in the preview and saves by itself.")}</p>
+                <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+                  {[L("১. নাম, পরিবার আর তারিখ", "1. Names, families, date"), L("২. অনুষ্ঠান আর ভেন্যু", "2. Events and venue"), L("৩. দেখে নিয়ে প্রকাশ", "3. Check and publish")].map((x) => (
+                    <li key={x} className="rounded-xl bg-white px-3 py-2 shadow-xs">{x}</li>
+                  ))}
+                </ol>
+              </div>
+              <button type="button" onClick={() => setShowWelcome(false)} className="text-ink-soft" aria-label="Close">✕</button>
+            </div>
+          </div>
+        )}
         <div className="no-scrollbar -mx-1 mb-4 flex gap-1 overflow-x-auto pb-1">
           {STEPS.map((s, i) => (
             <button key={i} type="button" onClick={() => setStep(i)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs ${step === i ? "bg-ink text-paper" : "bg-white text-ink-soft ring-1 ring-ink/10"}`}>

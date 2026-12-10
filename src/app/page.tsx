@@ -55,7 +55,7 @@ export default async function Home() {
                   : "Digital invitations that open with an animation, with a personal link for every guest. RSVPs, wishes, maps and a dashboard, all in one place, ready in ten minutes."}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/dashboard/new" className="btn btn-primary px-6 py-3">
+                <Link href="/designs" className="btn btn-primary px-6 py-3">
                   {bn ? "ফ্রি-তে বানানো শুরু করুন" : "Start for free"}
                 </Link>
                 <Link href="/designs" className="btn btn-ghost px-6 py-3 hover:bg-ink/5">
