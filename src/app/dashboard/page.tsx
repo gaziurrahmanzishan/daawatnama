@@ -5,6 +5,7 @@ import { inviteTitle } from "@/lib/invite";
 import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
 import type { Invitation } from "@/lib/types";
+import DeleteDraft from "@/components/dashboard/DeleteDraft";
 
 export const metadata = { title: "Dashboard" };
 
@@ -31,7 +32,9 @@ export default async function Dashboard() {
             const d = getDesign(inv.design);
             const ev = inv.data.events[0];
             return (
-              <Link key={inv.id} href={`/dashboard/${inv.id}`} className="group overflow-hidden card transition hover:shadow-lg">
+              <div key={inv.id} className="relative overflow-hidden card transition hover:shadow-lg">
+              {inv.status !== "published" && !(inv as Invitation & { paid?: boolean }).paid && <DeleteDraft id={inv.id} bn={bn} />}
+              <Link href={`/dashboard/${inv.id}`} className="group block">
                 <div className="flex h-28 items-end p-5" style={{ background: d.colors.bg, color: d.colors.accent }}>
                   <span className="text-3xl" style={{ fontFamily: bn ? d.fonts.bnDisplay : d.fonts.script }}>{inviteTitle(inv, lang)}</span>
                 </div>
@@ -46,6 +49,7 @@ export default async function Dashboard() {
                   <p className="mt-1 text-xs text-ink-soft">{num(inv.data.events.length, lang)} {bn ? "টি অনুষ্ঠান" : "events"}</p>
                 </div>
               </Link>
+              </div>
             );
           })}
         </div>
