@@ -88,12 +88,6 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
             initial={{ scale: 1.25 }} animate={stage >= 3 ? { scale: 1.02 } : {}} transition={{ duration: 2.6, ease: "easeOut" }} />
         )}
         <div className="absolute inset-0" style={{ background: `radial-gradient(70% 55% at 50% 50%, transparent, ${c.bg}aa)` }} />
-        {/* names fade up between the curtains */}
-        <motion.div className="absolute inset-x-0 top-[30%] px-10 text-center"
-          initial={{ opacity: 0, y: 24 }} animate={stage >= 3 ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.7, duration: 1 }}>
-          <p className="text-xs uppercase tracking-[0.35em]" style={{ color: c.muted }}>{subtitle}</p>
-          <p className="mt-3 text-5xl leading-tight drop-shadow" style={{ fontFamily: bn ? design.fonts.bnDisplay : design.fonts.script, color: c.accent }}>{title}</p>
-        </motion.div>
 
         {(["left", "right"] as const).map((side) => {
           const L = side === "left";

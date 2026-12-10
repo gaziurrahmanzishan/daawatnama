@@ -30,6 +30,9 @@ export type Design = {
   defaultOpening: string;
   /** Optional image layers for the 3D "royal" opening (see RoyalOpening). */
   layers?: { cover?: string; curtain?: string; valance?: string };
+  /** Optional pre-rendered opening video (9:16 mp4) and its first frame. */
+  video?: string;
+  videoPoster?: string;
   /** Path under /public to the AI-generated hero art (Gemini). */
   art: string;
 };
@@ -57,7 +60,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-fraunces)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-tiro)", bnBody: "var(--f-hind)",
     },
-    defaultOpening: "thread",
+    defaultOpening: "royal",
     art: "/art/nakshi.webp",
   },
   {
@@ -76,7 +79,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-poppins)",
       bnDisplay: "var(--f-galada)", bnBody: "var(--f-hind)",
     },
-    defaultOpening: "petals",
+    defaultOpening: "garland",
     art: "/art/genda.webp",
   },
   {
@@ -114,7 +117,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-hind)",
     },
-    defaultOpening: "ink",
+    defaultOpening: "bloom",
     art: "/art/shapla.webp",
   },
   {
@@ -133,7 +136,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-hind)",
     },
-    defaultOpening: "moon",
+    defaultOpening: "arch",
     art: "/art/noor.webp",
   },
   {
@@ -152,7 +155,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-baloo)", display: "var(--f-baloo)", body: "var(--f-poppins)",
       bnDisplay: "var(--f-atma)", bnBody: "var(--f-baloo)",
     },
-    defaultOpening: "confetti",
+    defaultOpening: "popup",
     art: "/art/rongdhonu.webp",
   },
   {
@@ -171,7 +174,7 @@ export const DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-anek)", bnBody: "var(--f-anek)",
     },
-    defaultOpening: "fold",
+    defaultOpening: "envelope",
     art: "/art/kagoj.webp",
   },
 ];

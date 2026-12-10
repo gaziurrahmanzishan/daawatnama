@@ -7,6 +7,8 @@ import { t, UI } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 export { OPENINGS } from "@/designs/openings";
 import RoyalOpening, { type Layers } from "./RoyalOpening";
+import Opening3D, { type Opening3DProps } from "./Openings3D";
+import VideoOpening from "./VideoOpening";
 
 
 type Props = {
@@ -25,12 +27,26 @@ type Props = {
 const EASE = [0.65, 0, 0.35, 1] as const;
 
 export default function Opening(props: Props) {
-  const [royalDone, setRoyalDone] = useState(false);
-  if (props.opening === "royal") {
-    if (royalDone) return null;
-    return <RoyalOpening design={props.design} lang={props.lang} title={props.title} subtitle={props.subtitle} monogram={props.monogram ?? ""} guestName={props.guestName} heroImage={props.heroImage} layers={props.layers} onOpen={props.onOpen} onDone={() => setRoyalDone(true)} />;
-  }
-  return <ClassicOpening {...props} />;
+  const [done, setDone] = useState(false);
+  if (done) return null;
+  const finish = () => setDone(true);
+  const { design } = props;
+
+  const render = (kind: string): React.ReactNode => {
+    if (kind === "video") {
+      const fallbackKind = design.defaultOpening === "video" ? "royal" : design.defaultOpening;
+      if (!design.video) return render(fallbackKind);
+      return <VideoOpening design={design} lang={props.lang} src={design.video} poster={design.videoPoster} title={props.title} subtitle={props.subtitle} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} fallback={render(fallbackKind)} />;
+    }
+    if (kind === "royal") {
+      return <RoyalOpening design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} monogram={props.monogram ?? ""} guestName={props.guestName} heroImage={props.heroImage} layers={props.layers} onOpen={props.onOpen} onDone={finish} />;
+    }
+    if (["garland", "bloom", "arch", "popup", "envelope"].includes(kind)) {
+      return <Opening3D kind={kind as Opening3DProps["kind"]} design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} guestName={props.guestName} heroImage={props.heroImage} onOpen={props.onOpen} onDone={finish} />;
+    }
+    return <ClassicOpening {...props} opening={kind} />;
+  };
+  return <>{render(props.opening)}</>;
 }
 
 function ClassicOpening({ design, lang, opening, title, subtitle, guestName, onOpen }: Props) {
