@@ -10,6 +10,7 @@ import type { BiText, EventItem, Invitation, InvitationData, Lang, Occasion } fr
 import { BiField, inputCls, Label, Toggle, UploadButton } from "./fields";
 import VenueSearch from "./VenueSearch";
 import AiArt from "./AiArt";
+import ScheduleIcon, { ICON_LABEL, SCHEDULE_ICONS } from "@/components/invite/ScheduleIcon";
 
 type Props = { initial: Invitation; lang: Lang };
 
@@ -144,6 +145,23 @@ export default function Editor({ initial, lang }: Props) {
                 <BiField label={L("ঠিকানা", "Address")} value={e.address} onChange={(v) => updateEvent(e.id, { address: v })} />
                 {e.lat && <p className="text-xs text-leaf">📍 {L("ম্যাপে লোকেশন বসানো হয়েছে", "Map pin set")} ({e.lat.toFixed(4)}, {e.lng?.toFixed(4)}) <button type="button" className="ml-2 text-red-600" onClick={() => updateEvent(e.id, { lat: undefined, lng: undefined })}>{L("সরান", "clear")}</button></p>}
                 <BiField label={L("পোশাক (ঐচ্ছিক)", "Dress code (optional)")} value={e.dressCode ?? emptyBi} onChange={(v) => updateEvent(e.id, { dressCode: v })} />
+                <div>
+                  <Label hint={L("৬টা পর্যন্ত", "up to 6")}>{L("পোশাকের রং", "Dress-code colours")}</Label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(e.dressColors ?? []).map((col, i) => (
+                      <span key={i} className="relative">
+                        <input type="color" value={col} className="h-10 w-10 cursor-pointer rounded-lg border border-ink/10"
+                          onChange={(x) => updateEvent(e.id, { dressColors: (e.dressColors ?? []).map((c2, j) => (j === i ? x.target.value : c2)) })} />
+                        <button type="button" aria-label={L("রং সরান", "Remove colour")} className="absolute -right-1.5 -top-1.5 h-5 w-5 rounded-full bg-white text-xs text-red-600 shadow"
+                          onClick={() => updateEvent(e.id, { dressColors: (e.dressColors ?? []).filter((_, j) => j !== i) })}>×</button>
+                      </span>
+                    ))}
+                    {(e.dressColors?.length ?? 0) < 6 && (
+                      <button type="button" className="h-10 rounded-lg border border-dashed border-ink/30 px-3 text-sm"
+                        onClick={() => updateEvent(e.id, { dressColors: [...(e.dressColors ?? []), "#c9a24a"] })}>+ {L("রং", "Colour")}</button>
+                    )}
+                  </div>
+                </div>
                 <BiField label={L("নোট (ঐচ্ছিক)", "Note (optional)")} value={e.note ?? emptyBi} onChange={(v) => updateEvent(e.id, { note: v })} />
                 <button type="button" onClick={() => set("events", data.events.filter((x) => x.id !== e.id))} className="text-sm text-red-600">{L("এই অনুষ্ঠান মুছুন", "Delete this event")}</button>
               </div>
@@ -153,6 +171,37 @@ export default function Editor({ initial, lang }: Props) {
             onClick={() => set("events", [...data.events, { id: `ev-${uid()}`, kind: data.occasion, title: { bn: "", en: "" }, date: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10), time: "19:00", venueName: emptyBi, address: emptyBi }])}>
             + {L("অনুষ্ঠান যোগ করুন", "Add event")}
           </button>
+        </div>
+      ),
+    },
+    {
+      title: L("দিনের সময়সূচি", "Day timeline"),
+      body: (
+        <div className="space-y-4">
+          <Toggle label={L("সময়সূচি দেখান", "Show the timeline")} checked={!!data.sections.schedule} onChange={(v) => set("sections", { ...data.sections, schedule: v })} />
+          <p className="text-xs text-ink-soft">{L("মূল দিনে কখন কী হবে: অতিথি আগমন, বিয়ে পড়ানো, খাওয়া, বিদায়…", "What happens when on the main day: arrivals, nikah, dinner, farewell…")}</p>
+          {[...(data.schedule ?? [])].map((it) => {
+            const upd = (patch: Partial<typeof it>) => set("schedule", (data.schedule ?? []).map((x) => (x.id === it.id ? { ...x, ...patch } : x)));
+            return (
+              <div key={it.id} className="space-y-3 rounded-2xl border border-ink/10 bg-white p-4">
+                <div className="flex items-center gap-2">
+                  <input type="time" className={`${inputCls} w-32`} value={it.time} onChange={(e) => upd({ time: e.target.value })} />
+                  <button type="button" className="ml-auto text-sm text-red-600" onClick={() => set("schedule", (data.schedule ?? []).filter((x) => x.id !== it.id))}>{L("মুছুন", "Delete")}</button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {SCHEDULE_ICONS.map((ic) => (
+                    <button type="button" key={ic} title={ICON_LABEL[ic][lang]} onClick={() => upd({ icon: ic })}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${it.icon === ic ? "border-sindoor bg-sindoor/10 text-sindoor" : "border-ink/10 text-ink-soft"}`}>
+                      <ScheduleIcon name={ic} className="h-6 w-6" />
+                    </button>
+                  ))}
+                </div>
+                <BiField label={L("কী হবে", "What happens")} value={it.title} onChange={(v) => upd({ title: v })} />
+              </div>
+            );
+          })}
+          <button type="button" className="w-full rounded-2xl border border-dashed border-ink/30 py-3 text-sm"
+            onClick={() => set("schedule", [...(data.schedule ?? []), { id: uid(), time: "19:00", title: emptyBi, icon: "star" }])}>+ {L("সময় যোগ করুন", "Add a moment")}</button>
         </div>
       ),
     },
@@ -242,6 +291,9 @@ export default function Editor({ initial, lang }: Props) {
             </div>
           </div>
           <Toggle label={L("কাউন্টডাউন দেখান", "Show countdown")} checked={data.countdown} onChange={(v) => set("countdown", v)} />
+          <Toggle label={L("শুরুতে বিসমিল্লাহ দেখান", "Show Bismillah at the top")} checked={!!data.bismillah} onChange={(v) => set("bismillah", v)} />
+          <Toggle label={L("ছুঁয়ে তারিখ দেখার কার্ড (Save the date)", "Tap-to-reveal \"Save the date\" card")} checked={!!data.dateReveal} onChange={(v) => set("dateReveal", v)} />
+          <Toggle label={L("পোশাকের রঙের অংশ দেখান", "Show the dress-code palette")} checked={!!data.sections.dressCode} onChange={(v) => set("sections", { ...data.sections, dressCode: v })} />
           <Toggle label={L("ম্যাপ দেখান", "Show maps")} checked={data.sections.map} onChange={(v) => set("sections", { ...data.sections, map: v })} />
         </div>
       ),
@@ -255,6 +307,7 @@ export default function Editor({ initial, lang }: Props) {
             <div><Label>{L("শেষ তারিখ", "Reply by")}</Label><input type="date" className={inputCls} value={data.rsvp.deadline ?? ""} onChange={(e) => set("rsvp", { ...data.rsvp, deadline: e.target.value })} /></div>
             <div><Label>{L("প্রতি উত্তরে সর্বোচ্চ জন", "Max per reply")}</Label><input type="number" min={1} max={20} className={inputCls} value={data.rsvp.maxHeadcount} onChange={(e) => set("rsvp", { ...data.rsvp, maxHeadcount: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} /></div>
           </div>
+          <Toggle label={L("অতিথি কোন পক্ষের, সেটা জিজ্ঞেস করুন", "Ask which side the guest is from")} checked={!!data.rsvp.askSide} onChange={(v) => set("rsvp", { ...data.rsvp, askSide: v })} />
           <p className="text-xs text-ink-soft">{L("ব্যক্তিগত লিংকে প্রতিটি অতিথির আলাদা সীমা দিতে পারবেন (অতিথি ট্যাবে)।", "Personal links can have their own limit (Guests tab).")}</p>
           <Toggle label={L("শুভকামনা চালু", "Wishes on")} checked={data.wishes.enabled} onChange={(v) => set("wishes", { ...data.wishes, enabled: v })} />
           <Toggle label={L("শুভকামনা প্রকাশের আগে আমি অনুমোদন দেব", "I approve wishes before they show")} checked={data.wishes.moderate} onChange={(v) => set("wishes", { ...data.wishes, moderate: v })} />

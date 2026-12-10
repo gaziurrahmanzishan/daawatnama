@@ -12,6 +12,9 @@ import Countdown from "./Countdown";
 import Events from "./Events";
 import RsvpForm, { type ExistingRsvp } from "./RsvpForm";
 import Wishes from "./Wishes";
+import DateReveal from "./DateReveal";
+import Schedule from "./Schedule";
+import DressCode from "./DressCode";
 
 type Props = {
   invitation: Invitation;
@@ -170,6 +173,12 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* MESSAGE + PARENTS */}
         <motion.section {...reveal} className="mt-12 text-center">
+          {d.bismillah && (
+            <div className="mb-8">
+              <p dir="rtl" lang="ar" className="text-3xl leading-loose" style={{ fontFamily: "var(--f-amiri), serif", color: colors.accent }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+              <p className="mt-1 text-sm italic" style={{ color: colors.muted }}>{t(UI.bismillahTr, lang)}</p>
+            </div>
+          )}
           <Divider design={themed} />
           <p className="mx-auto mt-6 max-w-md text-lg leading-relaxed">{t(d.message, lang)}</p>
           {!single && (
@@ -185,6 +194,13 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           )}
         </motion.section>
 
+        {/* SAVE THE DATE */}
+        {d.dateReveal && firstEvent && (
+          <motion.section {...reveal} className="mt-16">
+            <DateReveal date={firstEvent.date} lang={lang} design={themed} preview={preview} />
+          </motion.section>
+        )}
+
         {/* COUNTDOWN */}
         {d.countdown && firstEvent && (
           <motion.section {...reveal} className="mt-14">
@@ -198,6 +214,26 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <Divider design={themed} className="mt-2" />
           <Events events={events} lang={lang} design={themed} showMap={d.sections.map} coupleTitle={coupleTitle} />
         </motion.section>
+
+        {/* DAY TIMELINE */}
+        {d.sections.schedule && (d.schedule?.length ?? 0) > 0 && (
+          <motion.section {...reveal} className="mt-16">
+            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.schedule, lang)}</h2>
+            {firstEvent && <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(firstEvent.title, lang)} · {formatShortDate(firstEvent.date, lang)}</p>}
+            <Divider design={themed} className="mt-2" />
+            <Schedule items={d.schedule!} lang={lang} design={themed} />
+          </motion.section>
+        )}
+
+        {/* DRESS CODE */}
+        {d.sections.dressCode && events.some((e) => e.dressColors?.length) && (
+          <motion.section {...reveal} className="mt-16">
+            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.dressPalette, lang)}</h2>
+            <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(UI.dressPaletteSub, lang)}</p>
+            <Divider design={themed} className="mt-2" />
+            <DressCode events={events} lang={lang} design={themed} />
+          </motion.section>
+        )}
 
         {/* STORY */}
         {d.sections.story && d.story.length > 0 && (
@@ -248,6 +284,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
               maxHeadcount={viewer?.guest?.max_headcount ?? d.rsvp.maxHeadcount}
               existing={existingRsvps}
               disabled={preview || isDemo}
+              sides={d.rsvp.askSide && !single ? { a: t(d.hostA.name, lang), b: t(d.hostB.name, lang) } : undefined}
             />
           </motion.section>
         )}

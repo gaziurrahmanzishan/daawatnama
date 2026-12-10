@@ -14,6 +14,7 @@ import {
   Italiana,
   Pinyon_Script,
   Atma,
+  Amiri,
 } from "next/font/google";
 
 const anek = Anek_Bangla({ subsets: ["bengali", "latin"], variable: "--f-anek", display: "swap" });
@@ -32,9 +33,11 @@ const italiana = Italiana({ subsets: ["latin"], weight: "400", variable: "--f-it
 const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f-pinyon", display: "swap", preload: false });
 const atma = Atma({ subsets: ["bengali", "latin"], weight: ["400", "600"], variable: "--f-atma", display: "swap", preload: false });
 
+const amiri = Amiri({ subsets: ["arabic"], weight: "400", variable: "--f-amiri", display: "swap", preload: false });
+
 export const fontVariables = [
   anek, fraunces, tiro, notoSerifBn, hind, galada, baloo, cormorant, marcellus,
-  greatVibes, playfair, poppins, italiana, pinyon, atma,
+  greatVibes, playfair, poppins, italiana, pinyon, atma, amiri,
 ]
   .map((f) => f.variable)
   .join(" ");

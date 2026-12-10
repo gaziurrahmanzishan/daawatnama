@@ -17,13 +17,16 @@ type Props = {
   maxHeadcount: number;
   existing: ExistingRsvp[];
   disabled?: boolean;
+  /** When set, the guest picks which host's side they belong to. */
+  sides?: { a: string; b: string };
 };
 
-export default function RsvpForm({ invitationId, events, lang, design, guestCode, guestName, maxHeadcount, existing, disabled }: Props) {
+export default function RsvpForm({ invitationId, events, lang, design, guestCode, guestName, maxHeadcount, existing, disabled, sides }: Props) {
   const c = design.colors;
   const [name, setName] = useState(guestName ?? "");
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
+  const [side, setSide] = useState<"a" | "b" | null>(null);
   const [answers, setAnswers] = useState<Record<string, { attending: boolean | null; headcount: number }>>(() =>
     Object.fromEntries(events.map((e) => {
       const ex = existing.find((r) => r.event_id === e.id);
@@ -32,7 +35,7 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
   );
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(existing.length ? "done" : "idle");
 
-  const ready = name.trim() && events.every((e) => answers[e.id]?.attending !== null);
+  const ready = name.trim() && events.every((e) => answers[e.id]?.attending !== null) && (!sides || side);
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
@@ -43,7 +46,7 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          invitationId, guestCode, name, phone, note,
+          invitationId, guestCode, name, phone, note, side: sides ? side : null,
           answers: events.map((e) => ({ eventId: e.id, attending: !!answers[e.id].attending, headcount: answers[e.id].headcount })),
         }),
       });
@@ -77,6 +80,19 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
       <input className={field} style={fieldStyle} placeholder={t(UI.yourName, lang)} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} required />
       {!guestCode && (
         <input className={field} style={fieldStyle} placeholder={t(UI.phone, lang)} value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" maxLength={30} />
+      )}
+      {sides && (
+        <div>
+          <p className="mb-2 text-sm" style={{ color: c.muted }}>{t(UI.whichSide, lang)}</p>
+          <div className="grid grid-cols-2 gap-2 text-sm">
+            {(["a", "b"] as const).map((k) => (
+              <button type="button" key={k} onClick={() => setSide(k)} className="rounded-xl border px-3 py-2 transition"
+                style={{ borderColor: side === k ? c.accent : c.line, background: side === k ? c.accent : "transparent", color: side === k ? (design.dark ? c.bg : "#fff") : c.ink }}>
+                {lang === "bn" ? `${sides[k]}-এর পক্ষ` : `${sides[k]}${t(UI.sideOf, lang)}`}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
       {events.map((e) => {
         const a = answers[e.id];

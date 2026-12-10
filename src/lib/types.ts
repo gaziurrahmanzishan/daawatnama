@@ -25,8 +25,15 @@ export type EventItem = {
   lat?: number;
   lng?: number;
   dressCode?: BiText;
+  /** Up to 6 hex colours shown as a dress-code palette. */
+  dressColors?: string[];
   note?: BiText;
 };
+
+/** One step of the big day's run of show. */
+export type ScheduleItem = { id: string; time: string; title: BiText; icon: string };
+
+export type RsvpSide = "a" | "b";
 
 export type Person = {
   name: BiText;
@@ -55,13 +62,21 @@ export type InvitationData = {
   opening: string; // id of an opening animation
   accent?: string; // optional override of the design's accent colour
   countdown: boolean;
-  rsvp: { enabled: boolean; deadline?: string; maxHeadcount: number };
+  rsvp: { enabled: boolean; deadline?: string; maxHeadcount: number; askSide?: boolean };
+  /** Opens the message with Bismillah (Arabic + translation). */
+  bismillah?: boolean;
+  /** "Save the date" card the guest taps to reveal the date. */
+  dateReveal?: boolean;
+  /** Run of show for the main day. */
+  schedule?: ScheduleItem[];
   wishes: { enabled: boolean; moderate: boolean };
   sections: {
     story: boolean;
     gallery: boolean;
     contacts: boolean;
     map: boolean;
+    dressCode?: boolean;
+    schedule?: boolean;
   };
   defaultLang: Lang;
   hashtag?: string;
@@ -110,6 +125,7 @@ export type Rsvp = {
   phone?: string | null;
   attending: boolean;
   headcount: number;
+  side?: RsvpSide | null;
   note?: string | null;
   created_at: string;
 };

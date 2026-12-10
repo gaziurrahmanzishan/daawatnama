@@ -97,4 +97,13 @@ export const UI = {
   forEvents: { bn: "আপনার জন্য অনুষ্ঠান", en: "Your celebrations" },
   and: { bn: "ও", en: "&" },
   error: { bn: "কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।", en: "Something went wrong, please try again." },
+  saveTheDate: { bn: "তারিখটা মনে রাখুন", en: "Save the date" },
+  tapToReveal: { bn: "ছুঁয়ে দিন, তারিখ দেখুন", en: "Tap to reveal the date" },
+  schedule: { bn: "দিনের সময়সূচি", en: "The day's timeline" },
+  dressPalette: { bn: "পোশাকের রং", en: "Dress code" },
+  dressPaletteSub: { bn: "প্রতিটি অনুষ্ঠানের জন্য রঙের পরামর্শ", en: "A palette for each celebration" },
+  whichSide: { bn: "আপনি কোন পক্ষের অতিথি?", en: "Whose guest are you?" },
+  sideOf: { bn: "পক্ষ", en: "'s side" },
+  swipeMore: { bn: "আরও দেখতে সরান", en: "Swipe for more" },
+  bismillahTr: { bn: "পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে", en: "In the name of Allah, the Most Gracious, the Most Merciful" },
 } satisfies Record<string, BiText>;

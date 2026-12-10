@@ -9,6 +9,7 @@ const Body = z.object({
   name: z.string().trim().min(1).max(120),
   phone: z.string().max(30).optional().default(""),
   note: z.string().max(500).optional().default(""),
+  side: z.enum(["a", "b"]).optional().nullable(),
   answers: z.array(z.object({ eventId: z.string().max(60), attending: z.boolean(), headcount: z.number().int().min(0).max(50) })).min(1).max(20),
 });
 
@@ -18,10 +19,13 @@ export async function POST(req: Request) {
   const b = parsed.data;
   const sb = createPublicClient();
   for (const a of b.answers) {
-    const { error } = await sb.rpc("submit_rsvp", {
+    const args = {
       p_invitation: b.invitationId, p_event: a.eventId, p_name: b.name, p_phone: b.phone,
       p_attending: a.attending, p_headcount: a.headcount, p_note: b.note, p_guest_code: b.guestCode ?? null,
-    });
+    };
+    let { error } = await sb.rpc("submit_rsvp", b.side ? { ...args, p_side: b.side } : args);
+    // Older database without the p_side parameter: save the answer without the side.
+    if (error && b.side && /p_side|function/i.test(error.message)) ({ error } = await sb.rpc("submit_rsvp", args));
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
   }
   after(() => notifyRsvp(b.invitationId, b.name, b.answers, b.note || undefined));

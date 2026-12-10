@@ -31,7 +31,8 @@ const weddingData = (): InvitationData => ({
       venueName: { bn: "বকুলতলা লন", en: "Bokultola Lawn" },
       address: { bn: "গুলশান ২, ঢাকা", en: "Gulshan 2, Dhaka" },
       lat: 23.7925, lng: 90.4078,
-      dressCode: { bn: "হলুদ ও সবুজ", en: "Yellow & green" },
+      dressCode: { bn: "হলুদ, গাঁদা-কমলা আর কলাপাতা সবুজ", en: "Turmeric, marigold and banana-leaf green" },
+      dressColors: ["#e9a826", "#f08a24", "#6a9a3a", "#f4d77a"],
     },
     {
       id: "ev-wedding", kind: "wedding",
@@ -40,6 +41,8 @@ const weddingData = (): InvitationData => ({
       venueName: { bn: "শাপলা কনভেনশন হল", en: "Shapla Convention Hall" },
       address: { bn: "বনানী, ঢাকা", en: "Banani, Dhaka" },
       lat: 23.7937, lng: 90.4066,
+      dressCode: { bn: "লাল, সোনালি আর ক্রিম", en: "Red, gold and ivory" },
+      dressColors: ["#a3201c", "#c9a24a", "#f3e7cf", "#5b1a2a"],
     },
     {
       id: "ev-walima", kind: "walima",
@@ -48,6 +51,8 @@ const weddingData = (): InvitationData => ({
       venueName: { bn: "নীলাম্বর ব্যাঙ্কুয়েট", en: "Nilambor Banquet" },
       address: { bn: "উত্তরা সেক্টর ৭, ঢাকা", en: "Uttara Sector 7, Dhaka" },
       lat: 23.8759, lng: 90.3795,
+      dressCode: { bn: "হালকা প্যাস্টেল", en: "Soft pastels" },
+      dressColors: ["#cdb4db", "#bde0c6", "#f6d6ad", "#a9c7e8"],
     },
   ],
   story: [
@@ -63,9 +68,18 @@ const weddingData = (): InvitationData => ({
   music: null,
   opening: "thread",
   countdown: true,
-  rsvp: { enabled: true, deadline: futureDate(30), maxHeadcount: 4 },
+  rsvp: { enabled: true, deadline: futureDate(30), maxHeadcount: 4, askSide: true },
   wishes: { enabled: true, moderate: true },
-  sections: { story: true, gallery: true, contacts: true, map: true },
+  bismillah: true,
+  dateReveal: true,
+  schedule: [
+    { id: "t1", time: "18:30", title: { bn: "অতিথিদের আগমন", en: "Guests arrive" }, icon: "lantern" },
+    { id: "t2", time: "19:00", title: { bn: "বিয়ে পড়ানো", en: "The Nikah" }, icon: "mosque" },
+    { id: "t3", time: "19:45", title: { bn: "আংটি বদল", en: "Exchange of rings" }, icon: "rings" },
+    { id: "t4", time: "20:30", title: { bn: "নৈশভোজ", en: "Dinner is served" }, icon: "dinner" },
+    { id: "t5", time: "22:00", title: { bn: "কনে বিদায়", en: "The Bidaay" }, icon: "palki" },
+  ],
+  sections: { story: true, gallery: true, contacts: true, map: true, dressCode: true, schedule: true },
   defaultLang: "bn",
   hashtag: "#AriyanWedsMehrin",
 });
@@ -83,6 +97,13 @@ const holudData = (): InvitationData => {
     quote: undefined,
     events: [base.events[0]],
     story: [],
+    bismillah: false,
+    schedule: [
+      { id: "t1", time: "16:00", title: { bn: "অতিথিদের আগমন", en: "Guests arrive" }, icon: "lantern" },
+      { id: "t2", time: "16:30", title: { bn: "হলুদ ছোঁয়ানো", en: "Turmeric ceremony" }, icon: "holud" },
+      { id: "t3", time: "17:30", title: { bn: "মেহেদি ও গান", en: "Mehendi & songs" }, icon: "music" },
+      { id: "t4", time: "19:30", title: { bn: "খাওয়াদাওয়া", en: "Dinner" }, icon: "dinner" },
+    ],
     hashtag: "#HoludHangama",
   };
 };
@@ -109,6 +130,14 @@ const birthdayData = (): InvitationData => ({
     },
   ],
   story: [],
+  bismillah: false,
+  rsvp: { enabled: true, maxHeadcount: 4, askSide: false },
+  schedule: [
+    { id: "t1", time: "17:30", title: { bn: "খেলাধুলা", en: "Games" }, icon: "balloon" },
+    { id: "t2", time: "18:30", title: { bn: "কেক কাটা", en: "Cake cutting" }, icon: "cake" },
+    { id: "t3", time: "19:00", title: { bn: "খাওয়াদাওয়া", en: "Dinner" }, icon: "dinner" },
+  ],
+  sections: { story: false, gallery: true, contacts: true, map: true, dressCode: false, schedule: true },
   hashtag: "#AyeshaTurns5",
 });
 

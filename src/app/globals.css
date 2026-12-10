@@ -64,3 +64,6 @@ body {
 @keyframes dot-bounce { 0%,80%,100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-4px); opacity: 1; } }
 @keyframes sent-pop { from { transform: scale(.4) rotate(-15deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .send-btn, .send-btn *, .send-btn::after, .sent-env { animation: none !important; transition: none !important; } }
+
+.wish-track { scrollbar-width: none; }
+.wish-track::-webkit-scrollbar { display: none; }

@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import type { Design } from "@/designs/registry";
 import { t, UI } from "@/lib/i18n";
@@ -10,6 +11,7 @@ type W = { id: string; name: string; message: string; created_at: string };
 const DEMO: W[] = [
   { id: "1", name: "Nabila", message: "দুজনের জন্য অনেক অনেক ভালোবাসা আর দোয়া! 💛", created_at: "" },
   { id: "2", name: "Tanvir Bhai", message: "Wishing you a lifetime of laughter together.", created_at: "" },
+  { id: "3", name: "রুমানা খালা", message: "আল্লাহ তোমাদের জীবন সুখ, ধৈর্য আর বরকতে ভরিয়ে দিন।", created_at: "" },
 ];
 
 export default function Wishes({ invitationId, lang, design, guestCode, guestName, disabled }: { invitationId: string; lang: Lang; design: Design; guestCode?: string; guestName?: string; disabled?: boolean }) {
@@ -53,14 +55,26 @@ export default function Wishes({ invitationId, lang, design, guestCode, guestNam
           {state === "sending" ? t(UI.sending, lang) : t(UI.send, lang)}
         </button>
       </form>
-      <div className="mt-6 space-y-3">
-        {list.map((w) => (
-          <div key={w.id} className="rounded-2xl border p-4" style={{ borderColor: c.line, background: c.surface }}>
-            <p className="leading-relaxed">“{w.message}”</p>
-            <p className="mt-2 text-sm" style={{ color: c.accent }}>— {w.name}</p>
+      {list.length > 0 && (
+        <>
+          <div className="wish-track -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3">
+            {list.map((w, i) => (
+              <motion.figure
+                key={w.id}
+                className="relative w-[78%] shrink-0 snap-center rounded-3xl border p-6 pt-8"
+                style={{ borderColor: c.line, background: c.surface, rotate: i % 2 ? 1.2 : -1.2 }}
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: Math.min(i, 4) * 0.08 }}
+              >
+                <span className="absolute left-5 top-1 text-5xl leading-none" style={{ color: c.accent, fontFamily: "Georgia, serif" }} aria-hidden>“</span>
+                <blockquote className="leading-relaxed">{w.message}</blockquote>
+                <figcaption className="mt-3 text-sm" style={{ color: c.accent }}>— {w.name}</figcaption>
+              </motion.figure>
+            ))}
           </div>
-        ))}
-      </div>
+          {list.length > 1 && <p className="mt-1 text-center text-xs" style={{ color: c.muted }}>{t(UI.swipeMore, lang)} →</p>}
+        </>
+      )}
     </div>
   );
 }
