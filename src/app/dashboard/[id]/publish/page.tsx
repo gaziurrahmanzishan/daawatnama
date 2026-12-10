@@ -6,7 +6,7 @@ import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
 import { adminEmails, sendEmail, siteUrl } from "@/lib/email/send";
-import { adminNewPaymentEmail, paymentReceivedEmail } from "@/lib/email/templates";
+import { adminNewPaymentEmail, paymentReceivedEmail, publishedEmail } from "@/lib/email/templates";
 import { inviteTitle } from "@/lib/invite";
 import type { InvitationData } from "@/lib/types";
 import { bkashConfigured } from "@/lib/bkash";
@@ -26,12 +26,23 @@ async function submitPayment(form: FormData) {
     trx_id: String(form.get("trx") || "").trim().slice(0, 40),
     sender: String(form.get("sender") || "").trim().slice(0, 20),
   };
-  const { error } = await sb.from("orders").insert(order);
-  if (!error) {
-    await Promise.all([
-      sendEmail(user.email, paymentReceivedEmail({ title: inviteTitle({ data: row.data as InvitationData }, "bn"), amount: order.amount, method: order.method, trx: order.trx_id, slug: row.slug, dashboardUrl: `${siteUrl()}/dashboard/${inv}` })),
-      sendEmail(adminEmails(), adminNewPaymentEmail({ slug: row.slug, email: user.email ?? "", amount: order.amount, method: order.method, trx: order.trx_id, sender: order.sender, adminUrl: `${siteUrl()}/admin` })),
-    ]);
+  const { data: created, error } = await sb.from("orders").insert(order).select("id").single();
+  if (!error && created) {
+    // If the admin already entered this TrxID from their bKash app, the order is approved right away.
+    const { data: approved } = await sb.rpc("match_my_order", { p_order: created.id });
+    const title = inviteTitle({ data: row.data as InvitationData }, "bn");
+    const base = siteUrl();
+    if (approved) {
+      await Promise.all([
+        sendEmail(user.email, publishedEmail({ title, amount: order.amount, link: `${base}/${row.slug}`, dashboardUrl: `${base}/dashboard/${inv}/guests` })),
+        sendEmail(adminEmails(), adminNewPaymentEmail({ slug: row.slug, email: user.email ?? "", amount: order.amount, method: `${order.method} (auto-matched)`, trx: order.trx_id, sender: order.sender, adminUrl: `${base}/admin` })),
+      ]);
+    } else {
+      await Promise.all([
+        sendEmail(user.email, paymentReceivedEmail({ title, amount: order.amount, method: order.method, trx: order.trx_id, slug: row.slug, dashboardUrl: `${base}/dashboard/${inv}` })),
+        sendEmail(adminEmails(), adminNewPaymentEmail({ slug: row.slug, email: user.email ?? "", amount: order.amount, method: order.method, trx: order.trx_id, sender: order.sender, adminUrl: `${base}/admin` })),
+      ]);
+    }
   }
   revalidatePath(`/dashboard/${inv}/publish`);
 }

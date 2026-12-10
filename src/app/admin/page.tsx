@@ -6,11 +6,13 @@ import { getUser } from "@/lib/supabase/server";
 import { sendEmail, siteUrl } from "@/lib/email/send";
 import { paymentRejectedEmail, publishedEmail } from "@/lib/email/templates";
 import { bkashConfigured, bkashMode } from "@/lib/bkash";
+import { parseReceipts } from "@/lib/trx-parse";
 import { getPublicSettings, PROVIDERS, whatsappLink, type PaymentMethod, type SupportSettings } from "@/lib/settings";
 
 export const metadata = { title: "Admin" };
 
-type Order = { id: string; created_at: string; slug: string; design: string; owner_email: string; amount: number; method: string; trx_id: string; sender: string; status: string; invitation_id: string };
+type Order = { id: string; created_at: string; slug: string; design: string; owner_email: string; amount: number; method: string; trx_id: string; sender: string; status: string; flag: string | null; invitation_id: string };
+type ReceiptRow = { id: string; trx_id: string; amount: number | null; sender: string | null; matched_slug: string | null; created_at: string };
 type Stats = { orders_pending: number; orders_paid: number; orders_rejected: number; orders_today: number; revenue_paid: number; revenue_month: number; invitations: number; published: number; users: number };
 
 async function requireAdmin() {
@@ -36,6 +38,32 @@ async function setOrder(form: FormData) {
       if (status === "rejected") await sendEmail(o.owner_email, paymentRejectedEmail({ title: `/${o.slug}`, trx: o.trx_id, publishUrl: `${base}/dashboard/${o.invitation_id}/publish` }));
     }
   }
+  revalidatePath("/admin");
+}
+
+async function addReceipts(form: FormData) {
+  "use server";
+  const sb = await requireAdmin();
+  const items = parseReceipts(String(form.get("text") || ""));
+  let q = `found=${items.length}`;
+  if (items.length) {
+    const { data, error } = await sb.rpc("admin_add_receipts", { p_items: items });
+    if (error) q += "&err=1";
+    else {
+      const res = data as { added: number; duplicates: number; approved: { invitation_id: string; slug: string; amount: number; owner_email: string }[] };
+      const base = siteUrl();
+      await Promise.all(res.approved.map((o) => sendEmail(o.owner_email, publishedEmail({ title: `/${o.slug}`, amount: o.amount, link: `${base}/${o.slug}`, dashboardUrl: `${base}/dashboard/${o.invitation_id}/guests` }))));
+      q += `&added=${res.added}&dup=${res.duplicates}&approved=${res.approved.length}`;
+    }
+  }
+  revalidatePath("/admin");
+  redirect(`/admin?${q}#receipts`);
+}
+
+async function deleteReceipt(form: FormData) {
+  "use server";
+  const sb = await requireAdmin();
+  await sb.rpc("admin_delete_receipt", { p_id: String(form.get("id")) });
   revalidatePath("/admin");
 }
 
@@ -82,7 +110,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const sb = await requireAdmin();
   const sp = await searchParams;
   const filter = typeof sp.status === "string" ? sp.status : "all";
-  const [{ data: orders }, { data: statsRaw }, settings] = await Promise.all([sb.rpc("admin_orders"), sb.rpc("admin_stats"), getPublicSettings()]);
+  const [{ data: orders }, { data: statsRaw }, settings, { data: receiptsRaw }] = await Promise.all([sb.rpc("admin_orders"), sb.rpc("admin_stats"), getPublicSettings(), sb.rpc("admin_receipts")]);
+  const receipts = (receiptsRaw ?? []) as ReceiptRow[];
+  const one = (k: string) => (typeof sp[k] === "string" ? Number(sp[k]) : undefined);
+  const result = sp.found !== undefined ? { found: one("found") ?? 0, added: one("added") ?? 0, dup: one("dup") ?? 0, approved: one("approved") ?? 0, err: !!sp.err } : null;
   const stats = (statsRaw ?? {}) as Partial<Stats>;
   const all = (orders ?? []) as Order[];
   const shown = filter === "all" ? all : all.filter((o) => o.status === filter);
@@ -114,7 +145,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
       </div>
 
       <nav className="mt-6 flex flex-wrap gap-2 text-sm">
-        {[["#overview", "সারসংক্ষেপ"], ["#orders", "অর্ডার"], ["#methods", "পেমেন্ট মেথড"], ["#bkash", "বিকাশ গেটওয়ে"], ["#support", "সাপোর্ট (WhatsApp)"]].map(([h, l]) => (
+        {[["#overview", "সারসংক্ষেপ"], ["#receipts", "TrxID মেলান"], ["#orders", "অর্ডার"], ["#methods", "পেমেন্ট মেথড"], ["#bkash", "বিকাশ গেটওয়ে"], ["#support", "সাপোর্ট (WhatsApp)"]].map(([h, l]) => (
           <a key={h} href={h} className="btn btn-ghost px-4 py-1.5">{l}</a>
         ))}
       </nav>
@@ -126,6 +157,39 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
             <p className={`mt-1 text-2xl font-semibold ${cls ?? ""}`}>{value}</p>
           </div>
         ))}
+      </section>
+
+      <section id="receipts" className="mt-10 scroll-mt-6">
+        <h2 className="text-2xl font-semibold">বিকাশ থেকে TrxID মেলান (অটো অনুমোদন)</h2>
+        <p className="mt-1 text-sm text-ink-soft">বিকাশ অ্যাপ বা SMS থেকে টাকা পাওয়ার মেসেজ পুরোটা কপি করে এখানে পেস্ট করুন। চাইলে শুধু TrxID আর টাকার পরিমাণও লিখতে পারেন, প্রতি লাইনে একটা। কাস্টমারের দেওয়া TrxID মিলে গেলে আর টাকা ঠিক থাকলে অর্ডার নিজে থেকেই অনুমোদন হবে, দাওয়াত লাইভ হবে। আগে আপনি দিন বা আগে কাস্টমার দিক, যেকোনো ক্রমেই মিলবে।</p>
+        {result && (
+          <div className={`mt-3 rounded-2xl p-4 text-sm ${result.err ? "bg-red-50 text-red-700" : result.approved ? "bg-leaf/10 text-leaf" : "bg-paper-2"}`}>
+            {result.err ? "সেভ করা যায়নি, আবার চেষ্টা করুন।" : result.found === 0 ? "কোনো TrxID খুঁজে পাইনি। মেসেজে \"TrxID\" লেখাটা আছে কিনা দেখুন।" : `${result.found}টা TrxID পেয়েছি · ${result.added}টা নতুন সেভ হয়েছে${result.dup ? ` · ${result.dup}টা আগেই ছিল` : ""} · ${result.approved}টা অর্ডার অটো অনুমোদন হয়েছে`}
+          </div>
+        )}
+        <form action={addReceipts} className="mt-4 card p-5">
+          <textarea name="text" rows={5} required placeholder={"যেমন:\nYou have received Tk 1,290.00 from 017XXXXXXXX. Fee Tk 0.00. Balance Tk 5,420.50. TrxID BKA7H3K9QZ at 10/12/2026 22:10\n\nঅথবা: BKA7H3K9QZ 1290"} className={`${field} w-full font-mono`} />
+          <button className="btn btn-primary mt-3 px-6 py-2.5 text-paper">মেলান ও সেভ করুন</button>
+        </form>
+        {receipts.length > 0 && (
+          <div className="mt-4 overflow-x-auto card">
+            <table className="w-full text-sm">
+              <thead className="bg-paper text-left text-xs text-ink-soft"><tr><th className="p-3">TrxID</th><th className="p-3">টাকা</th><th className="p-3">প্রেরক</th><th className="p-3">অবস্থা</th><th className="p-3">যোগ করেছেন</th><th className="p-3"></th></tr></thead>
+              <tbody>
+                {receipts.map((r) => (
+                  <tr key={r.id} className="border-t border-ink/5">
+                    <td className="p-3 font-mono">{r.trx_id}</td>
+                    <td className="p-3">{r.amount != null ? `৳${r.amount}` : "-"}</td>
+                    <td className="p-3 text-xs">{r.sender ?? "-"}</td>
+                    <td className="p-3">{r.matched_slug ? <span className="text-leaf">✓ মিলেছে: /{r.matched_slug}</span> : <span className="text-ink-soft">কাস্টমারের অপেক্ষায়</span>}</td>
+                    <td className="p-3 text-xs">{new Date(r.created_at).toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })}</td>
+                    <td className="p-3">{!r.matched_slug && <form action={deleteReceipt}><input type="hidden" name="id" value={r.id} /><button className="text-xs text-red-600">মুছুন</button></form>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section id="orders" className="mt-10 scroll-mt-6">
@@ -150,7 +214,8 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                   <td className="p-3 text-xs">{o.owner_email}</td>
                   <td className="p-3">৳{o.amount}</td>
                   <td className="p-3 text-xs">{o.method === "bkash-pgw" ? "bKash (অটো)" : o.method} · <b>{o.trx_id}</b>{o.sender ? ` · ${o.sender}` : ""}</td>
-                  <td className="p-3"><span className={`rounded-full px-2 py-0.5 text-xs ${o.status === "paid" ? "bg-leaf/15 text-leaf" : o.status === "pending" ? "bg-turmeric/30" : "bg-red-50 text-red-700"}`}>{STATUS_BN[o.status] ?? o.status}</span></td>
+                  <td className="p-3"><span className={`rounded-full px-2 py-0.5 text-xs ${o.status === "paid" ? "bg-leaf/15 text-leaf" : o.status === "pending" ? "bg-turmeric/30" : "bg-red-50 text-red-700"}`}>{STATUS_BN[o.status] ?? o.status}</span>
+                    {o.status === "pending" && o.flag && <span className="mt-1 block text-xs text-red-600">{o.flag === "amount_low" ? "⚠ টাকা কম এসেছে" : "⚠ এই TrxID আগেই ব্যবহার হয়েছে"}</span>}</td>
                   <td className="p-3">
                     {o.status === "pending" && (
                       <form action={setOrder} className="flex gap-1">

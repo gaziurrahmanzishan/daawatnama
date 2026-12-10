@@ -54,6 +54,7 @@ export type Design = {
   art: string;
 };
 
+// Keep in sync with public.design_prices in Supabase (used by TrxID auto-match, migration 0006).
 export const TIER_PRICE: Record<Tier, number> = {
   classic: 690,
   signature: 1290,
