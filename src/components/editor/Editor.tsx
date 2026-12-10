@@ -344,13 +344,24 @@ export default function Editor({ initial, lang }: Props) {
             </div>
           </div>
           <div>
-            <Label>{L("অতিথি প্রথমে কোন ভাষায় দেখবেন", "Default language for guests")}</Label>
+            <Label hint={L("\"দুটোই\" দিলে অতিথি বাটন চেপে ভাষা বদলাতে পারবেন", "With \"Both\" guests get a switch")}>{L("দাওয়াতের ভাষা", "Invitation language")}</Label>
+            <div className="flex flex-wrap gap-2">
+              {([["bn", "শুধু বাংলা", "Bangla only"], ["en", "শুধু ইংরেজি", "English only"], ["both", "দুটোই, সুইচসহ", "Both, with a switch"]] as const).map(([m, b, e]) => (
+                <button key={m} type="button" onClick={() => { set("langMode", m); if (m !== "both") { set("defaultLang", m); setPreviewLang(m); } }}
+                  className={`rounded-full border px-4 py-2 text-sm ${(data.langMode ?? "both") === m ? "border-sindoor bg-sindoor text-paper" : "border-ink/15 bg-white"}`}>{L(b, e)}</button>
+              ))}
+            </div>
+          </div>
+          {(data.langMode ?? "both") === "both" && (
+          <div>
+            <Label>{L("অতিথি প্রথমে কোন ভাষায় দেখবেন", "Guests see first")}</Label>
             <div className="flex gap-2">
               {(["bn", "en"] as const).map((l) => (
                 <button key={l} type="button" onClick={() => { set("defaultLang", l); setPreviewLang(l); }} className={`rounded-full border px-4 py-2 text-sm ${data.defaultLang === l ? "border-sindoor bg-sindoor text-paper" : "border-ink/15 bg-white"}`}>{l === "bn" ? "বাংলা" : "English"}</button>
               ))}
             </div>
           </div>
+          )}
           <a href={`/dashboard/${initial.id}/publish`} className="block btn btn-primary py-3 text-center text-paper">{L("সব ঠিক আছে? প্রকাশ করুন →", "All good? Publish →")}</a>
         </div>
       ),
@@ -358,7 +369,7 @@ export default function Editor({ initial, lang }: Props) {
   ];
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-5 py-6 lg:grid-cols-[1fr_400px]">
+    <div className={`mx-auto grid max-w-6xl gap-6 px-5 py-6 lg:grid-cols-[1fr_400px] ${data.langMode && data.langMode !== "both" ? `lang-only-${data.langMode}` : ""}`}>
       <div className={mobilePreview ? "hidden lg:block" : ""}>
         <div className="no-scrollbar -mx-1 mb-4 flex gap-1 overflow-x-auto pb-1">
           {STEPS.map((s, i) => (
@@ -387,7 +398,7 @@ export default function Editor({ initial, lang }: Props) {
           <div className="mb-2 flex items-center justify-between text-xs">
             <span className="text-ink-soft">{L("লাইভ প্রিভিউ", "Live preview")}</span>
             <div className="flex gap-1">
-              {(["bn", "en"] as const).map((l) => (
+              {(data.langMode && data.langMode !== "both" ? [data.langMode] : (["bn", "en"] as const)).map((l) => (
                 <button key={l} type="button" onClick={() => setPreviewLang(l)} className={`rounded-full px-2.5 py-1 ${previewLang === l ? "bg-ink text-paper" : "bg-white ring-1 ring-ink/10"}`}>{l === "bn" ? "বাং" : "EN"}</button>
               ))}
             </div>

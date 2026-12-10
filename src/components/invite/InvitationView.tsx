@@ -30,7 +30,8 @@ type Props = {
 export default function InvitationView({ invitation, viewer, existingRsvps = [], preview, previewLang }: Props) {
   const design = getDesign(invitation.design);
   const d = invitation.data;
-  const [ownLang, setLang] = useState<Lang>(d.defaultLang ?? "bn");
+  const langMode = d.langMode ?? "both";
+  const [ownLang, setLang] = useState<Lang>(langMode === "both" ? (d.defaultLang ?? "bn") : langMode);
   const lang = previewLang ?? ownLang;
   const [opened, setOpened] = useState(!!preview);
   const [playing, setPlaying] = useState(false);
@@ -113,14 +114,14 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
       {/* floating controls */}
       <div className={`${preview ? "absolute" : "fixed"} right-3 top-3 z-40 flex gap-2`}>
-        <button
+        {langMode === "both" && <button
           onClick={() => setLang(bn ? "en" : "bn")}
           className="rounded-full border px-3 py-1 text-xs backdrop-blur"
           style={{ borderColor: colors.line, background: `${colors.surface}cc`, color: colors.ink }}
           aria-label="Switch language"
         >
           {bn ? "EN" : "বাং"}
-        </button>
+        </button>}
         {d.music?.url && (
           <button onClick={toggleMusic} className="rounded-full border px-3 py-1 text-xs backdrop-blur" style={{ borderColor: colors.line, background: `${colors.surface}cc`, color: colors.ink }} aria-label={t(UI.music, lang)}>
             {playing ? "❚❚" : "♪"}

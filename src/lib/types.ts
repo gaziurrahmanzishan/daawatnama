@@ -79,6 +79,8 @@ export type InvitationData = {
     schedule?: boolean;
   };
   defaultLang: Lang;
+  /** Which languages the invitation is written in. "both" shows guests a বাং/EN switch. Default "both". */
+  langMode?: Lang | "both";
   hashtag?: string;
 };
 

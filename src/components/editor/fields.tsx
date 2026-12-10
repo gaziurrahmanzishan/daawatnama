@@ -23,7 +23,7 @@ export function BiField({ label, value, onChange, multiline, placeholder }: { la
       <Label>{label}</Label>
       <div className="grid gap-2 sm:grid-cols-2">
         {(["bn", "en"] as const).map((k) => (
-          <div key={k} className="relative">
+          <div key={k} className="relative" data-lang={k}>
             <span className="pointer-events-none absolute right-2 top-2 text-[10px] uppercase text-ink-soft">{k === "bn" ? "বাংলা" : "EN"}</span>
             <Tag
               className={`${inputCls} pr-12`}
