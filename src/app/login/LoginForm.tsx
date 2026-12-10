@@ -15,8 +15,17 @@ export default function LoginForm({ lang, next }: { lang: Lang; next: string }) 
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
     setState("sending");
-    const { error } = await createClient().auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
-    if (error) { setMsg(error.message); setState("error"); } else setState("sent");
+    setMsg("");
+    try {
+      const req = createClient().auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
+      const timeout = new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), 20000));
+      const { error } = await Promise.race([req, timeout]);
+      if (error) throw error;
+      setState("sent");
+    } catch (err) {
+      setMsg(friendlyError(err instanceof Error ? err.message : String(err), bn));
+      setState("error");
+    }
   }
 
   async function google() {
@@ -25,8 +34,9 @@ export default function LoginForm({ lang, next }: { lang: Lang; next: string }) 
 
   if (state === "sent") {
     return (
-      <div className="mt-6 rounded-2xl bg-leaf/10 p-4 text-sm text-leaf">
-        {bn ? `${email} ঠিকানায় একটি লগইন লিংক পাঠানো হয়েছে। ইমেইল খুলে লিংকে ক্লিক করুন।` : `We sent a login link to ${email}. Open your email and click it.`}
+      <div className="mt-6 flex items-start gap-3 rounded-2xl bg-leaf/10 p-4 text-sm text-leaf">
+        <span className="sent-env text-2xl" aria-hidden>💌</span>
+        <span>{bn ? `${email} ঠিকানায় একটি লগইন লিংক পাঠানো হয়েছে। ইমেইল খুলে লিংকে ক্লিক করুন।` : `We sent a login link to ${email}. Open your email and click it.`}</span>
       </div>
     );
   }
@@ -43,10 +53,33 @@ export default function LoginForm({ lang, next }: { lang: Lang; next: string }) 
       <form onSubmit={sendLink} className="space-y-3">
         <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={bn ? "আপনার ইমেইল" : "Your email"} className="w-full rounded-xl border border-ink/15 px-4 py-3 outline-none focus:border-sindoor" />
         {state === "error" && <p className="text-sm text-red-600">{msg}</p>}
-        <button disabled={state === "sending"} className="w-full rounded-full bg-sindoor py-3 text-paper disabled:opacity-50">
-          {state === "sending" ? "…" : bn ? "ইমেইলে লগইন লিংক পাঠান" : "Email me a login link"}
+        <button disabled={state === "sending"} data-sending={state === "sending"} aria-live="polite" className="send-btn flex w-full items-center justify-center gap-2 rounded-full py-3 font-medium text-paper">
+          <EnvelopeIcon />
+          {state === "sending" ? (
+            <span className="flex items-center">{bn ? "লিংক পাঠানো হচ্ছে" : "Sending your link"}<span className="send-dots ml-1" aria-hidden><span /><span /><span /></span></span>
+          ) : bn ? "ইমেইলে লগইন লিংক পাঠান" : "Email me a login link"}
         </button>
       </form>
     </div>
   );
+}
+
+function EnvelopeIcon() {
+  return (
+    <svg className="env h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="m3.8 7 8.2 6 8.2-6" />
+    </svg>
+  );
+}
+
+function friendlyError(m: string, bn: boolean) {
+  const s = m.toLowerCase();
+  if (s.includes("rate") || s.includes("seconds") || s.includes("too many"))
+    return bn ? "অল্প সময়ে অনেকবার চেষ্টা হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।" : "Too many attempts. Please try again in a minute.";
+  if (s === "timeout" || s.includes("fetch") || s.includes("network"))
+    return bn ? "সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।" : "Couldn't reach the server. Check your connection and try again.";
+  if (s.includes("invalid") && s.includes("email"))
+    return bn ? "ইমেইল ঠিকানাটা সঠিক নয়।" : "That email address looks invalid.";
+  return bn ? `লিংক পাঠানো যায়নি (${m})। আবার চেষ্টা করুন।` : `Couldn't send the link (${m}). Please try again.`;
 }
