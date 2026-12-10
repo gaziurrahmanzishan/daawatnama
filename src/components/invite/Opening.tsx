@@ -184,7 +184,7 @@ function Exit({ kind, opened, design, face }: { kind: string; opened: boolean; d
               animate={opened ? { rotate: i ? 35 : -35, x: i ? 60 : -60, y: 80, opacity: 0 } : {}}
               transition={{ duration: 1, ease: "easeIn" }}>
               <div className="h-20 w-20 rounded-full shadow-lg" style={{ marginLeft: i ? -40 : 0, background: `radial-gradient(circle at 35% 30%, ${c.accent2}, ${c.accent} 60%)` }}>
-                <div className="flex h-full items-center justify-center text-2xl text-white/90" style={{ fontFamily: "var(--f-galada)" }}>দা</div>
+                <div className="flex h-full items-center justify-center text-2xl text-white/90" style={{ fontFamily: "var(--f-un)" }}>দা</div>
               </div>
             </motion.div>
           ))}

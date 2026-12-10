@@ -14,9 +14,9 @@ const C = {
   line: "#ead9bd",
 };
 
-const BN = "'Noto Serif Bengali','Hind Siliguri','Noto Sans Bengali','Kohinoor Bangla',Vrinda,serif";
+const BN = "'UN Bangla','Noto Sans Bengali','Kohinoor Bangla',Vrinda,sans-serif";
 const EN = "Georgia,'Times New Roman',serif";
-const SANS = "'Hind Siliguri','Noto Sans Bengali',Segoe UI,Roboto,Helvetica,Arial,sans-serif";
+const SANS = "'UN Bangla','Noto Sans Bengali',Segoe UI,Roboto,Helvetica,Arial,sans-serif";
 
 export type EmailRow = { label: string; value: string };
 
@@ -66,7 +66,7 @@ export function renderEmail(c: EmailContent, base = ASSET_BASE): string {
     : "";
 
   return `<!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><style>@font-face{font-family:'UN Bangla';font-weight:400;src:url(${ASSET_BASE}/fonts/UNBangla-Regular.woff2) format('woff2')}@font-face{font-family:'UN Bangla';font-weight:700;src:url(${ASSET_BASE}/fonts/UNBangla-Bold.woff2) format('woff2')}</style>
 <title>${esc(c.titleBn)}</title></head>
 <body style="margin:0;padding:0;background:${C.page};-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(c.preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>

@@ -8,7 +8,7 @@ export default function Logo({ className = "", lang = "bn" }: { className?: stri
         <path d="M20 19.5 c-2 2 -2 5 0 7 c2 -2 2 -5 0 -7z" fill="#c2361f" />
       </svg>
       <span className="leading-none">
-        <span className="block text-xl" style={{ fontFamily: "var(--f-galada)" }}>দাওয়াতনামা</span>
+        <span className="block text-xl font-bold" style={{ fontFamily: "var(--f-un)" }}>দাওয়াতনামা</span>
         <span className="block text-[10px] tracking-[0.35em] text-ink-soft uppercase" style={{ fontFamily: "var(--f-fraunces)" }}>
           Daawatnama
         </span>

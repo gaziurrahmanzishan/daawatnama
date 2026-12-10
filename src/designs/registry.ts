@@ -58,7 +58,7 @@ export const DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-fraunces)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-tiro)", bnBody: "var(--f-hind)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "royal",
     art: "/art/nakshi.webp",
@@ -77,7 +77,7 @@ export const DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-poppins)",
-      bnDisplay: "var(--f-galada)", bnBody: "var(--f-hind)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "garland",
     art: "/art/genda.webp",
@@ -96,7 +96,7 @@ export const DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-notoserifbn)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "royal",
     art: "/art/jamdani.webp",
@@ -115,7 +115,7 @@ export const DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-hind)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "bloom",
     art: "/art/shapla.webp",
@@ -134,7 +134,7 @@ export const DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-hind)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "arch",
     art: "/art/noor.webp",
@@ -152,8 +152,8 @@ export const DESIGNS: Design[] = [
       accent: "#e6397a", accent2: "#00a6a6", line: "#e6397a33",
     },
     fonts: {
-      script: "var(--f-baloo)", display: "var(--f-baloo)", body: "var(--f-poppins)",
-      bnDisplay: "var(--f-atma)", bnBody: "var(--f-baloo)",
+      script: "var(--f-un)", display: "var(--f-un)", body: "var(--f-poppins)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "popup",
     art: "/art/rongdhonu.webp",
@@ -172,7 +172,7 @@ export const DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-anek)", bnBody: "var(--f-anek)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
     defaultOpening: "envelope",
     art: "/art/kagoj.webp",

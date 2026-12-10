@@ -46,7 +46,7 @@ export default async function Home() {
               <p className="inline-block rounded-full border border-sindoor/30 bg-sindoor/5 px-3 py-1 text-sm text-sindoor">
                 {bn ? "বিয়ে · হলুদ · ওয়ালিমা · জন্মদিন · আকিকা" : "Wedding · Holud · Walima · Birthday · Aqiqah"}
               </p>
-              <h1 className="mt-5 text-5xl leading-[1.15] md:text-6xl" style={{ fontFamily: bn ? "var(--f-galada)" : "var(--f-fraunces)" }}>
+              <h1 className="mt-5 text-5xl leading-[1.15] md:text-6xl" style={{ fontFamily: bn ? "var(--f-un)" : "var(--f-fraunces)" }}>
                 {bn ? <>দাওয়াত হোক <span className="text-sindoor">মনে রাখার মতো</span></> : <>Invitations worth <span className="text-sindoor">remembering</span></>}
               </h1>
               <p className="mt-5 max-w-lg text-lg text-ink-soft">

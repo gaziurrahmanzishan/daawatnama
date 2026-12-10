@@ -9,9 +9,9 @@
   --color-sindoor-dark: #9a2716;
   --color-leaf: #23533f;
   --color-turmeric: #e9a826;
-  --font-brand: var(--f-fraunces), var(--f-anek), serif;
-  --font-sans: var(--f-anek), system-ui, sans-serif;
-  --font-bn-display: var(--f-galada), var(--f-anek), serif;
+  --font-brand: var(--f-fraunces), var(--f-un), serif;
+  --font-sans: var(--f-un), system-ui, sans-serif;
+  --font-bn-display: var(--f-un), var(--f-un), serif;
 }
 
 body {
