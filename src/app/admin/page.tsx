@@ -36,7 +36,7 @@ export default async function Admin() {
     <main className="mx-auto max-w-6xl px-5 py-8">
       <div className="flex items-center justify-between"><Link href="/dashboard"><Logo /></Link><span className="rounded-full bg-turmeric/30 px-3 py-1 text-sm">Admin</span></div>
       <h1 className="mt-6 text-3xl font-semibold">Payments</h1>
-      <div className="mt-4 overflow-x-auto rounded-3xl border border-ink/10 bg-white">
+      <div className="mt-4 overflow-x-auto card">
         <table className="w-full text-sm">
           <thead className="bg-paper text-left text-xs text-ink-soft"><tr><th className="p-3">When</th><th className="p-3">Invitation</th><th className="p-3">Customer</th><th className="p-3">Amount</th><th className="p-3">Method / TrxID / Sender</th><th className="p-3">Status</th><th className="p-3"></th></tr></thead>
           <tbody>

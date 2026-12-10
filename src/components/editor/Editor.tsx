@@ -131,7 +131,7 @@ export default function Editor({ initial, lang }: Props) {
       body: (
         <div className="space-y-4">
           {data.events.map((e, i) => (
-            <details key={e.id} open={i === data.events.length - 1} className="rounded-2xl border border-ink/10 bg-white p-4">
+            <details key={e.id} open={i === data.events.length - 1} className="card card-sm p-4">
               <summary className="cursor-pointer font-medium">{t(e.title, lang) || L("নতুন অনুষ্ঠান", "New event")} <span className="text-sm text-ink-soft">· {e.date}</span></summary>
               <div className="mt-4 space-y-4">
                 <BiField label={L("অনুষ্ঠানের নাম", "Event name")} value={e.title} onChange={(v) => updateEvent(e.id, { title: v })} />
@@ -183,7 +183,7 @@ export default function Editor({ initial, lang }: Props) {
           {[...(data.schedule ?? [])].map((it) => {
             const upd = (patch: Partial<typeof it>) => set("schedule", (data.schedule ?? []).map((x) => (x.id === it.id ? { ...x, ...patch } : x)));
             return (
-              <div key={it.id} className="space-y-3 rounded-2xl border border-ink/10 bg-white p-4">
+              <div key={it.id} className="space-y-3 card card-sm p-4">
                 <div className="flex items-center gap-2">
                   <input type="time" className={`${inputCls} w-32`} value={it.time} onChange={(e) => upd({ time: e.target.value })} />
                   <button type="button" className="ml-auto text-sm text-red-600" onClick={() => set("schedule", (data.schedule ?? []).filter((x) => x.id !== it.id))}>{L("মুছুন", "Delete")}</button>
@@ -212,8 +212,8 @@ export default function Editor({ initial, lang }: Props) {
           {data.heroImage && <img src={data.heroImage} alt="" className="h-48 w-full rounded-2xl object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />}
           <div className="flex flex-wrap gap-2">
             <UploadButton label={L("নিজের ছবি আপলোড", "Upload your own")} accept="image/*" folder={`inv/${initial.id}`} onUploaded={([u]) => set("heroImage", u)} />
-            <button type="button" className="rounded-full border border-ink/20 bg-white px-4 py-2 text-sm" onClick={() => set("heroImage", d.art)}>{L("ডিজাইনের ছবি", "Design's art")}</button>
-            <button type="button" className="rounded-full border border-ink/20 bg-white px-4 py-2 text-sm" onClick={() => set("heroImage", undefined)}>{L("ছবি ছাড়া", "No image")}</button>
+            <button type="button" className="btn btn-ghost px-4 py-2 text-sm" onClick={() => set("heroImage", d.art)}>{L("ডিজাইনের ছবি", "Design's art")}</button>
+            <button type="button" className="btn btn-ghost px-4 py-2 text-sm" onClick={() => set("heroImage", undefined)}>{L("ছবি ছাড়া", "No image")}</button>
           </div>
           <AiArt lang={lang} onDone={(u) => set("heroImage", u)} />
         </div>
@@ -225,7 +225,7 @@ export default function Editor({ initial, lang }: Props) {
         <div className="space-y-4">
           <Toggle label={L("গল্প অংশ দেখান", "Show the story section")} checked={data.sections.story} onChange={(v) => set("sections", { ...data.sections, story: v })} />
           {data.story.map((s) => (
-            <div key={s.id} className="space-y-3 rounded-2xl border border-ink/10 bg-white p-4">
+            <div key={s.id} className="space-y-3 card card-sm p-4">
               <div className="flex gap-2">
                 <input className={`${inputCls} w-24`} value={s.year} onChange={(e) => set("story", data.story.map((x) => (x.id === s.id ? { ...x, year: e.target.value } : x)))} placeholder="2020" />
                 <button type="button" className="ml-auto text-sm text-red-600" onClick={() => set("story", data.story.filter((x) => x.id !== s.id))}>{L("মুছুন", "Delete")}</button>
@@ -320,7 +320,7 @@ export default function Editor({ initial, lang }: Props) {
         <div className="space-y-4">
           <Toggle label={L("যোগাযোগ নম্বর দেখান", "Show contact numbers")} checked={data.sections.contacts} onChange={(v) => set("sections", { ...data.sections, contacts: v })} />
           {data.contacts.map((c) => (
-            <div key={c.id} className="space-y-2 rounded-2xl border border-ink/10 bg-white p-4">
+            <div key={c.id} className="space-y-2 card card-sm p-4">
               <BiField label={L("কে", "Who")} value={c.label} onChange={(v) => set("contacts", data.contacts.map((x) => (x.id === c.id ? { ...x, label: v } : x)))} />
               <div className="flex gap-2">
                 <input className={inputCls} value={c.phone} onChange={(e) => set("contacts", data.contacts.map((x) => (x.id === c.id ? { ...x, phone: e.target.value } : x)))} placeholder="+8801…" />
@@ -351,7 +351,7 @@ export default function Editor({ initial, lang }: Props) {
               ))}
             </div>
           </div>
-          <a href={`/dashboard/${initial.id}/publish`} className="block rounded-full bg-sindoor py-3 text-center text-paper">{L("সব ঠিক আছে? প্রকাশ করুন →", "All good? Publish →")}</a>
+          <a href={`/dashboard/${initial.id}/publish`} className="block btn btn-primary py-3 text-center text-paper">{L("সব ঠিক আছে? প্রকাশ করুন →", "All good? Publish →")}</a>
         </div>
       ),
     },
@@ -377,7 +377,7 @@ export default function Editor({ initial, lang }: Props) {
           {STEPS[step].body}
           <div className="mt-6 flex justify-between">
             <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)} className="rounded-full px-4 py-2 text-sm disabled:opacity-30">← {L("আগের", "Back")}</button>
-            {step < STEPS.length - 1 && <button type="button" onClick={() => setStep(step + 1)} className="rounded-full bg-ink px-5 py-2 text-sm text-paper">{L("পরের", "Next")} →</button>}
+            {step < STEPS.length - 1 && <button type="button" onClick={() => setStep(step + 1)} className="btn btn-dark px-5 py-2 text-sm text-paper">{L("পরের", "Next")} →</button>}
           </div>
         </div>
       </div>
@@ -400,7 +400,7 @@ export default function Editor({ initial, lang }: Props) {
         </div>
       </div>
 
-      <button type="button" onClick={() => setMobilePreview(!mobilePreview)} className="fixed bottom-5 right-5 z-40 rounded-full bg-sindoor px-5 py-3 text-sm text-paper shadow-xl lg:hidden">
+      <button type="button" onClick={() => setMobilePreview(!mobilePreview)} className="fixed bottom-5 right-5 z-40 btn btn-primary px-5 py-3 text-sm text-paper shadow-xl lg:hidden">
         {mobilePreview ? L("✎ এডিট", "✎ Edit") : L("👁 প্রিভিউ", "👁 Preview")}
       </button>
     </div>

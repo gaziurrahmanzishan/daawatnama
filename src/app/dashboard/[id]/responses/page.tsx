@@ -26,14 +26,14 @@ export default async function Responses({ params, searchParams }: PageProps<"/da
           ))}
         </div>
         <div className="flex gap-2 text-sm">
-          <a href={`/api/export/${id}?type=rsvps`} className="rounded-full border border-ink/20 px-4 py-2">⬇ CSV</a>
-          <a href={`/api/export/${id}?type=caterer`} className="rounded-full border border-ink/20 px-4 py-2">⬇ {bn ? "ক্যাটারার" : "Caterer"}</a>
+          <a href={`/api/export/${id}?type=rsvps`} className="btn btn-ghost px-4 py-2">⬇ CSV</a>
+          <a href={`/api/export/${id}?type=caterer`} className="btn btn-ghost px-4 py-2">⬇ {bn ? "ক্যাটারার" : "Caterer"}</a>
         </div>
       </div>
       <p className="mt-4 text-sm text-ink-soft">
         {num(list.filter((r) => r.attending).reduce((s, r) => s + r.headcount, 0), lang)} {bn ? "জন আসছেন" : "attending"} · {num(list.length, lang)} {bn ? "টি উত্তর" : "replies"}
       </p>
-      <div className="mt-3 overflow-x-auto rounded-3xl border border-ink/10 bg-white">
+      <div className="mt-3 overflow-x-auto card">
         <table className="w-full text-sm">
           <thead className="bg-paper text-left text-xs text-ink-soft">
             <tr><th className="p-3">{bn ? "নাম" : "Name"}</th><th className="p-3">{bn ? "অনুষ্ঠান" : "Event"}</th><th className="p-3">{bn ? "উত্তর" : "Reply"}</th><th className="p-3">{bn ? "জন" : "Count"}</th><th className="p-3">{bn ? "নোট" : "Note"}</th></tr>

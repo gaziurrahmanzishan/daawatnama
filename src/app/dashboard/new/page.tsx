@@ -53,7 +53,7 @@ export default async function NewInvitation({ searchParams }: PageProps<"/dashbo
             <input name="slug" pattern="[a-zA-Z0-9-]{3,40}" placeholder="ariyan-weds-mehrin" className="flex-1 bg-transparent py-3 outline-none" />
           </div>
         </fieldset>
-        <button className="w-full rounded-full bg-sindoor py-4 text-lg text-paper">{bn ? "এডিটরে যান →" : "Open the editor →"}</button>
+        <button className="w-full btn btn-primary py-4 text-lg text-paper">{bn ? "এডিটরে যান →" : "Open the editor →"}</button>
       </form>
     </main>
   );

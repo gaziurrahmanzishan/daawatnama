@@ -21,7 +21,7 @@ export default async function Overview({ params }: PageProps<"/dashboard/[id]">)
   const replied = new Set((rsvps ?? []).map((r) => r.guest_id).filter(Boolean)).size;
 
   const Stat = ({ label, value, sub }: { label: string; value: string; sub?: string }) => (
-    <div className="rounded-3xl border border-ink/10 bg-white p-5">
+    <div className="card p-5">
       <p className="text-sm text-ink-soft">{label}</p>
       <p className="mt-1 text-3xl font-semibold">{value}</p>
       {sub && <p className="text-xs text-ink-soft">{sub}</p>}
@@ -34,8 +34,8 @@ export default async function Overview({ params }: PageProps<"/dashboard/[id]">)
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-turmeric/20 p-5">
           <p>{bn ? "এটা এখনো খসড়া। অতিথিরা লিংক খুললে দেখতে পাবেন না।" : "This is still a draft. Guests can't open it yet."}</p>
           <div className="flex gap-2">
-            <Link href={`/dashboard/${id}/preview`} className="rounded-full border border-ink/20 px-4 py-2 text-sm">{bn ? "প্রিভিউ" : "Preview"}</Link>
-            <Link href={`/dashboard/${id}/publish`} className="rounded-full bg-sindoor px-4 py-2 text-sm text-paper">{bn ? "প্রকাশ করুন" : "Publish"}</Link>
+            <Link href={`/dashboard/${id}/preview`} className="btn btn-ghost px-4 py-2 text-sm">{bn ? "প্রিভিউ" : "Preview"}</Link>
+            <Link href={`/dashboard/${id}/publish`} className="btn btn-primary px-4 py-2 text-sm text-paper">{bn ? "প্রকাশ করুন" : "Publish"}</Link>
           </div>
         </div>
       )}
@@ -52,7 +52,7 @@ export default async function Overview({ params }: PageProps<"/dashboard/[id]">)
           const yes = list.filter((r) => r.attending);
           const heads = yes.reduce((s, r) => s + r.headcount, 0);
           return (
-            <div key={e.id} className="rounded-3xl border border-ink/10 bg-white p-5">
+            <div key={e.id} className="card p-5">
               <p className="font-semibold">{t(e.title, lang)}</p>
               <p className="text-sm text-ink-soft">{formatShortDate(e.date, lang)}</p>
               <p className="mt-3 text-3xl font-semibold text-leaf">{num(heads, lang)} <span className="text-sm font-normal text-ink-soft">{bn ? "জন আসছেন" : "attending"}</span></p>
@@ -62,9 +62,9 @@ export default async function Overview({ params }: PageProps<"/dashboard/[id]">)
         })}
       </div>
       <div className="mt-8 flex flex-wrap gap-2 text-sm">
-        <a href={`/api/export/${id}?type=caterer`} className="rounded-full border border-ink/20 px-4 py-2">⬇ {bn ? "ক্যাটারারের হিসাব (CSV)" : "Caterer sheet (CSV)"}</a>
-        <a href={`/api/export/${id}?type=rsvps`} className="rounded-full border border-ink/20 px-4 py-2">⬇ {bn ? "সব RSVP (CSV)" : "All RSVPs (CSV)"}</a>
-        <a href={`/api/export/${id}?type=guests`} className="rounded-full border border-ink/20 px-4 py-2">⬇ {bn ? "অতিথি তালিকা (CSV)" : "Guest list (CSV)"}</a>
+        <a href={`/api/export/${id}?type=caterer`} className="btn btn-ghost px-4 py-2">⬇ {bn ? "ক্যাটারারের হিসাব (CSV)" : "Caterer sheet (CSV)"}</a>
+        <a href={`/api/export/${id}?type=rsvps`} className="btn btn-ghost px-4 py-2">⬇ {bn ? "সব RSVP (CSV)" : "All RSVPs (CSV)"}</a>
+        <a href={`/api/export/${id}?type=guests`} className="btn btn-ghost px-4 py-2">⬇ {bn ? "অতিথি তালিকা (CSV)" : "Guest list (CSV)"}</a>
       </div>
     </main>
   );

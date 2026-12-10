@@ -19,7 +19,7 @@ export default async function SiteHeader({ lang }: { lang: Lang }) {
         </nav>
         <div className="flex items-center gap-2">
           <LangToggle lang={lang} />
-          <Link href={user ? "/dashboard" : "/login"} className="rounded-full bg-ink px-4 py-2 text-sm text-paper hover:bg-sindoor">
+          <Link href={user ? "/dashboard" : "/login"} className="btn btn-dark px-4 py-2 text-sm text-paper hover:bg-sindoor">
             {user ? (bn ? "ড্যাশবোর্ড" : "Dashboard") : bn ? "শুরু করুন" : "Get started"}
           </Link>
         </div>

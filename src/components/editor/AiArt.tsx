@@ -42,7 +42,7 @@ export default function AiArt({ lang, onDone }: { lang: Lang; onDone: (url: stri
             <button key={s.id} type="button" onClick={() => setStyle(s.id)} className={`rounded-full border px-3 py-1 text-xs ${style === s.id ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white"}`}>{bn ? s.bn : s.en}</button>
           ))}
         </div>
-        <button type="button" disabled={subject.trim().length < 3 || state === "busy"} onClick={go} className="rounded-full bg-ink px-4 py-2 text-sm text-paper disabled:opacity-40">
+        <button type="button" disabled={subject.trim().length < 3 || state === "busy"} onClick={go} className="btn btn-dark px-4 py-2 text-sm text-paper disabled:opacity-40">
           {state === "busy" ? (bn ? "আঁকা হচ্ছে… (২০-৪০ সেকেন্ড)" : "Painting… (20-40s)") : bn ? "ছবি বানাও" : "Generate"}
         </button>
         {state === "quota" && <p className="text-xs text-red-600">{bn ? "AI ছবি এই মুহূর্তে বন্ধ আছে। নিজের ছবি আপলোড করুন।" : "AI art is unavailable right now. Please upload your own image."}</p>}

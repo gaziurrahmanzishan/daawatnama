@@ -112,17 +112,17 @@ export default function GuestManager({ invitationId, slug, published, events, ti
       {err && <div className="rounded-2xl bg-red-50 p-3 text-sm text-red-700">{err}</div>}
 
       {/* Main link */}
-      <section className="rounded-3xl border border-ink/10 bg-white p-5">
+      <section className="card p-5">
         <h3 className="font-semibold">{L("সাধারণ লিংক (সবার জন্য)", "Main link (for everyone)")}</h3>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <code className="rounded-lg bg-paper px-3 py-2 text-sm">{origin}/{slug}</code>
-          <button onClick={() => copy(`${origin}/${slug}`, "main")} className="rounded-full border border-ink/20 px-3 py-1.5 text-sm">{copied === "main" ? "✓" : L("কপি", "Copy")}</button>
+          <button onClick={() => copy(`${origin}/${slug}`, "main")} className="btn btn-ghost px-3 py-1.5 text-sm">{copied === "main" ? "✓" : L("কপি", "Copy")}</button>
           <a href={`https://wa.me/?text=${encodeURIComponent(`${origin}/${slug}`)}`} target="_blank" className="rounded-full bg-[#25D366] px-3 py-1.5 text-sm text-white">WhatsApp</a>
         </div>
       </section>
 
       {/* Groups */}
-      <section className="rounded-3xl border border-ink/10 bg-white p-5">
+      <section className="card p-5">
         <h3 className="font-semibold">{L("গ্রুপ লিংক", "Group links")}</h3>
         <p className="text-sm text-ink-soft">{L("যেমন: \"বর পক্ষ\" শুধু বিয়ে ও ওয়ালিমা দেখবে, \"অফিস\" শুধু রিসেপশন।", "E.g. \"Groom's side\" sees the wedding and walima, \"Office\" only the reception.")}</p>
         <div className="mt-4 space-y-2">
@@ -139,7 +139,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
         </div>
         <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
           <input className="rounded-xl border border-ink/15 px-3 py-2 text-sm" placeholder={L("গ্রুপের নাম (যেমন: Office friends)", "Group name (e.g. Office friends)")} value={gName} onChange={(e) => setGName(e.target.value)} />
-          <button onClick={addGroup} className="rounded-full bg-ink px-4 py-2 text-sm text-paper">+ {L("গ্রুপ", "Group")}</button>
+          <button onClick={addGroup} className="btn btn-dark px-4 py-2 text-sm text-paper">+ {L("গ্রুপ", "Group")}</button>
         </div>
         <div className="mt-2 flex flex-wrap gap-3 text-sm">
           {events.map((e) => (
@@ -152,7 +152,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
       </section>
 
       {/* Add guests */}
-      <section className="rounded-3xl border border-ink/10 bg-white p-5">
+      <section className="card p-5">
         <h3 className="font-semibold">{L("অতিথি যোগ করুন", "Add guests")}</h3>
         <p className="text-sm text-ink-soft">{L("প্রতি লাইনে একজন: নাম, ফোন, কতজন। যেমন:", "One per line: name, phone, headcount. E.g.:")} <code>Rahim Chacha, 01711000000, 4</code></p>
         <textarea className="mt-3 w-full rounded-xl border border-ink/15 p-3 text-sm" rows={5} value={bulk} onChange={(e) => setBulk(e.target.value)} placeholder={"Rahim Chacha, 01711000000, 4\nNadia Apu, 01811000000, 2"} />
@@ -161,13 +161,13 @@ export default function GuestManager({ invitationId, slug, published, events, ti
             <option value="">{L("গ্রুপ ছাড়া (সব অনুষ্ঠান)", "No group (all events)")}</option>
             {groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
           </select>
-          <button onClick={addBulk} className="rounded-full bg-sindoor px-5 py-2 text-sm text-paper">{L("যোগ করুন", "Add")}</button>
+          <button onClick={addBulk} className="btn btn-primary px-5 py-2 text-sm text-paper">{L("যোগ করুন", "Add")}</button>
           <span className="text-xs text-ink-soft">{num(guests.length, lang)}/{num(300, lang)}</span>
         </div>
       </section>
 
       {/* Message templates */}
-      <details className="rounded-3xl border border-ink/10 bg-white p-5">
+      <details className="card p-5">
         <summary className="cursor-pointer font-semibold">{L("হোয়াটসঅ্যাপ বার্তা সাজান", "Customise WhatsApp messages")}</summary>
         <p className="mt-2 text-xs text-ink-soft">{L("{name} = অতিথির নাম, {link} = তার ব্যক্তিগত লিংক", "{name} = guest name, {link} = personal link")}</p>
         <label className="mt-3 block text-sm">{L("দাওয়াত", "Invitation")}</label>
@@ -186,7 +186,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
             ))}
           </div>
         </div>
-        <div className="mt-3 overflow-x-auto rounded-3xl border border-ink/10 bg-white">
+        <div className="mt-3 overflow-x-auto card">
           <table className="w-full text-sm">
             <thead className="bg-paper text-left text-xs text-ink-soft">
               <tr><th className="p-3">{L("নাম", "Name")}</th><th className="p-3">{L("গ্রুপ", "Group")}</th><th className="p-3">{L("জন", "Max")}</th><th className="p-3">{L("অবস্থা", "Status")}</th><th className="p-3 text-right">{L("পাঠান", "Send")}</th></tr>

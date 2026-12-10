@@ -69,7 +69,7 @@ export function UploadButton({ label, accept, folder, onUploaded, multiple, maxM
   const [err, setErr] = useState("");
   return (
     <div>
-      <button type="button" onClick={() => ref.current?.click()} disabled={busy} className="rounded-full border border-ink/20 bg-white px-4 py-2 text-sm hover:bg-ink/5 disabled:opacity-50">
+      <button type="button" onClick={() => ref.current?.click()} disabled={busy} className="btn btn-ghost px-4 py-2 text-sm hover:bg-ink/5 disabled:opacity-50">
         {busy ? "…" : label}
       </button>
       <input

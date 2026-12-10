@@ -72,12 +72,12 @@ export default async function PublishPage({ params }: PageProps<"/dashboard/[id]
             <form action={setStatus} className="mt-4">
               <input type="hidden" name="inv" value={id} />
               {inv!.status === "published"
-                ? <button name="op" value="unpublish" className="rounded-full border border-ink/20 px-4 py-2 text-sm">{bn ? "সাময়িক বন্ধ করুন" : "Take offline"}</button>
-                : <button name="op" value="publish" className="rounded-full bg-sindoor px-5 py-2 text-sm text-paper">{bn ? "আবার চালু করুন" : "Publish"}</button>}
+                ? <button name="op" value="unpublish" className="btn btn-ghost px-4 py-2 text-sm">{bn ? "সাময়িক বন্ধ করুন" : "Take offline"}</button>
+                : <button name="op" value="publish" className="btn btn-primary px-5 py-2 text-sm text-paper">{bn ? "আবার চালু করুন" : "Publish"}</button>}
             </form>
           </section>
         ) : (
-          <section className="rounded-3xl border border-ink/10 bg-white p-6">
+          <section className="card p-6">
             <h2 className="text-xl font-semibold">{bn ? "প্রকাশ করতে পেমেন্ট করুন" : "Pay to publish"}</h2>
             <p className="mt-1 text-ink-soft">{t(design.name, lang)} · <b className="text-sindoor">৳{num(design.price, lang)}</b> {bn ? "(একবারই)" : "(one time)"}</p>
             {pending ? (
@@ -96,7 +96,7 @@ export default async function PublishPage({ params }: PageProps<"/dashboard/[id]
                   <select name="method" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm"><option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
                   <input name="sender" required placeholder={bn ? "যে নম্বর থেকে পাঠিয়েছেন" : "Sender number"} className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm" />
                   <input name="trx" required placeholder="TrxID" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm sm:col-span-2" />
-                  <button className="rounded-full bg-sindoor py-3 text-paper sm:col-span-2">{bn ? "পেমেন্ট জমা দিন" : "Submit payment"}</button>
+                  <button className="btn btn-primary py-3 text-paper sm:col-span-2">{bn ? "পেমেন্ট জমা দিন" : "Submit payment"}</button>
                 </form>
               </>
             )}
@@ -108,7 +108,7 @@ export default async function PublishPage({ params }: PageProps<"/dashboard/[id]
             )}
           </section>
         )}
-        <section className="rounded-3xl border border-ink/10 bg-white p-6">
+        <section className="card p-6">
           <h3 className="font-semibold">{bn ? "শেয়ার করুন" : "Share"}</h3>
           <code className="mt-2 block break-all rounded-lg bg-paper px-3 py-2 text-sm">{link}</code>
           <div className="mt-3 flex flex-wrap gap-2 text-sm">
@@ -119,7 +119,7 @@ export default async function PublishPage({ params }: PageProps<"/dashboard/[id]
           <p className="mt-3 text-xs text-ink-soft">{bn ? "প্রত্যেক অতিথির নামে আলাদা লিংক পাঠাতে \"অতিথি ও লিংক\" ট্যাবে যান।" : "For personal links per guest, use the \"Guests & links\" tab."}</p>
         </section>
       </div>
-      <aside className="rounded-3xl border border-ink/10 bg-white p-6 text-center">
+      <aside className="card p-6 text-center">
         <p className="font-semibold">{bn ? "QR কোড" : "QR code"}</p>
         <img src={qr} alt="QR" className="mx-auto mt-3 w-56" />
         <a href={qr} download={`${inv!.slug}-qr.png`} className="mt-3 inline-block text-sm underline">{bn ? "ডাউনলোড (কার্ডে ছাপানোর জন্য)" : "Download (for printed cards)"}</a>
