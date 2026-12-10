@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "দাওয়াতনামা · Daawatnama — অ্যানিমেটেড ডিজিটাল দাওয়াত", template: "%s · Daawatnama" },
   description: "বিয়ে, গায়ে হলুদ, ওয়ালিমা, জন্মদিনের জন্য অ্যানিমেটেড ডিজিটাল দাওয়াতপত্র। প্রতিটি অতিথির নামে আলাদা লিংক, RSVP, শুভকামনা আর ড্যাশবোর্ড।",
+  openGraph: { siteName: "Daawatnama", type: "website", locale: "bn_BD", images: [{ url: "/og-default.jpg", width: 1200, height: 630, alt: "দাওয়াতনামা" }] },
+  twitter: { card: "summary_large_image", images: ["/og-default.jpg"] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

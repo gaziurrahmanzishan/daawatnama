@@ -67,6 +67,9 @@ export default async function Home() {
               </p>
             </div>
             <div className="relative flex justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/hero-landing.webp" alt="" aria-hidden width={720} height={960} fetchPriority="high"
+                className="absolute -left-2 top-6 hidden w-64 rotate-[-9deg] rounded-3xl object-cover shadow-2xl ring-8 ring-white md:block lg:-left-6 lg:w-72" />
               <PhoneFrame src="/demo-jamdani" className="rotate-[-3deg]" />
               <div className="absolute -bottom-4 right-4 hidden w-56 rotate-3 rounded-2xl bg-white p-4 shadow-xl md:block">
                 <p className="text-xs text-ink-soft">{bn ? "আজকের RSVP" : "RSVPs today"}</p>
