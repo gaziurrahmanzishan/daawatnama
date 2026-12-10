@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Design } from "@/designs/registry";
 import { formatShortDate, num, t, UI } from "@/lib/i18n";
 import type { EventItem, Lang } from "@/lib/types";
@@ -35,10 +35,28 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
   );
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(existing.length ? "done" : "idle");
 
-  const ready = name.trim() && events.every((e) => answers[e.id]?.attending !== null) && (!sides || side);
+  const [missing, setMissing] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const bn = lang === "bn";
+
+  /** What the guest still has to fill in, in plain words, or "" when the form is complete. */
+  function whatsMissing() {
+    if (!name.trim()) return bn ? "উপরে আপনার নাম লিখুন।" : "Please write your name at the top.";
+    if (sides && !side) return bn ? "আপনি কোন পক্ষের অতিথি, সেটা বেছে নিন।" : "Please choose whose side you're from.";
+    const open = events.find((e) => answers[e.id]?.attending === null);
+    if (open) return bn ? `"${t(open.title, lang)}"-এ আসছেন কি না বেছে নিন।` : `Please tell us if you're coming to "${t(open.title, lang)}".`;
+    return "";
+  }
 
   async function submit(ev: React.FormEvent) {
     ev.preventDefault();
+    const m = whatsMissing();
+    if (m) {
+      setMissing(m);
+      if (!name.trim()) { nameRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); nameRef.current?.focus({ preventScroll: true }); }
+      return;
+    }
+    setMissing("");
     if (disabled) { setState("done"); return; }
     setState("sending");
     try {
@@ -77,7 +95,7 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
 
   return (
     <form onSubmit={submit} className="mt-6 space-y-4 rounded-3xl border p-6" style={{ borderColor: c.line, background: c.surface }}>
-      <input className={field} style={fieldStyle} placeholder={t(UI.yourName, lang)} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} required />
+      <input ref={nameRef} className={field} style={{ ...fieldStyle, borderColor: missing && !name.trim() ? "#c0392b" : c.line }} placeholder={t(UI.yourName, lang)} value={name} onChange={(e) => { setName(e.target.value); setMissing(""); }} maxLength={120} />
       {!guestCode && (
         <input className={field} style={fieldStyle} placeholder={t(UI.phone, lang)} value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" maxLength={30} />
       )}
@@ -86,7 +104,7 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
           <p className="mb-2 text-sm" style={{ color: c.muted }}>{t(UI.whichSide, lang)}</p>
           <div className="grid grid-cols-2 gap-2 text-sm">
             {(["a", "b"] as const).map((k) => (
-              <button type="button" key={k} onClick={() => setSide(k)} className="rounded-xl border px-3 py-2 transition"
+              <button type="button" key={k} onClick={() => { setSide(k); setMissing(""); }} className="rounded-xl border px-3 py-2 transition"
                 style={{ borderColor: side === k ? c.accent : c.line, background: side === k ? c.accent : "transparent", color: side === k ? (design.dark ? c.bg : "#fff") : c.ink }}>
                 {lang === "bn" ? `${sides[k]}-এর পক্ষ` : `${sides[k]}${t(UI.sideOf, lang)}`}
               </button>
@@ -102,7 +120,7 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
             <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
               {[true, false].map((v) => (
                 <button type="button" key={String(v)}
-                  onClick={() => setAnswers({ ...answers, [e.id]: { ...a, attending: v } })}
+                  onClick={() => { setAnswers({ ...answers, [e.id]: { ...a, attending: v } }); setMissing(""); }}
                   className="rounded-xl border px-3 py-2 transition"
                   style={{ borderColor: a.attending === v ? c.accent : c.line, background: a.attending === v ? c.accent : "transparent", color: a.attending === v ? (design.dark ? c.bg : "#fff") : c.ink }}>
                   {t(v ? UI.attending : UI.notAttending, lang)}
@@ -123,8 +141,9 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
         );
       })}
       <textarea className={field} style={fieldStyle} rows={2} placeholder={t(UI.note, lang)} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
+      {missing && <p role="alert" className="rounded-xl px-4 py-2.5 text-sm" style={{ background: "#c0392b14", color: "#a5281b" }}>{missing}</p>}
       {state === "error" && <p className="text-sm text-red-600">{t(UI.error, lang)}</p>}
-      <button disabled={!ready || state === "sending"} className={design.skin?.button ? `fabric-btn ${design.skin.button}`+" w-full  py-3 transition disabled:opacity-40" : "w-full rounded-full py-3 transition disabled:opacity-40"} style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
+      <button disabled={state === "sending"} className={design.skin?.button ? `fabric-btn ${design.skin.button}`+" w-full  py-3 transition disabled:opacity-40" : "w-full rounded-full py-3 transition disabled:opacity-40"} style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
         {state === "sending" ? t(UI.sending, lang) : t(UI.send, lang)}
       </button>
     </form>
