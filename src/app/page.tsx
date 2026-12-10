@@ -3,7 +3,7 @@ import DesignCard from "@/components/site/DesignCard";
 import PhoneFrame from "@/components/site/PhoneFrame";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import { OPENINGS } from "@/components/invite/Opening";
+import { OPENINGS } from "@/designs/openings";
 import { DESIGNS, TIER_PRICE } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";

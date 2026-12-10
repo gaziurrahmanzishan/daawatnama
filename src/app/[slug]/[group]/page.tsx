@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InvitationView from "@/components/invite/InvitationView";
+import { withArt } from "@/lib/art";
 import { getPublicGroup, getPublicInvitation } from "@/lib/data";
 import { t } from "@/lib/i18n";
 
@@ -17,5 +18,5 @@ export default async function Page({ params }: PageProps<"/[slug]/[group]">) {
   const { slug, group } = await params;
   const [inv, grp] = await Promise.all([getPublicInvitation(slug), getPublicGroup(slug, group)]);
   if (!inv || !grp) notFound();
-  return <InvitationView invitation={inv} viewer={{ group: grp }} />;
+  return <InvitationView invitation={withArt(inv)} viewer={{ group: grp }} />;
 }

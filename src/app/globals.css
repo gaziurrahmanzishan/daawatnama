@@ -28,3 +28,6 @@ body {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Letter-spacing breaks Bangla conjuncts: switch it off for Bangla text on invitations. */
+.invite:lang(bn) [class*="tracking-"] { letter-spacing: normal !important; }

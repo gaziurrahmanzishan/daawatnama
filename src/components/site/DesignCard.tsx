@@ -19,7 +19,7 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
           <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${c.surface}00, ${c.surface}e6 55%)` }} />
           <HeroFrame design={design} />
           <div className="absolute inset-x-0 bottom-8 text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: c.muted }}>{bn ? "সাদর আমন্ত্রণ" : "You're invited"}</p>
+            <p className={`text-[10px] uppercase ${bn ? "" : "tracking-[0.3em]"}`} style={{ color: c.muted }}>{bn ? "সাদর আমন্ত্রণ" : "You're invited"}</p>
             <p className="mt-2 text-3xl" style={{ fontFamily: bn ? design.fonts.bnDisplay : design.fonts.script, color: c.accent }}>
               {single ? (bn ? "আয়েশা" : "Ayesha") : bn ? "আরিয়ান ও মেহরিন" : "Ariyan & Mehrin"}
             </p>

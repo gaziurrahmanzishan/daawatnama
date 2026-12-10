@@ -97,6 +97,7 @@ export type Guest = {
   max_headcount: number;
   opened_at?: string | null;
   open_count: number;
+  reminded_at?: string | null;
   created_at?: string;
 };
 

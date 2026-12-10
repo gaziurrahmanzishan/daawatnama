@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InvitationView from "@/components/invite/InvitationView";
+import { withArt } from "@/lib/art";
 import { getPublicInvitation } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { demoInvitation } from "@/lib/sample";
@@ -33,5 +34,5 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
   const inv = await load(slug);
   if (!inv) notFound();
-  return <InvitationView invitation={inv} />;
+  return <InvitationView invitation={withArt(inv)} />;
 }

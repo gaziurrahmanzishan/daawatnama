@@ -10,3 +10,9 @@ export function artExists(src?: string) {
     return false;
   }
 }
+
+/** Drops a built-in hero image path whose file has not been added yet. */
+export function withArt<T extends { data: { heroImage?: string } }>(inv: T): T {
+  if (inv.data.heroImage && !artExists(inv.data.heroImage)) return { ...inv, data: { ...inv.data, heroImage: undefined } };
+  return inv;
+}
