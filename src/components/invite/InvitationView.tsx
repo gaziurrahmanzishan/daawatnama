@@ -46,6 +46,10 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     background: colors.bg, color: colors.ink, fontFamily: "var(--f-text)",
   } as React.CSSProperties;
   const themed = { ...design, colors };
+  // Sections printed on an ivory card image need dark ink.
+  const onCard = !!design.layers?.card;
+  const mAccent = onCard ? "#8a2232" : colors.accent;
+  const mMuted = onCard ? "#7a5a44" : colors.muted;
 
   const single = !t(d.hostB.name, "en") && !t(d.hostB.name, "bn");
   const coupleTitle = single ? t(d.hostA.name, lang) : `${t(d.hostA.name, lang)} ${t(UI.and, lang)} ${t(d.hostB.name, lang)}`;
@@ -175,11 +179,12 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         )}
 
         {/* MESSAGE + PARENTS */}
-        <motion.section {...reveal} className="mt-12 text-center">
+        <motion.section {...reveal} className={`mt-12 text-center ${design.layers?.card ? "relative px-10 py-14 sm:px-14" : ""}`}
+          style={design.layers?.card ? { background: `url(${design.layers.card}) center/100% 100% no-repeat`, color: "#3a2416", filter: "drop-shadow(0 18px 30px rgba(0,0,0,.35))" } : undefined}>
           {d.bismillah && (
             <div className="mb-8">
-              <p dir="rtl" lang="ar" className="text-3xl leading-loose" style={{ fontFamily: "var(--f-amiri), serif", color: colors.accent }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-              <p className="mt-1 text-sm italic" style={{ color: colors.muted }}>{t(UI.bismillahTr, lang)}</p>
+              <p dir="rtl" lang="ar" className="text-3xl leading-loose" style={{ fontFamily: "var(--f-amiri), serif", color: mAccent }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+              <p className="mt-1 text-sm italic" style={{ color: mMuted }}>{t(UI.bismillahTr, lang)}</p>
             </div>
           )}
           <Divider design={themed} />
@@ -188,9 +193,9 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               {[d.hostA, d.hostB].map((p, i) => (
                 <div key={i}>
-                  {p.photo && <img src={p.photo} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full object-cover" style={{ border: `3px solid ${colors.accent}` }} />}
-                  <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{t(p.name, lang)}</p>
-                  <p className="mt-1 text-sm" style={{ color: colors.muted }}>{t(p.parents, lang)}</p>
+                  {p.photo && <img src={p.photo} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full object-cover" style={{ border: `3px solid ${mAccent}` }} />}
+                  <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: mAccent }}>{t(p.name, lang)}</p>
+                  <p className="mt-1 text-sm" style={{ color: mMuted }}>{t(p.parents, lang)}</p>
                 </div>
               ))}
             </div>

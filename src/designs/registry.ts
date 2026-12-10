@@ -29,7 +29,7 @@ export type Design = {
   };
   defaultOpening: string;
   /** Optional image layers for the 3D "royal" opening (see RoyalOpening). */
-  layers?: { cover?: string; curtain?: string; valance?: string };
+  layers?: import("@/components/invite/RoyalOpening").Layers & { card?: string };
   /** Optional pre-rendered opening video (9:16 mp4) and its first frame. */
   video?: string;
   videoPoster?: string;
@@ -100,6 +100,10 @@ export const DESIGNS: Design[] = [
     },
     defaultOpening: "royal",
     art: "/art/jamdani.webp",
+    layers: {
+      cover: "/art/jamdani/cover.webp", coverAspect: 658 / 1186, locket: { x: 0.502, y: 0.702, w: 0.207 },
+      stage: "/art/jamdani/stage.webp", card: "/art/jamdani/card.webp",
+    },
   },
   {
     id: "shapla",

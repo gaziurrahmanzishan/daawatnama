@@ -14,7 +14,15 @@ import type { Lang } from "@/lib/types";
  * Optional image layers (`layers`) replace the drawn parts when supplied.
  */
 /** cover: full 9:16 box front, split down the middle into two doors. curtain: one left panel (mirrored for the right). */
-export type Layers = { cover?: string; curtain?: string; valance?: string };
+export type Layers = {
+  cover?: string; curtain?: string; valance?: string;
+  /** Background revealed behind the doors (defaults to the hero image). */
+  stage?: string;
+  /** Cover image width/height ratio, so the doors keep its shape. */
+  coverAspect?: number;
+  /** Where an empty locket sits on the cover (fractions of the cover), to engrave the monogram. */
+  locket?: { x: number; y: number; w: number };
+};
 
 type Props = {
   design: Design;
@@ -82,14 +90,14 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
     >
       {/* ---------- STAGE behind the doors: scene + curtains ---------- */}
       <div className="absolute inset-0" style={{ background: c.bg }}>
-        {heroImage && (
-          <motion.img src={heroImage} alt="" className="absolute inset-0 h-full w-full object-cover"
+        {(layers.stage || heroImage) && (
+          <motion.img src={layers.stage || heroImage} alt="" className="absolute inset-0 h-full w-full object-cover"
             style={{ opacity: design.dark ? 0.6 : 0.95 }}
             initial={{ scale: 1.25 }} animate={stage >= 3 ? { scale: 1.02 } : {}} transition={{ duration: 2.6, ease: "easeOut" }} />
         )}
         <div className="absolute inset-0" style={{ background: `radial-gradient(70% 55% at 50% 50%, transparent, ${c.bg}aa)` }} />
 
-        {(["left", "right"] as const).map((side) => {
+        {!(layers.cover && !layers.curtain) && (["left", "right"] as const).map((side) => {
           const L = side === "left";
           const src = layers.curtain;
           return (
@@ -112,7 +120,7 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
           );
         })}
         {/* valance across the top */}
-        {layers.valance ? <img src={layers.valance} alt="" className="absolute inset-x-0 top-0 w-full" /> : (
+        {layers.valance ? <img src={layers.valance} alt="" className="absolute inset-x-0 top-0 w-full" /> : !(layers.cover && !layers.curtain) && (
           <svg className="absolute inset-x-0 top-0 h-20 w-full" viewBox="0 0 400 80" preserveAspectRatio="none" style={{ filter: "drop-shadow(0 6px 8px rgba(0,0,0,.3))" }}>
             <defs>
               <linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={`color-mix(in srgb, ${c.surface} 80%, ${c.accent})`} /><stop offset="1" stopColor={`color-mix(in srgb, ${c.surface} 60%, ${c.accent})`} /></linearGradient>
@@ -124,7 +132,12 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
       </div>
 
       {/* ---------- THE BOX: two doors with a ribbon ---------- */}
-      <motion.div className="absolute inset-0" style={{ transformStyle: "preserve-3d", rotateX: rx, rotateY: ry }}>
+      {layers.cover && (
+        <motion.div className="absolute inset-0" initial={false} animate={{ opacity: stage >= 2 ? 0 : 1 }} transition={{ duration: 0.8 }}
+          style={{ background: `url(${layers.cover}) center/cover`, filter: "blur(28px) brightness(.55)", transform: "scale(1.2)" }} />
+      )}
+      <motion.div className={layers.cover ? "absolute left-1/2 top-1/2" : "absolute inset-0"}
+        style={{ transformStyle: "preserve-3d", rotateX: rx, rotateY: ry, ...(layers.cover ? { x: "-50%", y: "-50%", aspectRatio: String(layers.coverAspect ?? 0.555), height: `min(94dvh, calc(94vw / ${layers.coverAspect ?? 0.555}))`, filter: "drop-shadow(0 24px 40px rgba(0,0,0,.55))" } : {}) }}>
         {(["left", "right"] as const).map((side) => {
           const L = side === "left";
           const src = layers.cover;
@@ -139,9 +152,14 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
                 {src && <img src={src} alt="" className="absolute top-0 h-full w-[200%] max-w-none object-cover" style={{ left: L ? 0 : "-100%" }} />}
                 {!src && <DoorPanel side={side} gold={gold} line={c.line} />}
                 {/* satin ribbon half */}
-                <motion.div className="absolute inset-x-0 top-[42%] h-9"
+                {!src && <motion.div className="absolute inset-x-0 top-[42%] h-9"
                   style={{ background: `linear-gradient(180deg, color-mix(in srgb, ${ribbon} 70%, #fff) 0%, ${ribbon} 35%, color-mix(in srgb, ${ribbon} 80%, #000) 100%)`, boxShadow: "0 3px 6px rgba(0,0,0,.25)", transformOrigin: L ? "right" : "left" }}
-                  animate={stage >= 1 ? { scaleX: 0, opacity: 0 } : { scaleX: 1 }} transition={{ duration: 0.6, ease: "easeIn" }} />
+                  animate={stage >= 1 ? { scaleX: 0, opacity: 0 } : { scaleX: 1 }} transition={{ duration: 0.6, ease: "easeIn" }} />}
+                {/* light sweep when tapped */}
+                {src && (
+                  <motion.div className="absolute inset-0" style={{ background: "linear-gradient(105deg, transparent 35%, rgba(255,240,200,.55) 50%, transparent 65%)", backgroundSize: "300% 100%", mixBlendMode: "screen" }}
+                    initial={{ backgroundPosition: "120% 0" }} animate={stage >= 1 ? { backgroundPosition: "-60% 0" } : {}} transition={{ duration: 0.9, ease: "easeInOut" }} />
+                )}
                 {/* shade that deepens as the door turns away */}
                 <motion.div className="absolute inset-0" style={{ background: `linear-gradient(${L ? 90 : 270}deg, rgba(0,0,0,.0), rgba(0,0,0,.25))` }}
                   animate={stage >= 2 ? { opacity: 1 } : { opacity: 0.35 }} transition={{ duration: 1.2 }} />
@@ -153,7 +171,15 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
           );
         })}
 
+        {layers.cover && layers.locket && (
+          <motion.div className="pointer-events-none absolute flex items-center justify-center"
+            style={{ left: `${layers.locket.x * 100}%`, top: `${layers.locket.y * 100}%`, width: `${layers.locket.w * 100}%`, x: "-50%", y: "-50%", aspectRatio: "0.74" }}
+            animate={stage >= 1 ? { opacity: [1, 1, 0], scale: [1, 1.12, 1.12] } : { opacity: 1 }} transition={{ duration: 0.75 }}>
+            <span className="text-center leading-none" style={{ fontFamily: design.fonts.script, fontSize: "clamp(24px, 8.5vw, 46px)", color: "#3d2508", textShadow: "0 1px 0 rgba(255,236,180,.8), 0 -1px 0 rgba(60,30,0,.5)" }}>{monogram}</span>
+          </motion.div>
+        )}
         {/* bow + medallion on the seam */}
+        {!layers.cover && <>
         <motion.div className="pointer-events-none absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-[38%]"
           animate={stage >= 1 ? { scale: 0.2, rotate: 25, opacity: 0, y: -40 } : { scale: 1 }} transition={{ duration: 0.7, ease: "easeIn" }}>
           <Bow color={ribbon} />
@@ -167,6 +193,7 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
           </svg>
           <span className="relative text-3xl" style={{ fontFamily: design.fonts.script, color: gold, textShadow: "0 1px 0 rgba(255,255,255,.6)" }}>{monogram}</span>
         </motion.div>
+        </>}
       </motion.div>
 
       {/* guest name + hint */}
