@@ -1,0 +1,46 @@
+import Link from "next/link";
+import { Backdrop, Divider, HeroFrame } from "@/designs/ornaments";
+import type { Design } from "@/designs/registry";
+import { OCCASIONS } from "@/designs/registry";
+import { num, t } from "@/lib/i18n";
+import type { Lang } from "@/lib/types";
+import { artExists } from "@/lib/art";
+
+export default function DesignCard({ design, lang }: { design: Design; lang: Lang }) {
+  const c = design.colors;
+  const bn = lang === "bn";
+  const single = design.occasions[0] === "birthday" || design.occasions[0] === "holud";
+  return (
+    <div className="group">
+      <Link href={`/demo-${design.id}`} target="_blank" className="relative block aspect-[3/4] overflow-hidden rounded-3xl shadow-sm ring-1 ring-ink/10 transition group-hover:-translate-y-1 group-hover:shadow-xl" style={{ background: c.bg, color: c.ink }}>
+        <Backdrop design={design} />
+        <div className="absolute inset-3 overflow-hidden rounded-2xl" style={{ background: c.surface }}>
+          {artExists(design.art) && <img src={design.art} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />}
+          <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${c.surface}00, ${c.surface}e6 55%)` }} />
+          <HeroFrame design={design} />
+          <div className="absolute inset-x-0 bottom-8 text-center">
+            <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: c.muted }}>{bn ? "সাদর আমন্ত্রণ" : "You're invited"}</p>
+            <p className="mt-2 text-3xl" style={{ fontFamily: bn ? design.fonts.bnDisplay : design.fonts.script, color: c.accent }}>
+              {single ? (bn ? "আয়েশা" : "Ayesha") : bn ? "আরিয়ান ও মেহরিন" : "Ariyan & Mehrin"}
+            </p>
+            <Divider design={design} className="!h-6 !w-40" />
+          </div>
+        </div>
+        <span className="absolute right-5 top-5 rounded-full bg-black/55 px-3 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100">
+          {bn ? "ডেমো দেখুন ↗" : "View demo ↗"}
+        </span>
+      </Link>
+      <div className="mt-3 flex items-start justify-between gap-2 px-1">
+        <div>
+          <p className="text-lg font-semibold">{t(design.name, lang)}</p>
+          <p className="text-sm text-ink-soft">{t(design.tagline, lang)}</p>
+          <p className="mt-1 text-xs text-ink-soft">{design.occasions.slice(0, 3).map((o) => t(OCCASIONS.find((x) => x.id === o)!.label, lang)).join(" · ")}</p>
+        </div>
+        <div className="text-right">
+          <p className="font-semibold text-sindoor">৳{num(design.price, lang)}</p>
+          <Link href={`/dashboard/new?design=${design.id}`} className="text-xs underline">{bn ? "এটা নিন" : "Use this"}</Link>
+        </div>
+      </div>
+    </div>
+  );
+}

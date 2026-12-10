@@ -1,0 +1,35 @@
+import Link from "next/link";
+import type { Lang } from "@/lib/types";
+import Logo from "./Logo";
+
+export default function SiteFooter({ lang }: { lang: Lang }) {
+  const bn = lang === "bn";
+  return (
+    <footer className="mt-24 border-t border-ink/10 bg-paper-2">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <Logo />
+          <p className="mt-3 max-w-sm text-sm text-ink-soft">
+            {bn ? "বাংলাদেশের উৎসবের জন্য বানানো অ্যানিমেটেড ডিজিটাল দাওয়াতপত্র। কাগজ নয়, এক লিংকেই সবার কাছে।" : "Animated digital invitations made for Bangladeshi celebrations. No paper, one link for everyone."}
+          </p>
+        </div>
+        <div className="text-sm">
+          <p className="font-semibold">{bn ? "দাওয়াতনামা" : "Product"}</p>
+          <ul className="mt-2 space-y-1 text-ink-soft">
+            <li><Link href="/designs">{bn ? "ডিজাইন" : "Designs"}</Link></li>
+            <li><Link href="/pricing">{bn ? "মূল্য" : "Pricing"}</Link></li>
+            <li><Link href="/login">{bn ? "লগইন" : "Log in"}</Link></li>
+          </ul>
+        </div>
+        <div className="text-sm">
+          <p className="font-semibold">{bn ? "সাহায্য" : "Help"}</p>
+          <ul className="mt-2 space-y-1 text-ink-soft">
+            <li><Link href="/#faq">{bn ? "প্রশ্নোত্তর" : "FAQ"}</Link></li>
+            <li><Link href="/terms">{bn ? "শর্তাবলি ও গোপনীয়তা" : "Terms & privacy"}</Link></li>
+          </ul>
+        </div>
+      </div>
+      <p className="pb-8 text-center text-xs text-ink-soft">© {new Date().getFullYear()} Daawatnama</p>
+    </footer>
+  );
+}

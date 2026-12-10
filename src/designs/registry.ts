@@ -1,0 +1,190 @@
+import type { BiText, Occasion } from "@/lib/types";
+
+export type Tier = "classic" | "signature" | "premium";
+
+export type Design = {
+  id: string;
+  name: BiText;
+  tagline: BiText;
+  occasions: Occasion[];
+  tier: Tier;
+  /** Price in BDT, one time per invitation. */
+  price: number;
+  dark: boolean;
+  colors: {
+    bg: string;
+    surface: string;
+    ink: string;
+    muted: string;
+    accent: string;
+    accent2: string;
+    line: string;
+  };
+  fonts: {
+    script: string; // names, large decorative
+    display: string; // headings (latin)
+    body: string; // body (latin)
+    bnDisplay: string; // headings (bangla)
+    bnBody: string; // body (bangla)
+  };
+  defaultOpening: string;
+  /** Path under /public to the AI-generated hero art (Gemini). */
+  art: string;
+};
+
+export const TIER_PRICE: Record<Tier, number> = {
+  classic: 690,
+  signature: 1290,
+  premium: 2190,
+};
+
+export const DESIGNS: Design[] = [
+  {
+    id: "nakshi",
+    name: { bn: "নকশি", en: "Nakshi" },
+    tagline: { bn: "কাঁথার সেলাইয়ে বোনা ভালোবাসা", en: "Love, stitched like a kantha" },
+    occasions: ["wedding", "engagement", "anniversary"],
+    tier: "signature",
+    price: TIER_PRICE.signature,
+    dark: false,
+    colors: {
+      bg: "#f6efe2", surface: "#fffaf1", ink: "#1f2a5a", muted: "#5b6285",
+      accent: "#b3262e", accent2: "#d9a441", line: "#1f2a5a33",
+    },
+    fonts: {
+      script: "var(--f-pinyon)", display: "var(--f-fraunces)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-tiro)", bnBody: "var(--f-hind)",
+    },
+    defaultOpening: "thread",
+    art: "/art/nakshi.webp",
+  },
+  {
+    id: "genda",
+    name: { bn: "গাঁদা", en: "Genda" },
+    tagline: { bn: "হলুদের রঙে গাঁদার উৎসব", en: "Marigold mornings for your holud" },
+    occasions: ["holud", "birthday", "other"],
+    tier: "classic",
+    price: TIER_PRICE.classic,
+    dark: false,
+    colors: {
+      bg: "#fff4d6", surface: "#fffbec", ink: "#3b2a07", muted: "#7a5d22",
+      accent: "#e8890c", accent2: "#2f6b2f", line: "#e8890c44",
+    },
+    fonts: {
+      script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-poppins)",
+      bnDisplay: "var(--f-galada)", bnBody: "var(--f-hind)",
+    },
+    defaultOpening: "petals",
+    art: "/art/genda.webp",
+  },
+  {
+    id: "jamdani",
+    name: { bn: "জামদানি", en: "Jamdani" },
+    tagline: { bn: "সোনালি জরির রাজকীয় আমন্ত্রণ", en: "A royal weave of gold" },
+    occasions: ["wedding", "walima", "engagement"],
+    tier: "premium",
+    price: TIER_PRICE.premium,
+    dark: true,
+    colors: {
+      bg: "#3d0b13", surface: "#4e121c", ink: "#f7e7c4", muted: "#d9bf8c",
+      accent: "#d4a64a", accent2: "#f1d38a", line: "#d4a64a55",
+    },
+    fonts: {
+      script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-notoserifbn)",
+    },
+    defaultOpening: "gate",
+    art: "/art/jamdani.webp",
+  },
+  {
+    id: "shapla",
+    name: { bn: "শাপলা", en: "Shapla" },
+    tagline: { bn: "জলের ওপর ফোটা শান্ত শাপলা", en: "Calm as a lily on still water" },
+    occasions: ["walima", "engagement", "wedding", "aqiqah"],
+    tier: "signature",
+    price: TIER_PRICE.signature,
+    dark: false,
+    colors: {
+      bg: "#eef5f1", surface: "#f8fcfa", ink: "#123f3c", muted: "#4f7470",
+      accent: "#d9708c", accent2: "#145c57", line: "#145c5733",
+    },
+    fonts: {
+      script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-hind)",
+    },
+    defaultOpening: "ink",
+    art: "/art/shapla.webp",
+  },
+  {
+    id: "noor",
+    name: { bn: "নূর", en: "Noor" },
+    tagline: { bn: "চাঁদের আলোয় পবিত্র বন্ধন", en: "A sacred bond under moonlight" },
+    occasions: ["wedding", "walima", "aqiqah"],
+    tier: "premium",
+    price: TIER_PRICE.premium,
+    dark: true,
+    colors: {
+      bg: "#0d1530", surface: "#141f42", ink: "#f4ecd8", muted: "#b9b3a0",
+      accent: "#e9c46a", accent2: "#8fb3ff", line: "#e9c46a44",
+    },
+    fonts: {
+      script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-notoserifbn)", bnBody: "var(--f-hind)",
+    },
+    defaultOpening: "moon",
+    art: "/art/noor.webp",
+  },
+  {
+    id: "rongdhonu",
+    name: { bn: "রংধনু", en: "Rongdhonu" },
+    tagline: { bn: "রিকশা আর্টের রঙিন আনন্দ", en: "Joyful colours of rickshaw art" },
+    occasions: ["birthday", "anniversary", "holud", "other"],
+    tier: "classic",
+    price: TIER_PRICE.classic,
+    dark: false,
+    colors: {
+      bg: "#fff8ef", surface: "#ffffff", ink: "#2a1631", muted: "#6c5470",
+      accent: "#e6397a", accent2: "#00a6a6", line: "#e6397a33",
+    },
+    fonts: {
+      script: "var(--f-baloo)", display: "var(--f-baloo)", body: "var(--f-poppins)",
+      bnDisplay: "var(--f-atma)", bnBody: "var(--f-baloo)",
+    },
+    defaultOpening: "confetti",
+    art: "/art/rongdhonu.webp",
+  },
+  {
+    id: "kagoj",
+    name: { bn: "কাগজ", en: "Kagoj" },
+    tagline: { bn: "সাদামাটা, তবু মনে রাখার মতো", en: "Quiet, simple, unforgettable" },
+    occasions: ["wedding", "engagement", "walima", "birthday", "anniversary", "aqiqah", "holud", "other"],
+    tier: "classic",
+    price: TIER_PRICE.classic,
+    dark: false,
+    colors: {
+      bg: "#f5f3ee", surface: "#fdfcf9", ink: "#26262a", muted: "#6d6d73",
+      accent: "#7d8f69", accent2: "#b08b5a", line: "#26262a22",
+    },
+    fonts: {
+      script: "var(--f-pinyon)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-anek)", bnBody: "var(--f-anek)",
+    },
+    defaultOpening: "fold",
+    art: "/art/kagoj.webp",
+  },
+];
+
+export function getDesign(id: string | null | undefined): Design {
+  return DESIGNS.find((d) => d.id === id) ?? DESIGNS[0];
+}
+
+export const OCCASIONS: { id: Occasion; label: BiText }[] = [
+  { id: "wedding", label: { bn: "বিয়ে", en: "Wedding" } },
+  { id: "holud", label: { bn: "গায়ে হলুদ", en: "Gaye Holud" } },
+  { id: "walima", label: { bn: "ওয়ালিমা / বৌভাত", en: "Walima / Reception" } },
+  { id: "engagement", label: { bn: "এনগেজমেন্ট", en: "Engagement" } },
+  { id: "birthday", label: { bn: "জন্মদিন", en: "Birthday" } },
+  { id: "aqiqah", label: { bn: "আকিকা", en: "Aqiqah" } },
+  { id: "anniversary", label: { bn: "বিবাহবার্ষিকী", en: "Anniversary" } },
+  { id: "other", label: { bn: "অন্যান্য", en: "Other" } },
+];

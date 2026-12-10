@@ -1,0 +1,289 @@
+"use client";
+
+import { motion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { getDesign } from "@/designs/registry";
+import { Ampersand, Backdrop, Divider, HeroFrame } from "@/designs/ornaments";
+import { formatDate, formatShortDate, formatTime, num, t, UI } from "@/lib/i18n";
+import type { Invitation, Lang, Viewer } from "@/lib/types";
+import Opening from "./Opening";
+import Countdown from "./Countdown";
+import Events from "./Events";
+import RsvpForm, { type ExistingRsvp } from "./RsvpForm";
+import Wishes from "./Wishes";
+
+type Props = {
+  invitation: Invitation;
+  viewer?: Viewer;
+  existingRsvps?: ExistingRsvp[];
+  /** Editor preview: skip the opening, no network calls, renders inside a frame. */
+  preview?: boolean;
+  previewLang?: Lang;
+};
+
+export default function InvitationView({ invitation, viewer, existingRsvps = [], preview, previewLang }: Props) {
+  const design = getDesign(invitation.design);
+  const d = invitation.data;
+  const [lang, setLang] = useState<Lang>(previewLang ?? d.defaultLang ?? "bn");
+  const [opened, setOpened] = useState(!!preview);
+  const [playing, setPlaying] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const bn = lang === "bn";
+  const isDemo = invitation.id.startsWith("demo-");
+
+  useEffect(() => {
+    if (previewLang) setLang(previewLang);
+  }, [previewLang]);
+
+  const colors = { ...design.colors, accent: d.accent || design.colors.accent };
+  const style = {
+    "--c-bg": colors.bg, "--c-surface": colors.surface, "--c-ink": colors.ink, "--c-muted": colors.muted,
+    "--c-accent": colors.accent, "--c-accent2": colors.accent2, "--c-line": colors.line,
+    "--f-heading": bn ? design.fonts.bnDisplay : design.fonts.display,
+    "--f-text": bn ? design.fonts.bnBody : design.fonts.body,
+    "--f-script": bn ? design.fonts.bnDisplay : design.fonts.script,
+    background: colors.bg, color: colors.ink, fontFamily: "var(--f-text)",
+  } as React.CSSProperties;
+  const themed = { ...design, colors };
+
+  const single = !t(d.hostB.name, "en") && !t(d.hostB.name, "bn");
+  const coupleTitle = single ? t(d.hostA.name, lang) : `${t(d.hostA.name, lang)} ${t(UI.and, lang)} ${t(d.hostB.name, lang)}`;
+
+  // Which events this viewer may see: a group restricts the list.
+  const events = useMemo(() => {
+    const ids = viewer?.group?.event_ids;
+    return ids && ids.length ? d.events.filter((e) => ids.includes(e.id)) : d.events;
+  }, [d.events, viewer?.group?.event_ids]);
+  const firstEvent = [...events].sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0];
+
+  // Count the visit once the card is opened.
+  useEffect(() => {
+    if (!opened || preview || isDemo) return;
+    fetch("/api/open", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ invitationId: invitation.id, guestCode: viewer?.guest?.code }) }).catch(() => {});
+  }, [opened, preview, isDemo, invitation.id, viewer?.guest?.code]);
+
+  const onOpen = () => {
+    setOpened(true);
+    if (d.music?.url && audio.current) {
+      audio.current.play().then(() => setPlaying(true)).catch(() => {});
+    }
+  };
+
+  const toggleMusic = () => {
+    if (!audio.current) return;
+    if (playing) { audio.current.pause(); setPlaying(false); }
+    else audio.current.play().then(() => setPlaying(true)).catch(() => {});
+  };
+
+  const reveal = {
+    initial: { opacity: 0, y: 28 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-60px" },
+    transition: { duration: 0.8, ease: "easeOut" as const },
+  };
+
+  return (
+    <div className="invite relative min-h-full overflow-x-hidden" style={style} lang={lang}>
+      {!preview && (
+        <Opening
+          design={themed}
+          lang={lang}
+          opening={d.opening}
+          title={coupleTitle}
+          subtitle={firstEvent ? formatShortDate(firstEvent.date, lang) : t(d.headline, lang)}
+          guestName={viewer?.guest?.name ?? viewer?.group?.name}
+          onOpen={onOpen}
+        />
+      )}
+      {d.music?.url && <audio ref={audio} src={d.music.url} loop preload="none" />}
+
+      {/* floating controls */}
+      <div className={`${preview ? "absolute" : "fixed"} right-3 top-3 z-40 flex gap-2`}>
+        <button
+          onClick={() => setLang(bn ? "en" : "bn")}
+          className="rounded-full border px-3 py-1 text-xs backdrop-blur"
+          style={{ borderColor: colors.line, background: `${colors.surface}cc`, color: colors.ink }}
+          aria-label="Switch language"
+        >
+          {bn ? "EN" : "বাং"}
+        </button>
+        {d.music?.url && (
+          <button onClick={toggleMusic} className="rounded-full border px-3 py-1 text-xs backdrop-blur" style={{ borderColor: colors.line, background: `${colors.surface}cc`, color: colors.ink }} aria-label={t(UI.music, lang)}>
+            {playing ? "❚❚" : "♪"}
+          </button>
+        )}
+      </div>
+
+      <Backdrop design={themed} />
+
+      <main className="relative mx-auto max-w-xl px-5 pb-16">
+        {/* HERO */}
+        <section className="relative mx-auto mt-6 min-h-[560px] overflow-hidden rounded-[28px]" style={{ background: colors.surface }}>
+          {d.heroImage && (
+            <motion.img
+              src={d.heroImage}
+              alt=""
+              onError={(e) => { e.currentTarget.style.display = "none"; }}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ opacity: design.dark ? 0.55 : 0.9 }}
+              initial={{ scale: 1.12 }}
+              animate={opened ? { scale: 1 } : {}}
+              transition={{ duration: 3, ease: "easeOut" }}
+            />
+          )}
+          <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${colors.surface}00 0%, ${colors.surface}cc 45%, ${colors.surface}f2 70%)` }} />
+          <HeroFrame design={themed} />
+          <div className="relative flex min-h-[560px] flex-col items-center justify-end px-8 pb-14 pt-40 text-center">
+            {d.quote && t(d.quote, lang) && (
+              <motion.p {...reveal} className="mb-5 max-w-sm text-sm italic opacity-80">{t(d.quote, lang)}</motion.p>
+            )}
+            <motion.p {...reveal} className="text-xs uppercase tracking-[0.3em]" style={{ color: colors.muted }}>
+              {t(d.headline, lang)}
+            </motion.p>
+            <motion.h1 {...reveal} className="mt-4 text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>
+              {t(d.hostA.name, lang)}
+            </motion.h1>
+            {!single && (
+              <>
+                <Ampersand design={themed} />
+                <motion.h1 {...reveal} className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>
+                  {t(d.hostB.name, lang)}
+                </motion.h1>
+              </>
+            )}
+            {single && t(d.hostA.parents, lang) && (
+              <p className="mt-2 text-lg" style={{ fontFamily: "var(--f-heading)" }}>{t(d.hostA.parents, lang)}</p>
+            )}
+            {firstEvent && (
+              <motion.p {...reveal} className="mt-6 text-sm tracking-widest" style={{ fontFamily: "var(--f-heading)" }}>
+                {formatDate(firstEvent.date, lang)}
+              </motion.p>
+            )}
+          </div>
+        </section>
+
+        {(viewer?.guest || viewer?.group) && (
+          <motion.div {...reveal} className="mt-10 text-center">
+            <p className="text-sm" style={{ color: colors.muted }}>{t(UI.dear, lang)}</p>
+            <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{viewer.guest?.name ?? viewer.group?.name}</p>
+            <p className="mt-1 text-sm" style={{ color: colors.muted }}>{t(UI.youAreInvited, lang)}</p>
+          </motion.div>
+        )}
+
+        {/* MESSAGE + PARENTS */}
+        <motion.section {...reveal} className="mt-12 text-center">
+          <Divider design={themed} />
+          <p className="mx-auto mt-6 max-w-md text-lg leading-relaxed">{t(d.message, lang)}</p>
+          {!single && (
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              {[d.hostA, d.hostB].map((p, i) => (
+                <div key={i}>
+                  {p.photo && <img src={p.photo} alt="" className="mx-auto mb-3 h-28 w-28 rounded-full object-cover" style={{ border: `3px solid ${colors.accent}` }} />}
+                  <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{t(p.name, lang)}</p>
+                  <p className="mt-1 text-sm" style={{ color: colors.muted }}>{t(p.parents, lang)}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </motion.section>
+
+        {/* COUNTDOWN */}
+        {d.countdown && firstEvent && (
+          <motion.section {...reveal} className="mt-14">
+            <Countdown date={firstEvent.date} time={firstEvent.time} lang={lang} design={themed} />
+          </motion.section>
+        )}
+
+        {/* EVENTS */}
+        <motion.section {...reveal} className="mt-14">
+          <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(viewer?.group ? UI.forEvents : UI.events, lang)}</h2>
+          <Divider design={themed} className="mt-2" />
+          <Events events={events} lang={lang} design={themed} showMap={d.sections.map} coupleTitle={coupleTitle} />
+        </motion.section>
+
+        {/* STORY */}
+        {d.sections.story && d.story.length > 0 && (
+          <motion.section {...reveal} className="mt-16">
+            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.story, lang)}</h2>
+            <Divider design={themed} className="mt-2" />
+            <ol className="relative mt-8 space-y-8 border-l pl-6" style={{ borderColor: colors.line }}>
+              {d.story.map((s) => (
+                <li key={s.id} className="relative">
+                  <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full" style={{ background: colors.accent }} />
+                  <p className="text-xs tracking-widest" style={{ color: colors.accent }}>{num(s.year, lang)}</p>
+                  <p className="text-xl" style={{ fontFamily: "var(--f-heading)" }}>{t(s.title, lang)}</p>
+                  <p className="mt-1" style={{ color: colors.muted }}>{t(s.text, lang)}</p>
+                </li>
+              ))}
+            </ol>
+          </motion.section>
+        )}
+
+        {/* GALLERY */}
+        {d.sections.gallery && d.gallery.length > 0 && (
+          <motion.section {...reveal} className="mt-16">
+            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.gallery, lang)}</h2>
+            <Divider design={themed} className="mt-2" />
+            <div className="mt-6 columns-2 gap-3">
+              {d.gallery.map((src, i) => (
+                <img key={i} src={src} alt="" className="mb-3 w-full rounded-2xl object-cover" loading="lazy" />
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* RSVP */}
+        {d.rsvp.enabled && events.length > 0 && (
+          <motion.section {...reveal} className="mt-16">
+            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.rsvp, lang)}</h2>
+            {d.rsvp.deadline && (
+              <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(UI.rsvpBy, lang)} {formatShortDate(d.rsvp.deadline, lang)}</p>
+            )}
+            <Divider design={themed} className="mt-2" />
+            <RsvpForm
+              invitationId={invitation.id}
+              events={events}
+              lang={lang}
+              design={themed}
+              guestCode={viewer?.guest?.code}
+              guestName={viewer?.guest?.name}
+              maxHeadcount={viewer?.guest?.max_headcount ?? d.rsvp.maxHeadcount}
+              existing={existingRsvps}
+              disabled={preview || isDemo}
+            />
+          </motion.section>
+        )}
+
+        {/* WISHES */}
+        {d.wishes.enabled && (
+          <motion.section {...reveal} className="mt-16">
+            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.wishes, lang)}</h2>
+            <Divider design={themed} className="mt-2" />
+            <Wishes invitationId={invitation.id} lang={lang} design={themed} guestCode={viewer?.guest?.code} guestName={viewer?.guest?.name} disabled={preview || isDemo} />
+          </motion.section>
+        )}
+
+        {/* CONTACTS */}
+        {d.sections.contacts && d.contacts.length > 0 && (
+          <motion.section {...reveal} className="mt-16 text-center">
+            <h2 className="text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.contacts, lang)}</h2>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {d.contacts.map((c) => (
+                <a key={c.id} href={`tel:${c.phone}`} className="rounded-2xl border px-5 py-3 text-left" style={{ borderColor: colors.line, background: colors.surface }}>
+                  <span className="block text-xs" style={{ color: colors.muted }}>{t(c.label, lang)}</span>
+                  <span className="block">{num(c.phone, lang)}</span>
+                </a>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        <footer className="mt-20 text-center">
+          {d.hashtag && <p className="text-lg" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
+          <Divider design={themed} className="mt-4" />
+          <a href="/" className="mt-4 inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</a>
+        </footer>
+      </main>
+    </div>
+  );
+}
