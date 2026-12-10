@@ -92,6 +92,7 @@ export const UI = {
   wishPending: { bn: "ধন্যবাদ! অনুমোদনের পর এটি দেখা যাবে।", en: "Thank you! It will appear once approved." },
   wishPosted: { bn: "ধন্যবাদ! আপনার শুভকামনা যোগ হয়েছে।", en: "Thank you! Your wish has been added." },
   contacts: { bn: "যোগাযোগ", en: "Contact" },
+  withLove: { bn: "ভালোবাসাসহ", en: "WITH LOVE" },
   madeWith: { bn: "দাওয়াতনামা দিয়ে তৈরি", en: "Made with Daawatnama" },
   music: { bn: "গান", en: "Music" },
   forEvents: { bn: "আপনার জন্য অনুষ্ঠান", en: "Your celebrations" },

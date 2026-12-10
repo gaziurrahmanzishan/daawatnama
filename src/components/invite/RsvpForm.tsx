@@ -124,7 +124,7 @@ export default function RsvpForm({ invitationId, events, lang, design, guestCode
       })}
       <textarea className={field} style={fieldStyle} rows={2} placeholder={t(UI.note, lang)} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
       {state === "error" && <p className="text-sm text-red-600">{t(UI.error, lang)}</p>}
-      <button disabled={!ready || state === "sending"} className="w-full rounded-full py-3 transition disabled:opacity-40" style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
+      <button disabled={!ready || state === "sending"} className={design.layers?.stitch ? "fabric-btn w-full  py-3 transition disabled:opacity-40" : "w-full rounded-full py-3 transition disabled:opacity-40"} style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
         {state === "sending" ? t(UI.sending, lang) : t(UI.send, lang)}
       </button>
     </form>

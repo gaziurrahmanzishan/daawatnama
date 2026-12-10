@@ -37,6 +37,8 @@ export type Design = {
     border?: string;
     /** Timeline rope (tiles vertically) and the bead that slides down it. */
     rope?: string; bead?: string;
+    /** Tileable page cloth, and whether headings/buttons should look embroidered and fabric-made. */
+    fabric?: string; stitch?: boolean;
   };
   /** Optional pre-rendered opening video (9:16 mp4) and its first frame. */
   video?: string;
@@ -97,10 +99,10 @@ export const DESIGNS: Design[] = [
     occasions: ["wedding", "walima", "engagement"],
     tier: "premium",
     price: TIER_PRICE.premium,
-    dark: true,
+    dark: false,
     colors: {
-      bg: "#3d0b13", surface: "#4e121c", ink: "#f7e7c4", muted: "#d9bf8c",
-      accent: "#d4a64a", accent2: "#f1d38a", line: "#d4a64a55",
+      bg: "#fbf8f1", surface: "#fffdf8", ink: "#3b1a14", muted: "#86624c",
+      accent: "#9e1b2c", accent2: "#c9a043", line: "#c9a04366",
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)",
@@ -114,6 +116,7 @@ export const DESIGNS: Design[] = [
       chandelier: { off: "/art/jamdani/chandelier-off.webp", on: "/art/jamdani/chandelier-on.webp" },
       border: "/art/jamdani/border.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
       doves: { up: "/art/jamdani/dove-up.webp", down: "/art/jamdani/dove-down.webp" },
+      fabric: "/art/jamdani/fabric-white.webp", stitch: true,
     },
   },
   {

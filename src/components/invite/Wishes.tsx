@@ -51,7 +51,7 @@ export default function Wishes({ invitationId, lang, design, guestCode, guestNam
         {state === "pending" && <p className="text-sm" style={{ color: c.accent }}>{t(UI.wishPending, lang)}</p>}
         {state === "posted" && <p className="text-sm" style={{ color: c.accent }}>{t(UI.wishPosted, lang)}</p>}
         {state === "error" && <p className="text-sm text-red-600">{t(UI.error, lang)}</p>}
-        <button disabled={state === "sending"} className="w-full rounded-full py-3 disabled:opacity-40" style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
+        <button disabled={state === "sending"} className={design.layers?.stitch ? "fabric-btn w-full  py-3 disabled:opacity-40" : "w-full rounded-full py-3 disabled:opacity-40"} style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
           {state === "sending" ? t(UI.sending, lang) : t(UI.send, lang)}
         </button>
       </form>

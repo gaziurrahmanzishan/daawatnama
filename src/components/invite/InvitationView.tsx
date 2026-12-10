@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getDesign } from "@/designs/registry";
 import { Ampersand, Backdrop, Divider, HeroFrame } from "@/designs/ornaments";
 import { Chandelier, SideBorders } from "./SceneLayers";
+import Stitched from "./Stitched";
 import { formatDate, formatShortDate, formatTime, num, t, UI } from "@/lib/i18n";
 import type { Invitation, Lang, Viewer } from "@/lib/types";
 import Opening from "./Opening";
@@ -44,9 +45,11 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     "--f-heading": bn ? design.fonts.bnDisplay : design.fonts.display,
     "--f-text": bn ? design.fonts.bnBody : design.fonts.body,
     "--f-script": bn ? design.fonts.bnDisplay : design.fonts.script,
-    background: colors.bg, color: colors.ink, fontFamily: "var(--f-text)",
+    background: design.layers?.fabric ? `url(${design.layers.fabric}) 0 0 / 360px auto repeat, ${colors.bg}` : colors.bg, color: colors.ink, fontFamily: "var(--f-text)",
   } as React.CSSProperties;
   const themed = { ...design, colors };
+  const stitch = !!design.layers?.stitch;
+  const hs = { stitch, bn, thread: colors.accent, outline: colors.accent2 };
   // Sections printed on an ivory card image need dark ink.
   const onCard = !!design.layers?.card;
   const mAccent = onCard ? "#8a2232" : colors.accent;
@@ -123,7 +126,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         )}
       </div>
 
-      <Backdrop design={themed} />
+      {!design.layers?.fabric && <Backdrop design={themed} />}
       {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
 
       <main className="relative mx-auto max-w-xl px-5 pb-16">
@@ -151,15 +154,17 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
             <motion.p {...reveal} className="text-xs uppercase tracking-[0.3em]" style={{ color: colors.muted }}>
               {t(d.headline, lang)}
             </motion.p>
-            <motion.h1 {...reveal} className="mt-4 text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>
-              {t(d.hostA.name, lang)}
-            </motion.h1>
+            <motion.div {...reveal} className="mt-4 w-full">
+              {stitch ? <Stitched text={t(d.hostA.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
+                : <h1 className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>{t(d.hostA.name, lang)}</h1>}
+            </motion.div>
             {!single && (
               <>
                 <Ampersand design={themed} />
-                <motion.h1 {...reveal} className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>
-                  {t(d.hostB.name, lang)}
-                </motion.h1>
+                <motion.div {...reveal} className=" w-full">
+              {stitch ? <Stitched text={t(d.hostB.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
+                : <h1 className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>{t(d.hostB.name, lang)}</h1>}
+            </motion.div>
               </>
             )}
             {single && t(d.hostA.parents, lang) && (
@@ -221,7 +226,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* EVENTS */}
         <motion.section {...reveal} className="mt-14">
-          <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(viewer?.group ? UI.forEvents : UI.events, lang)}</h2>
+          <H2 s={hs} className="text-center text-3xl">{t(viewer?.group ? UI.forEvents : UI.events, lang)}</H2>
           <Divider design={themed} className="mt-2" />
           <Events events={events} lang={lang} design={themed} showMap={d.sections.map} coupleTitle={coupleTitle} />
         </motion.section>
@@ -229,7 +234,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* DAY TIMELINE */}
         {d.sections.schedule && (d.schedule?.length ?? 0) > 0 && (
           <motion.section {...reveal} className="mt-16">
-            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.schedule, lang)}</h2>
+            <H2 s={hs} className="text-center text-3xl">{t(UI.schedule, lang)}</H2>
             {firstEvent && <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(firstEvent.title, lang)} · {formatShortDate(firstEvent.date, lang)}</p>}
             <Divider design={themed} className="mt-2" />
             <Schedule items={d.schedule!} lang={lang} design={themed} />
@@ -239,7 +244,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* DRESS CODE */}
         {d.sections.dressCode && events.some((e) => e.dressColors?.length) && (
           <motion.section {...reveal} className="mt-16">
-            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.dressPalette, lang)}</h2>
+            <H2 s={hs} className="text-center text-3xl">{t(UI.dressPalette, lang)}</H2>
             <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(UI.dressPaletteSub, lang)}</p>
             <Divider design={themed} className="mt-2" />
             <DressCode events={events} lang={lang} design={themed} />
@@ -249,7 +254,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* STORY */}
         {d.sections.story && d.story.length > 0 && (
           <motion.section {...reveal} className="mt-16">
-            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.story, lang)}</h2>
+            <H2 s={hs} className="text-center text-3xl">{t(UI.story, lang)}</H2>
             <Divider design={themed} className="mt-2" />
             <ol className="relative mt-8 space-y-8 border-l pl-6" style={{ borderColor: colors.line }}>
               {d.story.map((s) => (
@@ -267,7 +272,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* GALLERY */}
         {d.sections.gallery && d.gallery.length > 0 && (
           <motion.section {...reveal} className="mt-16">
-            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.gallery, lang)}</h2>
+            <H2 s={hs} className="text-center text-3xl">{t(UI.gallery, lang)}</H2>
             <Divider design={themed} className="mt-2" />
             <div className="mt-6 columns-2 gap-3">
               {d.gallery.map((src, i) => (
@@ -280,7 +285,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* RSVP */}
         {d.rsvp.enabled && events.length > 0 && (
           <motion.section {...reveal} className="mt-16">
-            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.rsvp, lang)}</h2>
+            <H2 s={hs} className="text-center text-3xl">{t(UI.rsvp, lang)}</H2>
             {d.rsvp.deadline && (
               <p className="mt-1 text-center text-sm" style={{ color: colors.muted }}>{t(UI.rsvpBy, lang)} {formatShortDate(d.rsvp.deadline, lang)}</p>
             )}
@@ -303,7 +308,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* WISHES */}
         {d.wishes.enabled && (
           <motion.section {...reveal} className="mt-16">
-            <h2 className="text-center text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.wishes, lang)}</h2>
+            <H2 s={hs} className="text-center text-3xl">{t(UI.wishes, lang)}</H2>
             <Divider design={themed} className="mt-2" />
             <Wishes invitationId={invitation.id} lang={lang} design={themed} guestCode={viewer?.guest?.code} guestName={viewer?.guest?.name} disabled={preview || isDemo} />
           </motion.section>
@@ -312,7 +317,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {/* CONTACTS */}
         {d.sections.contacts && d.contacts.length > 0 && (
           <motion.section {...reveal} className="mt-16 text-center">
-            <h2 className="text-3xl" style={{ fontFamily: "var(--f-heading)" }}>{t(UI.contacts, lang)}</h2>
+            <H2 s={hs} className="text-3xl">{t(UI.contacts, lang)}</H2>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {d.contacts.map((c) => (
                 <a key={c.id} href={`tel:${c.phone}`} className="rounded-2xl border px-5 py-3 text-left" style={{ borderColor: colors.line, background: colors.surface }}>
@@ -325,6 +330,12 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         )}
 
         <footer className="mt-20 text-center">
+          {stitch && (
+            <motion.div {...reveal} className="mb-8">
+              <p className="text-sm tracking-[0.3em]" style={{ color: colors.muted }}>{t(UI.withLove, lang)}</p>
+              <div className="mt-3"><Stitched text={coupleTitle} size={bn ? 44 : 50} thread={colors.accent} outline={colors.accent2} maxWidth={340} /></div>
+            </motion.div>
+          )}
           {d.hashtag && <p className="text-lg" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
           <Divider design={themed} className="mt-4" />
           <Link href="/" className="mt-4 inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</Link>
@@ -332,6 +343,12 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
       </main>
     </div>
   );
+}
+
+function H2({ s, className, children }: { s: { stitch: boolean; bn: boolean; thread: string; outline: string }; className?: string; children: string }) {
+  return s.stitch
+    ? <h2 className={className}><Stitched text={children} size={s.bn ? 40 : 44} font="var(--f-heading)" thread={s.thread} outline={s.outline} maxWidth={330} /></h2>
+    : <h2 className={className} style={{ fontFamily: "var(--f-heading)" }}>{children}</h2>;
 }
 
 const initial = (s: string) => (s.trim()[0] ?? "").toUpperCase();

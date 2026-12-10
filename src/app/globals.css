@@ -73,3 +73,25 @@ body {
 @keyframes dove-flap-b { 0%,49% { opacity: 0; } 50%,100% { opacity: 1; } }
 .dove-a { animation: dove-flap-a .32s infinite; }
 .dove-b { animation: dove-flap-b .32s infinite; }
+
+/* Fabric button: red silk with a gold running stitch just inside the edge. */
+.fabric-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  color: #fff8e8 !important; border: 0 !important; border-radius: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #c03040 0%, #9e1b2c 45%, #7d1222 100%) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 14px rgba(120,20,35,.35), 0 2px 3px rgba(0,0,0,.2);
+  text-shadow: 0 1px 1px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s;
+}
+.fabric-btn::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 10px; pointer-events: none;
+  border: 1.5px dashed #e6c271; opacity: .9;
+}
+.fabric-btn:hover { transform: translateY(-1px); }
+.fabric-btn:active { transform: translateY(1px); box-shadow: 0 2px 6px rgba(120,20,35,.35); }
+.fabric-btn.ghost {
+  color: #9e1b2c !important; text-shadow: none;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px), linear-gradient(180deg, #fffdf7, #f6eedd) !important;
+}
+.fabric-btn.ghost::after { border-color: #c9a043; }
