@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { notifyWish } from "@/lib/email/notify";
 import { z } from "zod";
 import { createPublicClient } from "@/lib/supabase/server";
 
@@ -24,5 +25,6 @@ export async function POST(req: Request) {
     p_invitation: b.invitationId, p_name: b.name, p_message: b.message, p_guest_code: b.guestCode ?? null,
   });
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  after(() => notifyWish(b.invitationId, b.name, b.message, !!(data as { approved?: boolean })?.approved));
   return NextResponse.json(data);
 }

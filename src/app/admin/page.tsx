@@ -3,13 +3,26 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
 import { getUser } from "@/lib/supabase/server";
+import { sendEmail, siteUrl } from "@/lib/email/send";
+import { paymentRejectedEmail, publishedEmail } from "@/lib/email/templates";
 
 export const metadata = { title: "Admin" };
 
 async function setOrder(form: FormData) {
   "use server";
   const { sb } = await getUser();
-  await sb.rpc("admin_set_order", { p_order: String(form.get("id")), p_status: String(form.get("status")) });
+  const id = String(form.get("id"));
+  const status = String(form.get("status"));
+  const { error } = await sb.rpc("admin_set_order", { p_order: id, p_status: status });
+  if (!error) {
+    const { data: list } = await sb.rpc("admin_orders");
+    const o = (list ?? []).find((x: { id: string }) => x.id === id) as { owner_email: string; slug: string; amount: number; trx_id: string; invitation_id: string } | undefined;
+    if (o) {
+      const base = siteUrl();
+      if (status === "paid") await sendEmail(o.owner_email, publishedEmail({ title: `/${o.slug}`, amount: o.amount, link: `${base}/${o.slug}`, dashboardUrl: `${base}/dashboard/${o.invitation_id}/guests` }));
+      if (status === "rejected") await sendEmail(o.owner_email, paymentRejectedEmail({ title: `/${o.slug}`, trx: o.trx_id, publishUrl: `${base}/dashboard/${o.invitation_id}/publish` }));
+    }
+  }
   revalidatePath("/admin");
 }
 

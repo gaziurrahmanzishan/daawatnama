@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { notifyRsvp } from "@/lib/email/notify";
 import { z } from "zod";
 import { createPublicClient } from "@/lib/supabase/server";
 
@@ -23,5 +24,6 @@ export async function POST(req: Request) {
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
   }
+  after(() => notifyRsvp(b.invitationId, b.name, b.answers, b.note || undefined));
   return NextResponse.json({ ok: true });
 }

@@ -5,21 +5,32 @@ import { getDesign } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
+import { adminEmails, sendEmail, siteUrl } from "@/lib/email/send";
+import { adminNewPaymentEmail, paymentReceivedEmail } from "@/lib/email/templates";
+import { inviteTitle } from "@/lib/invite";
+import type { InvitationData } from "@/lib/types";
 
 async function submitPayment(form: FormData) {
   "use server";
   const { sb, user } = await getUser();
   if (!user) return;
   const inv = String(form.get("inv"));
-  const { data: row } = await sb.from("invitations").select("design").eq("id", inv).single();
+  const { data: row } = await sb.from("invitations").select("design,slug,data").eq("id", inv).single();
   if (!row) return;
-  await sb.from("orders").insert({
+  const order = {
     invitation_id: inv,
     amount: getDesign(row.design).price,
     method: String(form.get("method") || "bkash").slice(0, 20),
     trx_id: String(form.get("trx") || "").trim().slice(0, 40),
     sender: String(form.get("sender") || "").trim().slice(0, 20),
-  });
+  };
+  const { error } = await sb.from("orders").insert(order);
+  if (!error) {
+    await Promise.all([
+      sendEmail(user.email, paymentReceivedEmail({ title: inviteTitle({ data: row.data as InvitationData }, "bn"), amount: order.amount, method: order.method, trx: order.trx_id, slug: row.slug, dashboardUrl: `${siteUrl()}/dashboard/${inv}` })),
+      sendEmail(adminEmails(), adminNewPaymentEmail({ slug: row.slug, email: user.email ?? "", amount: order.amount, method: order.method, trx: order.trx_id, sender: order.sender, adminUrl: `${siteUrl()}/admin` })),
+    ]);
+  }
   revalidatePath(`/dashboard/${inv}/publish`);
 }
 
