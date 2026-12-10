@@ -256,7 +256,21 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <motion.section {...reveal} className="mt-16">
             <H2 s={hs} className="text-center text-3xl">{t(UI.story, lang)}</H2>
             <Divider design={themed} className="mt-2" />
-            <ol className="relative mt-8 space-y-8 border-l pl-6" style={{ borderColor: colors.line }}>
+{stitch ? (
+            <ol className="relative mx-4 mt-8 space-y-7">
+              {d.story.map((s, k) => (
+                <motion.li key={s.id} className="story-card relative rounded-2xl px-6 py-5 text-center"
+                  style={{ rotate: k % 2 ? 1.2 : -1.2 }}
+                  initial={{ opacity: 0, y: 28, rotate: k % 2 ? 4 : -4 }} whileInView={{ opacity: 1, y: 0, rotate: k % 2 ? 1.2 : -1.2 }}
+                  viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, ease: "easeOut" }}>
+                  <span className="mx-auto mb-2 inline-block rounded-full px-3 py-0.5 text-xs tracking-widest" style={{ background: colors.accent, color: "#fff8e8" }}>{num(s.year, lang)}</span>
+                  <p className="text-xl" style={{ fontFamily: "var(--f-heading)", color: colors.accent }}>{t(s.title, lang)}</p>
+                  <p className="mt-1 text-sm leading-relaxed" style={{ color: colors.muted }}>{t(s.text, lang)}</p>
+                </motion.li>
+              ))}
+            </ol>
+          ) : (
+                        <ol className="relative mt-8 space-y-8 border-l pl-6" style={{ borderColor: colors.line }}>
               {d.story.map((s) => (
                 <li key={s.id} className="relative">
                   <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full" style={{ background: colors.accent }} />
@@ -266,6 +280,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
                 </li>
               ))}
             </ol>
+          )}
           </motion.section>
         )}
 
