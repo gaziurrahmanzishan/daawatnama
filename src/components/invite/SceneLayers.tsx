@@ -1,0 +1,69 @@
+"use client";
+
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+
+/**
+ * Pre-lit image layers that make a design feel 3D: a chandelier that drops in and lights up,
+ * embroidered side borders that move with parallax, and so on. Used only when a design
+ * supplies the images (see Design.layers in the registry).
+ */
+
+/** Chandelier hanging at the top of the hero: drops in on its chain, sways, then lights up. */
+export function Chandelier({ off, on, play, delay = 0 }: { off: string; on: string; play: boolean; delay?: number }) {
+  return (
+    <motion.div
+      className="pointer-events-none absolute left-1/2 top-0 z-10 w-[54%] max-w-[260px]"
+      style={{ x: "-50%", transformOrigin: "50% 0%", aspectRatio: "832 / 1248", marginTop: "-14%" }}
+      initial={{ y: "-105%" }}
+      animate={play ? { y: "0%", rotate: [0, 2.2, -1.6, 1, -0.5, 0] } : {}}
+      transition={{ y: { duration: 1.8, delay, ease: [0.22, 1.2, 0.36, 1] }, rotate: { duration: 4, delay: delay + 1.2, ease: "easeInOut" } }}
+    >
+      <img src={off} alt="" className="absolute inset-0 h-full w-full" />
+      <motion.img src={on} alt="" className="absolute inset-0 h-full w-full"
+        initial={{ opacity: 0 }} animate={play ? { opacity: [0, 0.6, 0.3, 1] } : {}}
+        transition={{ duration: 1.1, delay: delay + 2.1, times: [0, 0.3, 0.5, 1] }} />
+      {/* warm bloom around the candles */}
+      <motion.div className="absolute left-1/2 top-[58%] h-[70%] w-[130%] rounded-full"
+        style={{ x: "-50%", y: "-50%", background: "radial-gradient(closest-side, rgba(255,196,110,.55), rgba(255,170,80,.18) 55%, transparent)", mixBlendMode: "screen" }}
+        initial={{ opacity: 0 }} animate={play ? { opacity: [0, 1, 0.85, 1] } : {}}
+        transition={{ duration: 2.4, delay: delay + 2.1, times: [0, 0.4, 0.7, 1] }} />
+    </motion.div>
+  );
+}
+
+/** Two tall embroidered strips down the sides of the page, scrolling a little faster than the text. */
+export function SideBorders({ src }: { src: string }) {
+  const { scrollY } = useScroll();
+  const pos = useTransform(scrollY, (y) => `0px ${-y * 0.35}px`);
+  const strip = "pointer-events-none fixed top-0 z-20 h-dvh w-[22px] sm:w-[34px]";
+  const bg = { backgroundImage: `url(${src})`, backgroundRepeat: "repeat-y", backgroundSize: "100% auto", backgroundPosition: pos, filter: "drop-shadow(0 0 6px rgba(0,0,0,.45))" };
+  return (
+    <>
+      <motion.div aria-hidden className={strip} style={{ ...bg, left: "max(0px, calc(50% - 300px))" }}
+        initial={{ y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 1.4, ease: "easeOut", delay: 0.4 }} />
+      <motion.div aria-hidden className={strip} style={{ ...bg, right: "max(0px, calc(50% - 300px))", scaleX: -1 }}
+        initial={{ y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 1.4, ease: "easeOut", delay: 0.55 }} />
+    </>
+  );
+}
+
+/** Gold rope down the middle of the day's timeline with a bead that slides down as you scroll. */
+export function RopeAndBead({ rope, bead, target, steps, onStep }: {
+  rope: string; bead: string; target: React.RefObject<HTMLElement | null>; steps: number; onStep: (i: number) => void;
+}) {
+  const { scrollYProgress } = useScroll({ target, offset: ["start 65%", "end 45%"] });
+  const top = useTransform(scrollYProgress, (p) => `${Math.min(1, Math.max(0, p)) * 100}%`);
+  const spin = useTransform(scrollYProgress, [0, 1], [0, 540]);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (steps < 1) return;
+    onStep(Math.round(Math.min(1, Math.max(0, p)) * (steps - 1)));
+  });
+  return (
+    <>
+      <span aria-hidden className="absolute left-1/2 top-0 bottom-0 w-[9px] -translate-x-1/2"
+        style={{ backgroundImage: `url(${rope})`, backgroundRepeat: "repeat-y", backgroundSize: "100% auto", filter: "drop-shadow(1px 2px 2px rgba(0,0,0,.35))" }} />
+      <motion.img aria-hidden src={bead} alt="" className="absolute left-1/2 z-20 h-9 w-9"
+        style={{ top, x: "-50%", y: "-50%", rotate: spin, filter: "drop-shadow(0 4px 8px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,200,90,.55))" }} />
+    </>
+  );
+}

@@ -29,7 +29,15 @@ export type Design = {
   };
   defaultOpening: string;
   /** Optional image layers for the 3D "royal" opening (see RoyalOpening). */
-  layers?: import("@/components/invite/RoyalOpening").Layers & { card?: string };
+  layers?: import("@/components/invite/RoyalOpening").Layers & {
+    card?: string;
+    /** Chandelier that drops into the hero and lights up (same framing, off and on). */
+    chandelier?: { off: string; on: string };
+    /** Tall embroidered strip for both page sides (tiles vertically). */
+    border?: string;
+    /** Timeline rope (tiles vertically) and the bead that slides down it. */
+    rope?: string; bead?: string;
+  };
   /** Optional pre-rendered opening video (9:16 mp4) and its first frame. */
   video?: string;
   videoPoster?: string;
@@ -102,7 +110,9 @@ export const DESIGNS: Design[] = [
     art: "/art/jamdani.webp",
     layers: {
       cover: "/art/jamdani/cover.webp", coverAspect: 658 / 1186, locket: { x: 0.502, y: 0.702, w: 0.207 },
-      stage: "/art/jamdani/stage.webp", card: "/art/jamdani/card.webp",
+      stage: "/art/jamdani/stage2.webp", card: "/art/jamdani/card.webp", curtain: "/art/jamdani/curtain.webp",
+      chandelier: { off: "/art/jamdani/chandelier-off.webp", on: "/art/jamdani/chandelier-on.webp" },
+      border: "/art/jamdani/border.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
     },
   },
   {

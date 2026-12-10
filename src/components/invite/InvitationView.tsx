@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getDesign } from "@/designs/registry";
 import { Ampersand, Backdrop, Divider, HeroFrame } from "@/designs/ornaments";
+import { Chandelier, SideBorders } from "./SceneLayers";
 import { formatDate, formatShortDate, formatTime, num, t, UI } from "@/lib/i18n";
 import type { Invitation, Lang, Viewer } from "@/lib/types";
 import Opening from "./Opening";
@@ -123,13 +124,14 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
       </div>
 
       <Backdrop design={themed} />
+      {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
 
       <main className="relative mx-auto max-w-xl px-5 pb-16">
         {/* HERO */}
         <section className="relative mx-auto mt-6 min-h-[560px] overflow-hidden rounded-[28px]" style={{ background: colors.surface }}>
-          {d.heroImage && (
+          {(d.heroImage || design.layers?.chandelier) && (
             <motion.img
-              src={d.heroImage}
+              src={d.heroImage || design.layers?.stage}
               alt=""
               onError={(e) => { e.currentTarget.style.display = "none"; }}
               className="absolute inset-0 h-full w-full object-cover"
@@ -141,7 +143,8 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           )}
           <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${colors.surface}00 0%, ${colors.surface}cc 45%, ${colors.surface}f2 70%)` }} />
           <HeroFrame design={themed} />
-          <div className="relative flex min-h-[560px] flex-col items-center justify-end px-8 pb-14 pt-40 text-center">
+          {design.layers?.chandelier && <Chandelier off={design.layers.chandelier.off} on={design.layers.chandelier.on} play={opened} delay={preview ? 0.3 : 3.6} />}
+          <div className={`relative flex min-h-[560px] flex-col items-center justify-end px-8 pb-14 text-center ${design.layers?.chandelier ? "pt-72" : "pt-40"}`}>
             {d.quote && t(d.quote, lang) && (
               <motion.p {...reveal} className="mb-5 max-w-sm text-sm italic opacity-80">{t(d.quote, lang)}</motion.p>
             )}
