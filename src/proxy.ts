@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-/** Refreshes the Supabase session cookie and guards the dashboard. */
+/** Refreshes the Supabase session cookie and guards the dashboard and the admin area. */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
@@ -19,7 +19,19 @@ export async function proxy(request: NextRequest) {
     },
   );
   const { data } = await supabase.auth.getUser();
-  if (!data.user && request.nextUrl.pathname.startsWith("/dashboard")) {
+  const path = request.nextUrl.pathname;
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    // Signed-out visitors see a plain 404; the page itself checks is_admin() for everyone else.
+    if (!data.user) {
+      const res = NextResponse.rewrite(new URL("/_admin-not-found", request.url), { status: 404 });
+      res.headers.set("x-robots-tag", "noindex, nofollow");
+      return res;
+    }
+    response.headers.set("x-robots-tag", "noindex, nofollow");
+    response.headers.set("cache-control", "private, no-store");
+    return response;
+  }
+  if (!data.user && path.startsWith("/dashboard")) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("next", request.nextUrl.pathname);
@@ -29,5 +41,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/auth/:path*"],
+  matcher: ["/dashboard/:path*", "/admin", "/admin/:path*", "/login", "/auth/:path*"],
 };
