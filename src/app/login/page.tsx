@@ -106,12 +106,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
         <div className="relative mt-8 rounded-[32px] bg-white px-6 pb-7 pt-2 shadow-[0_30px_60px_-30px_rgba(90,40,20,.35)]">
           {error && <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{bn ? "লগইন হয়নি, আবার চেষ্টা করুন।" : "Login failed, please try again."}</p>}
-          <LoginForm lang={lang} next={nextStr} />
+          <LoginForm lang={lang} next={nextStr} startMode={picked ? "signup" : "login"} />
         </div>
 
         <p className="mt-6 text-center text-sm text-ink-soft">
-          {bn ? "নতুন এখানে? " : "New here? "}
-          <Link href="/designs" className="font-semibold text-sindoor-700">{bn ? "একটা ডিজাইন বেছে শুরু করুন →" : "Pick a design to start →"}</Link>
+          <Link href="/designs" className="underline underline-offset-4">{bn ? "আগে ডিজাইনগুলো দেখে নিন" : "Browse the designs first"}</Link>
         </p>
       </div>
     </main>
