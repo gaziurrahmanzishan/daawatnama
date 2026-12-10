@@ -37,9 +37,16 @@ export type Design = {
     border?: string;
     /** Timeline rope (tiles vertically) and the bead that slides down it. */
     rope?: string; bead?: string;
-    /** Tileable page cloth, and whether headings/buttons should look embroidered and fabric-made. */
-    fabric?: string; stitch?: boolean;
+    /** Tileable page cloth image. */
+    fabric?: string;
   };
+  /**
+   * How the invitation's pieces are "made" (see /mnt/project-files/daawatnama/enveloh-study-and-theme-system.txt).
+   * heading: satin = raised satin-stitch embroidery, running = kantha running stitch.
+   * button: silk = padded silk with gold stitch, kantha = cotton patch with running stitch.
+   * page: CSS background for the whole page (cloth, paper...). Leave out for the default.
+   */
+  skin?: { heading?: "satin" | "running"; button?: "silk" | "kantha"; page?: string; storyCards?: boolean };
   /** Optional pre-rendered opening video (9:16 mp4) and its first frame. */
   video?: string;
   videoPoster?: string;
@@ -72,6 +79,11 @@ export const DESIGNS: Design[] = [
     },
     defaultOpening: "royal",
     art: "/art/nakshi.webp",
+    skin: {
+      heading: "running", button: "kantha", storyCards: true,
+      // soft cotton: fine weave lines over cream
+      page: "repeating-linear-gradient(0deg, rgba(31,42,90,.035) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(179,38,46,.03) 0 1px, transparent 1px 4px), #f8f2e6",
+    },
   },
   {
     id: "genda",
@@ -110,13 +122,14 @@ export const DESIGNS: Design[] = [
     },
     defaultOpening: "royal",
     art: "/art/jamdani.webp",
+    skin: { heading: "satin", button: "silk", storyCards: true },
     layers: {
       cover: "/art/jamdani/cover.webp", coverAspect: 658 / 1186, locket: { x: 0.502, y: 0.702, w: 0.207 },
       stage: "/art/jamdani/stage2.webp", card: "/art/jamdani/card.webp", curtain: "/art/jamdani/curtain.webp",
       chandelier: { off: "/art/jamdani/chandelier-off.webp", on: "/art/jamdani/chandelier-on.webp" },
       border: "/art/jamdani/border.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
       doves: { up: "/art/jamdani/dove-up.webp", down: "/art/jamdani/dove-down.webp" },
-      fabric: "/art/jamdani/fabric-white.webp", stitch: true,
+      fabric: "/art/jamdani/fabric-white.webp",
     },
   },
   {

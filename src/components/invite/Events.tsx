@@ -47,15 +47,15 @@ export default function Events({ events, lang, design, showMap, coupleTitle }: {
             )}
             {e.note && t(e.note, lang) && <p className="mt-2 text-sm italic" style={{ color: c.muted }}>{t(e.note, lang)}</p>}
             <div className="mt-5 flex flex-wrap justify-center gap-2 text-sm">
-              <a href={mapsLink(e)} target="_blank" rel="noreferrer" className={design.layers?.stitch ? "fabric-btn px-4 py-2" : "rounded-full px-4 py-2"} style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
+              <a href={mapsLink(e)} target="_blank" rel="noreferrer" className={design.skin?.button ? `fabric-btn ${design.skin.button}`+" px-4 py-2" : "rounded-full px-4 py-2"} style={{ background: c.accent, color: design.dark ? c.bg : "#fff" }}>
                 {t(UI.directions, lang)}
               </a>
-              <a href={gcalLink(e, coupleTitle)} target="_blank" rel="noreferrer" className={design.layers?.stitch ? "fabric-btn ghost px-4 py-2" : "rounded-full border px-4 py-2"} style={{ borderColor: c.accent, color: c.accent }}>
+              <a href={gcalLink(e, coupleTitle)} target="_blank" rel="noreferrer" className={design.skin?.button ? `fabric-btn ghost ${design.skin.button}`+" px-4 py-2" : "rounded-full border px-4 py-2"} style={{ borderColor: c.accent, color: c.accent }}>
                 {t(UI.addToCalendar, lang)}
               </a>
             </div>
           </div>
-          {showMap && !design.layers?.stitch && e.lat && e.lng ? (
+          {showMap && !design.skin && e.lat && e.lng ? (
             <iframe title={t(e.venueName, "en")} src={osmEmbed(e.lat, e.lng)} className="h-48 w-full border-0" loading="lazy" style={{ filter: design.dark ? "invert(0.9) hue-rotate(180deg)" : undefined }} />
           ) : null}
         </article>

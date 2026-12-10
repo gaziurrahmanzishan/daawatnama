@@ -6,8 +6,8 @@ import { useLayoutEffect, useRef, useState, useId } from "react";
  * Text that looks embroidered on cloth: satin-stitch thread fill, a running stitch in gold
  * around each letter and a soft raised shadow. Rendered as SVG so it scales to fit its box.
  */
-export default function Stitched({ text, size = 56, thread = "#9e1b2c", outline = "#c9a043", font = "var(--f-script)", className = "", maxWidth }: {
-  text: string; size?: number; thread?: string; outline?: string; font?: string; className?: string; maxWidth?: number;
+export default function Stitched({ text, variant = "satin", size = 56, thread = "#9e1b2c", outline = "#c9a043", font = "var(--f-script)", className = "", maxWidth }: {
+  text: string; variant?: "satin" | "running"; size?: number; thread?: string; outline?: string; font?: string; className?: string; maxWidth?: number;
 }) {
   const ref = useRef<SVGTextElement>(null);
   const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -41,11 +41,21 @@ export default function Stitched({ text, size = 56, thread = "#9e1b2c", outline 
           <feDropShadow dx="0" dy="1.2" stdDeviation="0.8" floodColor="#3a0a10" floodOpacity=".45" />
         </filter>
       </defs>
-      <g fontFamily={font} fontSize={size} textAnchor="start">
-        <text ref={ref} x="0" y="0" fill={`url(#sat${uid})`} filter={`url(#raise${uid})`}>{text}</text>
-        <text x="0" y="0" fill={`url(#sh${uid})`}>{text}</text>
-        <text x="0" y="0" fill="none" stroke={outline} strokeWidth={Math.max(0.8, size / 55)} strokeDasharray={`${size / 16} ${size / 26}`} strokeLinecap="round">{text}</text>
-      </g>
+      {variant === "running" ? (
+        // Kantha: the letter is outlined in a running stitch of the main thread, with a second
+        // thread of the accent colour running just inside it, on bare cloth.
+        <g fontFamily={font} fontSize={size} textAnchor="start" filter={`url(#raise${uid})`}>
+          <text ref={ref} x="0" y="0" fill={thread} stroke={thread} strokeWidth={Math.max(0.8, size / 40)} strokeLinejoin="round">{text}</text>
+          <text x="0" y="0" fill="none" stroke="#fff8ec" strokeOpacity=".9" strokeWidth={Math.max(0.6, size / 70)} strokeDasharray={`${size / 18} ${size / 22}`} strokeLinecap="round">{text}</text>
+          <text x="0" y="0" fill="none" stroke={outline} strokeWidth={Math.max(0.6, size / 80)} strokeDasharray={`${size / 22} ${size / 14}`} strokeLinecap="round" transform={`translate(${size / 45} ${size / 45})`} opacity=".8">{text}</text>
+        </g>
+      ) : (
+        <g fontFamily={font} fontSize={size} textAnchor="start">
+          <text ref={ref} x="0" y="0" fill={`url(#sat${uid})`} filter={`url(#raise${uid})`}>{text}</text>
+          <text x="0" y="0" fill={`url(#sh${uid})`}>{text}</text>
+          <text x="0" y="0" fill="none" stroke={outline} strokeWidth={Math.max(0.8, size / 55)} strokeDasharray={`${size / 16} ${size / 26}`} strokeLinecap="round">{text}</text>
+        </g>
+      )}
     </svg>
   );
 }

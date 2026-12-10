@@ -45,11 +45,13 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     "--f-heading": bn ? design.fonts.bnDisplay : design.fonts.display,
     "--f-text": bn ? design.fonts.bnBody : design.fonts.body,
     "--f-script": bn ? design.fonts.bnDisplay : design.fonts.script,
-    background: design.layers?.fabric ? `url(${design.layers.fabric}) 0 0 / 360px auto repeat, ${colors.bg}` : colors.bg, color: colors.ink, fontFamily: "var(--f-text)",
+    background: design.layers?.fabric ? `url(${design.layers.fabric}) 0 0 / 360px auto repeat, ${colors.bg}` : design.skin?.page ?? colors.bg,
+    "--btn-a": colors.accent, "--btn-stitch": colors.accent2, "--btn-ink": colors.ink, "--btn-paper": colors.surface, color: colors.ink, fontFamily: "var(--f-text)",
   } as React.CSSProperties;
   const themed = { ...design, colors };
-  const stitch = !!design.layers?.stitch;
-  const hs = { stitch, bn, thread: colors.accent, outline: colors.accent2 };
+  const stitch = !!design.skin?.heading;
+  const stitchVariant = design.skin?.heading ?? "satin";
+  const hs = { stitch, bn, thread: colors.accent, outline: colors.accent2, variant: stitchVariant };
   // Sections printed on an ivory card image need dark ink.
   const onCard = !!design.layers?.card;
   const mAccent = onCard ? "#8a2232" : colors.accent;
@@ -126,7 +128,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         )}
       </div>
 
-      {!design.layers?.fabric && <Backdrop design={themed} />}
+      {!design.layers?.fabric && !design.skin?.page && <Backdrop design={themed} />}
       {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
 
       <main className="relative mx-auto max-w-xl px-5 pb-16">
@@ -155,14 +157,14 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
               {t(d.headline, lang)}
             </motion.p>
             <motion.div {...reveal} className="mt-4 w-full">
-              {stitch ? <Stitched text={t(d.hostA.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
+              {stitch ? <Stitched variant={stitchVariant} text={t(d.hostA.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
                 : <h1 className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>{t(d.hostA.name, lang)}</h1>}
             </motion.div>
             {!single && (
               <>
                 <Ampersand design={themed} />
                 <motion.div {...reveal} className=" w-full">
-              {stitch ? <Stitched text={t(d.hostB.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
+              {stitch ? <Stitched variant={stitchVariant} text={t(d.hostB.name, lang)} size={bn ? 64 : 72} thread={colors.accent} outline={colors.accent2} maxWidth={340} />
                 : <h1 className="text-5xl leading-[1.1] sm:text-6xl" style={{ fontFamily: "var(--f-script)", color: colors.accent }}>{t(d.hostB.name, lang)}</h1>}
             </motion.div>
               </>
@@ -256,7 +258,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <motion.section {...reveal} className="mt-16">
             <H2 s={hs} className="text-center text-3xl">{t(UI.story, lang)}</H2>
             <Divider design={themed} className="mt-2" />
-{stitch ? (
+{design.skin?.storyCards ? (
             <ol className="relative mx-4 mt-8 space-y-7">
               {d.story.map((s, k) => (
                 <motion.li key={s.id} className="story-card relative rounded-2xl px-6 py-5 text-center"
@@ -348,7 +350,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           {stitch && (
             <motion.div {...reveal} className="mb-8">
               <p className="text-sm tracking-[0.3em]" style={{ color: colors.muted }}>{t(UI.withLove, lang)}</p>
-              <div className="mt-3"><Stitched text={coupleTitle} size={bn ? 44 : 50} thread={colors.accent} outline={colors.accent2} maxWidth={340} /></div>
+              <div className="mt-3"><Stitched variant={stitchVariant} text={coupleTitle} size={bn ? 44 : 50} thread={colors.accent} outline={colors.accent2} maxWidth={340} /></div>
             </motion.div>
           )}
           {d.hashtag && <p className="text-lg" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
@@ -360,9 +362,9 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   );
 }
 
-function H2({ s, className, children }: { s: { stitch: boolean; bn: boolean; thread: string; outline: string }; className?: string; children: string }) {
+function H2({ s, className, children }: { s: { stitch: boolean; bn: boolean; thread: string; outline: string; variant: "satin" | "running" }; className?: string; children: string }) {
   return s.stitch
-    ? <h2 className={className}><Stitched text={children} size={s.bn ? 40 : 44} font="var(--f-heading)" thread={s.thread} outline={s.outline} maxWidth={330} /></h2>
+    ? <h2 className={className}><Stitched variant={s.variant} text={children} size={s.bn ? 40 : 44} font="var(--f-heading)" thread={s.thread} outline={s.outline} maxWidth={330} /></h2>
     : <h2 className={className} style={{ fontFamily: "var(--f-heading)" }}>{children}</h2>;
 }
 

@@ -122,34 +122,44 @@ body {
 .dove-a { animation: dove-flap-a .32s infinite; }
 .dove-b { animation: dove-flap-b .32s infinite; }
 
-/* Fabric button: red silk with a gold running stitch just inside the edge. */
+/* Fabric buttons, coloured from the design (--btn-a thread colour, --btn-stitch, --btn-ink, --btn-paper). */
 .fabric-btn {
+  --a: var(--btn-a, #9e1b2c); --st: var(--btn-stitch, #c9a043);
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   color: #fff8e8 !important; border: 0 !important; border-radius: 14px;
   background:
     repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #c03040 0%, #9e1b2c 45%, #7d1222 100%) !important;
-  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 14px rgba(120,20,35,.35), 0 2px 3px rgba(0,0,0,.2);
+    linear-gradient(180deg, color-mix(in srgb, var(--a) 80%, #fff) 0%, var(--a) 45%, color-mix(in srgb, var(--a) 78%, #000) 100%) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 14px color-mix(in srgb, var(--a) 40%, transparent), 0 2px 3px rgba(0,0,0,.2);
   text-shadow: 0 1px 1px rgba(0,0,0,.35); transition: transform .15s, box-shadow .15s;
 }
 .fabric-btn::after {
   content: ""; position: absolute; inset: 4px; border-radius: 10px; pointer-events: none;
-  border: 1.5px dashed #e6c271; opacity: .9;
+  border: 1.5px dashed color-mix(in srgb, var(--st) 85%, #fff); opacity: .9;
 }
 .fabric-btn:hover { transform: translateY(-1px); }
-.fabric-btn:active { transform: translateY(1px); box-shadow: 0 2px 6px rgba(120,20,35,.35); }
+.fabric-btn:active { transform: translateY(1px); }
 .fabric-btn.ghost {
-  color: #9e1b2c !important; text-shadow: none;
+  color: var(--a) !important; text-shadow: none;
   background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px), linear-gradient(180deg, #fffdf7, #f6eedd) !important;
 }
-.fabric-btn.ghost::after { border-color: #c9a043; }
+.fabric-btn.ghost::after { border-color: var(--st); }
+/* Kantha patch: cream cotton with a two-colour running stitch and slightly uneven corners. */
+.fabric-btn.kantha {
+  color: var(--btn-ink, #1f2a5a) !important; text-shadow: none; border-radius: 10px 14px 11px 15px;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px), var(--btn-paper, #fffaf1) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--btn-ink, #1f2a5a) 70%, transparent), 0 5px 12px rgba(31,42,90,.18);
+}
+.fabric-btn.kantha::after { border: 2px dashed var(--a); inset: 5px; border-radius: 7px; }
+.fabric-btn.kantha:not(.ghost) { color: #fff8ec !important; background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px), var(--btn-ink, #1f2a5a) !important; }
+.fabric-btn.kantha:not(.ghost)::after { border-color: color-mix(in srgb, var(--st) 90%, #fff); }
 
 /* Story card: ivory silk card with a gold zari edge and a red running stitch inside. */
 .story-card {
   background: repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px), linear-gradient(180deg, #fffdf7, #f8f0df);
-  box-shadow: 0 0 0 1.5px #c9a043, 0 0 0 5px #fffaf0, 0 0 0 6.5px #c9a04399, 0 14px 26px rgba(90,30,20,.18);
+  box-shadow: 0 0 0 1.5px var(--c-accent2, #c9a043), 0 0 0 5px #fffaf0, 0 0 0 6.5px color-mix(in srgb, var(--c-accent2, #c9a043) 60%, transparent), 0 14px 26px rgba(90,30,20,.18);
 }
 .story-card::after {
   content: ""; position: absolute; inset: 7px; border-radius: 12px; pointer-events: none;
-  border: 1.5px dashed #9e1b2c88;
+  border: 1.5px dashed color-mix(in srgb, var(--c-accent, #9e1b2c) 55%, transparent);
 }
