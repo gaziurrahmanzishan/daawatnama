@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { clientIp, rateLimited, tooMany } from "@/lib/rate-limit";
 
 /** Venue search via Photon (OpenStreetMap data), biased to Bangladesh. */
 export async function GET(req: Request) {
-  const q = new URL(req.url).searchParams.get("q")?.trim() ?? "";
+  if (rateLimited(`venue:${clientIp(req)}`, 60, 60_000)) return tooMany();
+  const q = (new URL(req.url).searchParams.get("q")?.trim() ?? "").slice(0, 120);
   if (q.length < 2) return NextResponse.json({ results: [] });
   const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lat=23.78&lon=90.40&bbox=88.0,20.5,92.7,26.7`;
   try {

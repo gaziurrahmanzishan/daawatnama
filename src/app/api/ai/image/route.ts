@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { rateLimited, tooMany } from "@/lib/rate-limit";
 import { getUser } from "@/lib/supabase/server";
 import { artPrompt, generateImage } from "@/lib/gemini";
 
@@ -14,6 +15,7 @@ const Body = z.object({
 export async function POST(req: Request) {
   const { sb, user } = await getUser();
   if (!user) return NextResponse.json({ error: "auth" }, { status: 401 });
+  if (rateLimited(`ai:${user.id}`, 10, 60 * 60_000)) return tooMany();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
 
@@ -27,6 +29,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ url: data.publicUrl });
   } catch (e) {
     const msg = e instanceof Error ? e.message : "error";
-    return NextResponse.json({ error: msg }, { status: msg === "quota" ? 429 : 500 });
+    if (msg !== "quota") console.error(e);
+    return NextResponse.json({ error: msg === "quota" ? "quota" : "failed" }, { status: msg === "quota" ? 429 : 500 });
   }
 }

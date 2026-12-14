@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { safeNext } from "@/lib/safe-next";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/browser";
 import type { Lang } from "@/lib/types";
@@ -18,7 +19,7 @@ export default function LoginForm({ lang, next, startMode = "login" }: { lang: L
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [sentText, setSentText] = useState("");
   const [msg, setMsg] = useState("");
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  const safeNextPath = safeNext(next);
   const cb = (to: string) => `${window.location.origin}/auth/callback?next=${encodeURIComponent(to)}`;
 
   const switchTo = (m: Mode) => { setMode(m); setState("idle"); setMsg(""); };
@@ -36,14 +37,14 @@ export default function LoginForm({ lang, next, startMode = "login" }: { lang: L
       if (mode === "login") {
         const { error } = await withTimeout(sb.signInWithPassword({ email, password }));
         if (error) throw error;
-        router.replace(safeNext); router.refresh();
+        router.replace(safeNextPath); router.refresh();
         return;
       }
       if (mode === "signup") {
-        const { data, error } = await withTimeout(sb.signUp({ email, password, options: { emailRedirectTo: cb(safeNext) } }));
+        const { data, error } = await withTimeout(sb.signUp({ email, password, options: { emailRedirectTo: cb(safeNextPath) } }));
         if (error) throw error;
         if (data.user && data.user.identities?.length === 0) throw new Error("already registered");
-        if (data.session) { router.replace(safeNext); router.refresh(); return; }
+        if (data.session) { router.replace(safeNextPath); router.refresh(); return; }
         setSentText(L(`${email} ঠিকানায় একটা ইমেইল গেছে। সেটার লিংকে চাপলেই অ্যাকাউন্ট চালু হয়ে যাবে।`, `We sent an email to ${email}. Tap its link to activate your account.`));
         setState("sent");
         return;
@@ -55,7 +56,7 @@ export default function LoginForm({ lang, next, startMode = "login" }: { lang: L
         setState("sent");
         return;
       }
-      const { error } = await withTimeout(sb.signInWithOtp({ email, options: { emailRedirectTo: cb(safeNext) } }));
+      const { error } = await withTimeout(sb.signInWithOtp({ email, options: { emailRedirectTo: cb(safeNextPath) } }));
       if (error) throw error;
       setSentText(L(`${email} ঠিকানায় একটি লগইন লিংক পাঠানো হয়েছে। ইমেইল খুলে লিংকে চাপুন।`, `We sent a login link to ${email}. Open your email and tap it.`));
       setState("sent");
@@ -66,7 +67,7 @@ export default function LoginForm({ lang, next, startMode = "login" }: { lang: L
   }
 
   async function google() {
-    await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: cb(safeNext) } });
+    await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: cb(safeNextPath) } });
   }
 
   if (state === "sent") {

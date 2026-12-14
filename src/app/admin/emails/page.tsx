@@ -1,6 +1,5 @@
-import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { getUser } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-guard";
 import { renderEmail } from "@/lib/email/layout";
 import {
   AUTH_TEMPLATES, adminNewPaymentEmail, newRsvpEmail, newWishEmail, paymentReceivedEmail, paymentRejectedEmail, publishedEmail,
@@ -12,10 +11,7 @@ export const metadata = { title: "Email templates" };
 const SAMPLE_URL = "https://daawatnama.vercel.app/auth/callback?code=sample";
 
 export default async function EmailsPage() {
-  const { sb, user } = await getUser();
-  if (!user) redirect("/login?next=/admin/emails");
-  const { data: isAdmin } = await sb.rpc("is_admin");
-  if (!isAdmin) notFound();
+  await requireAdmin();
 
   const base = "https://daawatnama.vercel.app";
   const auth = AUTH_TEMPLATES.map((tpl) => {

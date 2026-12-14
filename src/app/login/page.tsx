@@ -1,3 +1,4 @@
+import { safeNext } from "@/lib/safe-next";
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
 import { siteLang } from "@/lib/site-lang";
@@ -57,7 +58,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const lang = await siteLang();
   const { next, error } = await searchParams;
   const bn = lang === "bn";
-  const nextStr = typeof next === "string" ? next : "/dashboard";
+  const nextStr = safeNext(typeof next === "string" ? next : null);
   const picked = DESIGNS.find((d) => nextStr.startsWith("/start?design=") && d.id === nextStr.split("design=")[1]);
   const show = picked ?? getDesign("jamdani");
 

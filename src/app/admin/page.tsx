@@ -1,8 +1,8 @@
 import { revalidatePath } from "next/cache";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
-import { getUser } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-guard";
 import { sendEmail, siteUrl } from "@/lib/email/send";
 import { paymentRejectedEmail, publishedEmail } from "@/lib/email/templates";
 import { bkashConfigured, bkashMode } from "@/lib/bkash";
@@ -15,13 +15,6 @@ type Order = { id: string; created_at: string; slug: string; design: string; own
 type ReceiptRow = { id: string; trx_id: string; amount: number | null; sender: string | null; matched_slug: string | null; created_at: string };
 type Stats = { orders_pending: number; orders_paid: number; orders_rejected: number; orders_today: number; revenue_paid: number; revenue_month: number; invitations: number; published: number; users: number };
 
-async function requireAdmin() {
-  const { sb, user } = await getUser();
-  if (!user) redirect("/login?next=/admin");
-  const { data: isAdmin } = await sb.rpc("is_admin");
-  if (!isAdmin) notFound();
-  return sb;
-}
 
 async function setOrder(form: FormData) {
   "use server";
