@@ -106,7 +106,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         )}
 
         <div className="relative mt-8 rounded-[32px] bg-white px-6 pb-7 pt-2 shadow-[0_30px_60px_-30px_rgba(90,40,20,.35)]">
-          {error && <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{bn ? "লগইন হয়নি, আবার চেষ্টা করুন।" : "Login failed, please try again."}</p>}
+          {error && <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{bn ? "লগইন করা গেল না। একটু পরে আরেকবার চেষ্টা করুন।" : "We couldn't log you in. Please try again in a moment."}</p>}
           <LoginForm lang={lang} next={nextStr} startMode={picked ? "signup" : "login"} />
         </div>
 

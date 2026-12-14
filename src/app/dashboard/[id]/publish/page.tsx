@@ -78,10 +78,10 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
   const gateway = bkashConfigured();
   const KIND_BN = { personal: "Send Money", merchant: "Payment", agent: "Cash In" } as const;
   const payMsg: Record<string, [string, string, string]> = {
-    success: ["bg-leaf/10 text-leaf", "পেমেন্ট সফল হয়েছে! আপনার দাওয়াত এখন লাইভ।", "Payment successful! Your invitation is live."],
-    failed: ["bg-red-50 text-red-700", "পেমেন্ট হয়নি। আবার চেষ্টা করুন বা নিচের নম্বরে Send Money করুন।", "Payment failed. Try again or use Send Money below."],
-    cancelled: ["bg-turmeric/20", "পেমেন্ট বাতিল করা হয়েছে।", "Payment cancelled."],
-    error: ["bg-red-50 text-red-700", "কিছু একটা সমস্যা হয়েছে। টাকা কেটে থাকলে সাপোর্টে যোগাযোগ করুন।", "Something went wrong. If money was deducted, contact support."],
+    success: ["bg-leaf/10 text-leaf", "পেমেন্ট পেয়ে গেছি, অনেক ধন্যবাদ! আপনার দাওয়াত এখন অতিথিরা খুলতে পারবেন।", "Payment received, thank you! Your invitation is now live for your guests."],
+    failed: ["bg-red-50 text-red-700", "পেমেন্টটা হয়নি। আরেকবার চেষ্টা করুন, অথবা নিচের নম্বরে সেন্ড মানি করে দিন।", "The payment didn't go through. Please try again, or use Send Money below."],
+    cancelled: ["bg-turmeric/20", "পেমেন্টটা মাঝপথে বাতিল হয়েছে। তৈরি হলে আবার শুরু করতে পারেন।", "The payment was cancelled. You can start again whenever you're ready."],
+    error: ["bg-red-50 text-red-700", "দুঃখিত, আমাদের দিকে কোথাও একটা গোলমাল হয়েছে। টাকা কেটে থাকলে হোয়াটসঅ্যাপে জানান, আমরা দেখে ঠিক করে দেব।", "Sorry, something went wrong on our side. If money was taken, message us on WhatsApp and we'll put it right."],
   };
   const msg = typeof pay === "string" ? payMsg[pay] : undefined;
 
@@ -92,7 +92,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
         {inv!.paid ? (
           <section className="rounded-3xl border border-leaf/30 bg-leaf/5 p-6">
             <h2 className="text-xl font-semibold text-leaf">✓ {bn ? "পেমেন্ট সম্পন্ন" : "Paid"}</h2>
-            <p className="mt-1 text-sm">{inv!.status === "published" ? (bn ? "আপনার দাওয়াত এখন লাইভ।" : "Your invitation is live.") : bn ? "দাওয়াত এখন বন্ধ আছে।" : "Your invitation is currently offline."}</p>
+            <p className="mt-1 text-sm">{inv!.status === "published" ? (bn ? "আপনার দাওয়াত এখন লাইভ।" : "Your invitation is live.") : bn ? "দাওয়াতটা এখন বন্ধ রাখা আছে, অতিথিরা খুলতে পারবেন না।" : "Your invitation is offline for now, so guests can't open it."}</p>
             <form action={setStatus} className="mt-4">
               <input type="hidden" name="inv" value={id} />
               {inv!.status === "published"
@@ -106,7 +106,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
             <p className="mt-1 text-ink-soft">{t(design.name, lang)} · <b className="text-sindoor">৳{num(design.price, lang)}</b> {bn ? "(একবারই)" : "(one time)"}</p>
             {pending ? (
               <div className="mt-5 rounded-2xl bg-turmeric/20 p-4 text-sm">
-                {bn ? `আপনার পেমেন্ট (TrxID: ${pending.trx_id}) যাচাই করা হচ্ছে। সাধারণত ১-২ ঘণ্টার মধ্যে দাওয়াত প্রকাশ হয়ে যাবে।` : `We're verifying your payment (TrxID: ${pending.trx_id}). Usually published within 1-2 hours.`}
+                {bn ? `ধন্যবাদ! আপনার পেমেন্ট (TrxID: ${pending.trx_id}) মিলিয়ে দেখছি। সাধারণত ১-২ ঘণ্টার মধ্যেই দাওয়াত চালু হয়ে যায়, হলেই ইমেইলে জানিয়ে দেব।` : `Thank you! We're checking your payment (TrxID: ${pending.trx_id}). It usually goes live within 1-2 hours, and we'll email you when it does.`}
               </div>
             ) : (
               <>
@@ -116,7 +116,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
                     <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#e2136e] py-3.5 font-semibold text-white shadow-md transition hover:brightness-110">
                       {bn ? `বিকাশ দিয়ে পে করুন · ৳${num(design.price, lang)}` : `Pay with bKash · ৳${design.price}`}
                     </button>
-                    <p className="mt-1.5 text-center text-xs text-ink-soft">{bn ? "পেমেন্ট হলেই দাওয়াত সাথে সাথে লাইভ হবে" : "Goes live instantly after payment"}</p>
+                    <p className="mt-1.5 text-center text-xs text-ink-soft">{bn ? "পেমেন্ট হওয়ামাত্র দাওয়াত চালু হয়ে যাবে" : "Your invitation goes live the moment you pay"}</p>
                   </form>
                 )}
                 {methods.length > 0 ? (
@@ -133,7 +133,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
                     </div>
                     <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm">
                       <li>{bn ? `উপরের যেকোনো নম্বরে ৳${num(design.price, lang)} পাঠান, রেফারেন্সে লিখুন: ${inv!.slug}` : `Send ৳${design.price} to any number above, reference: ${inv!.slug}`}</li>
-                      <li>{bn ? "নিচে ট্রানজেকশন আইডি দিন" : "Enter the transaction ID below"}</li>
+                      <li>{bn ? "তারপর বিকাশের মেসেজে আসা ট্রানজেকশন আইডি (TrxID) নিচে লিখুন" : "Then type the transaction ID (TrxID) from your bKash message below"}</li>
                     </ol>
                     <form action={submitPayment} className="mt-4 grid gap-3 sm:grid-cols-2">
                       <input type="hidden" name="inv" value={id} />
@@ -146,7 +146,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
                     </form>
                   </>
                 ) : !gateway && (
-                  <p className="mt-5 rounded-2xl bg-turmeric/20 p-4 text-sm">{bn ? "পেমেন্ট নম্বর শীঘ্রই যোগ হবে। এখনই প্রকাশ করতে সাপোর্টে যোগাযোগ করুন।" : "Payment numbers coming soon. Contact support to publish now."}</p>
+                  <p className="mt-5 rounded-2xl bg-turmeric/20 p-4 text-sm">{bn ? "পেমেন্টের নম্বর খুব শিগগির যোগ হচ্ছে। এখনই প্রকাশ করতে চাইলে হোয়াটসঅ্যাপে আমাদের লিখুন।" : "We're adding payment numbers very soon. To publish right now, just message us on WhatsApp."}</p>
                 )}
               </>
             )}

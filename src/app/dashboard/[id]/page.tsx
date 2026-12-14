@@ -32,7 +32,7 @@ export default async function Overview({ params }: PageProps<"/dashboard/[id]">)
     <main className="mx-auto max-w-6xl px-5 py-8">
       {inv!.status !== "published" && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-turmeric/20 p-5">
-          <p>{bn ? "এটা এখনো খসড়া। অতিথিরা লিংক খুললে দেখতে পাবেন না।" : "This is still a draft. Guests can't open it yet."}</p>
+          <p>{bn ? "এটা এখনো খসড়া, তাই অতিথিরা লিংক খুললেও দাওয়াতটা দেখতে পাবেন না। প্রকাশ করলেই খুলে যাবে।" : "This is still a draft, so guests can't open it yet. It opens for them as soon as you publish."}</p>
           <div className="flex gap-2">
             <Link href={`/dashboard/${id}/preview`} className="btn btn-ghost px-4 py-2 text-sm">{bn ? "প্রিভিউ" : "Preview"}</Link>
             <Link href={`/dashboard/${id}/publish`} className="btn btn-primary px-4 py-2 text-sm text-paper">{bn ? "প্রকাশ করুন" : "Publish"}</Link>
