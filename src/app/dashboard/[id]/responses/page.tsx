@@ -51,7 +51,7 @@ export default async function Responses({ params, searchParams }: PageProps<"/da
                 <td className="p-3 text-ink-soft">{r.note}</td>
               </tr>
             ))}
-            {list.length === 0 && <tr><td colSpan={6} className="p-8 text-center text-ink-soft">{bn ? "এখনো কোনো উত্তর আসেনি" : "No replies yet"}</td></tr>}
+            {list.length === 0 && <tr><td colSpan={6} className="p-8 text-center text-ink-soft">{bn ? "এখনো কেউ উত্তর দেননি। অতিথিরা জানালেই এখানে দেখতে পাবেন।" : "No replies yet. They'll show up here as your guests respond."}</td></tr>}
           </tbody>
         </table>
       </div>

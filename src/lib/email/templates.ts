@@ -42,7 +42,7 @@ export const AUTH_TEMPLATES: { key: string; name: string; subject: string; conte
     content: {
       preheader: "নতুন পাসওয়ার্ড দিতে নিচের লিংকে যান।",
       eyebrow: "নিরাপত্তা · Security",
-      titleBn: "পাসওয়ার্ড রিসেট",
+      titleBn: "নতুন পাসওয়ার্ড দিন",
       titleEn: "Reset your password",
       bodyBn: "আপনার অ্যাকাউন্টের পাসওয়ার্ড বদলানোর অনুরোধ পেয়েছি। নিচের বাটনে চাপ দিয়ে নতুন পাসওয়ার্ড দিন।",
       bodyEn: "We received a request to reset your password. Use the button below to choose a new one.",
@@ -152,10 +152,10 @@ export function paymentRejectedEmail(p: { title: string; trx: string; publishUrl
   return {
     subject: `পেমেন্ট যাচাই করা যায়নি · We couldn't verify your payment`,
     html: renderEmail({
-      preheader: "ট্রানজেকশন আইডিটি মেলেনি। আবার চেষ্টা করুন।",
+      preheader: "ট্রানজেকশন আইডিটা মেলেনি। একবার দেখে নিয়ে আবার দিন।",
       eyebrow: "পেমেন্ট সমস্যা · Payment issue",
       tone: "warning",
-      titleBn: "পেমেন্টটি মেলানো যায়নি",
+      titleBn: "পেমেন্টটা মেলাতে পারিনি",
       titleEn: "We couldn't match your payment",
       bodyBn: `<b>${p.title}</b>-এর জন্য দেওয়া ট্রানজেকশন আইডি <b>${p.trx}</b> আমাদের হিসাবে মেলেনি। আইডিটি ঠিক আছে কিনা দেখে আবার জমা দিন, অথবা আমাদের সাথে যোগাযোগ করুন।`,
       bodyEn: "The transaction ID you entered didn't match our records. Please check it and submit again, or contact us.",
@@ -174,7 +174,7 @@ export function newRsvpEmail(p: { title: string; guest: string; lines: { event: 
       tone: yes ? "success" : "default",
       titleBn: `${p.guest} উত্তর দিয়েছেন`,
       titleEn: `${p.guest} replied to your invitation`,
-      bodyBn: p.note ? `তাঁর বার্তা: “${p.note}”` : "অতিথির উত্তর নিচে দেওয়া হলো।",
+      bodyBn: p.note ? `তাঁর বার্তা: “${p.note}”` : "কে কোন অনুষ্ঠানে আসছেন, নিচে দেখুন।",
       rows: [
         ...p.lines.map((l) => ({ label: l.event, value: l.attending ? `✓ আসছেন · ${l.headcount} জন` : "✗ আসছেন না" })),
         { label: "মোট এ পর্যন্ত · Total so far", value: p.totals },

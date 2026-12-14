@@ -62,7 +62,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
   async function addGroup() {
     if (!gName.trim()) return;
     const { data, error } = await sb.from("groups").insert({ invitation_id: invitationId, name: gName.trim(), code: slugify(gName), event_ids: gEvents }).select().single();
-    if (error) return setErr(error.code === "23505" ? L("এই নামের গ্রুপ আগেই আছে", "A group with this name exists") : error.message);
+    if (error) return setErr(error.code === "23505" ? L("এই নামে একটা গ্রুপ আগেই আছে, অন্য একটা নাম দিন।", "There's already a group with this name. Try another one.") : error.message);
     setGroups([...groups, data as Group]);
     setGName(""); setErr("");
   }
@@ -79,7 +79,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
       return { invitation_id: invitationId, name, phone: phone || null, max_headcount: Math.max(1, Math.min(50, Number(count) || 2)), group_id: bulkGroup || null };
     }).filter((r) => r.name);
     if (!rows.length) return;
-    if (guests.length + rows.length > 300) return setErr(L("সর্বোচ্চ ৩০০ জন অতিথি", "Max 300 guests"));
+    if (guests.length + rows.length > 300) return setErr(L("একটা দাওয়াতে ৩০০ জন পর্যন্ত অতিথি রাখা যায়। আরও লাগলে আমাদের জানান।", "You can add up to 300 guests per invitation. Need more? Just let us know."));
     const { data, error } = await sb.from("guests").insert(rows).select();
     if (error) return setErr(error.message);
     setGuests([...guests, ...(data as Guest[])]);
@@ -220,7 +220,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
                   </td>
                 </tr>
               ))}
-              {shown.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-ink-soft">{L("কেউ নেই", "Nobody here")}</td></tr>}
+              {shown.length === 0 && <tr><td colSpan={5} className="p-8 text-center text-ink-soft">{L("এখানে এখনো কেউ নেই", "No one here yet")}</td></tr>}
             </tbody>
           </table>
         </div>

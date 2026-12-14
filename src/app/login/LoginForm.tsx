@@ -152,8 +152,8 @@ function friendlyError(m: string, bn: boolean) {
   if (s.includes("already registered") || s.includes("already been registered")) return L("এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করুন, বা \"ভুলে গেছেন?\" চাপুন।", "This email already has an account. Log in, or tap \"Forgot it?\".");
   if (s.includes("email not confirmed")) return L("ইমেইলটা এখনো নিশ্চিত হয়নি। ইমেইলে আসা লিংকে চাপুন।", "Your email isn't confirmed yet. Tap the link we emailed you.");
   if (s.includes("password") && (s.includes("short") || s.includes("at least") || s.includes("weak"))) return L("পাসওয়ার্ড অন্তত ৮ অক্ষরের হতে হবে।", "Password must be at least 8 characters.");
-  if (s.includes("rate") || s.includes("seconds") || s.includes("too many")) return L("অল্প সময়ে অনেকবার চেষ্টা হয়েছে। এক মিনিট পর আবার চেষ্টা করুন।", "Too many attempts. Please try again in a minute.");
+  if (s.includes("rate") || s.includes("seconds") || s.includes("too many")) return L("অল্প সময়ে অনেকবার চেষ্টা হয়ে গেছে। এক মিনিট জিরিয়ে নিয়ে আবার চেষ্টা করুন।", "That was a lot of tries in a short time. Please wait a minute and try again.");
   if (s === "timeout" || s.includes("fetch") || s.includes("network")) return L("সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।", "Couldn't reach the server. Check your connection and try again.");
-  if (s.includes("invalid") && s.includes("email")) return L("ইমেইল ঠিকানাটা সঠিক নয়।", "That email address looks invalid.");
-  return L(`হয়নি (${m})। আবার চেষ্টা করুন।`, `That didn't work (${m}). Please try again.`);
+  if (s.includes("invalid") && s.includes("email")) return L("ইমেইল ঠিকানাটা একবার দেখে নিন, কোথাও একটু ভুল আছে মনে হচ্ছে।", "That email address doesn't look quite right. Could you check it?");
+  return L(`দুঃখিত, কাজটা হলো না (${m})। আরেকবার চেষ্টা করে দেখুন।`, `Sorry, that didn't work (${m}). Please try once more.`);
 }
