@@ -40,6 +40,8 @@ export type Design = {
   /** Optional image layers for the 3D "royal" opening (see RoyalOpening). */
   layers?: import("@/components/invite/RoyalOpening").Layers & {
     card?: string;
+    /** CSS padding for text on the card, when its painted border is thick. */
+    cardPad?: string;
     /** Chandelier that drops into the hero and lights up (same framing, off and on). */
     chandelier?: { off: string; on: string };
     /** Tall embroidered strip for both page sides (tiles vertically). */
@@ -158,8 +160,31 @@ const BASE_DESIGNS: Design[] = [
       script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-poppins)",
       bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
-    defaultOpening: "garland",
+    // Holud dala doors part under a marigold toran, butterflies fly out, the garland curtains draw back.
+    defaultOpening: "royal",
     art: "/art/genda.webp",
+    skin: { button: "kantha", storyCards: true },
+    layers: {
+      cover: "/art/genda/cover.webp", coverAspect: 941 / 1672,
+      locket: { x: 0.485, y: 0.8, w: 0.28 },
+      stage: "/art/genda/stage.webp", hero: "/art/genda/hero.webp",
+      curtain: "/art/genda/curtain.webp", card: "/art/genda/card.webp", cardPad: "4.5rem 4.25rem 5.5rem",
+      chandelier: { off: "/art/genda/lamp-off.webp", on: "/art/genda/lamp-on.webp" },
+      doves: { up: "/art/genda/butterfly-up.webp", down: "/art/genda/butterfly-down.webp" },
+      border: "/art/genda/border.webp", fabric: "/art/genda/fabric.webp", button: "/art/genda/button.webp",
+      // closing: no own closing scene yet, the stage stands in for it.
+      closing: "/art/genda/stage.webp", venue: "/art/genda/venue.webp", drape: "/art/genda/hero.webp",
+      divider: "/art/genda/divider.webp", corner: "/art/genda/corner.webp", wreath: "/art/genda/wreath.webp",
+      outfits: { women: "/art/genda/outfit-women.webp", men: "/art/genda/outfit-men.webp" },
+      props: { rsvp: "/art/genda/pot.webp", wishes: "/art/genda/dala.webp", contacts: "/art/genda/icons/dhol.webp" },
+      icons: {
+        holud: "/art/genda/icons/holud.webp", rings: "/art/genda/icons/mehedi.webp", music: "/art/genda/icons/dhol.webp",
+        dinner: "/art/genda/icons/sweets.webp", cake: "/art/genda/icons/sweets.webp", camera: "/art/genda/icons/camera.webp",
+        lantern: "/art/genda/icons/diya.webp", star: "/art/genda/icons/diya.webp", mosque: "/art/genda/icons/diya.webp",
+        palki: "/art/genda/icons/holud.webp", car: "/art/genda/icons/holud.webp", balloon: "/art/genda/icons/sweets.webp",
+      },
+      petals: Array.from({ length: 16 }, (_, i) => `/art/genda/petals/petal${i}.webp`),
+    },
   },
   {
     id: "jamdani",
