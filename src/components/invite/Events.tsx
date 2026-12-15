@@ -132,9 +132,15 @@ export default function Events({ events, lang, design, look, coupleTitle }: { ev
         const dp = dayParts(e.date, lang);
         return (
           <motion.article key={e.id} {...enter(i)} className="relative overflow-hidden" style={{ background: c.surface, borderRadius: r, border: `1px solid ${c.line}`, boxShadow: `0 16px 36px -28px ${c.ink}66` }}>
-            <div className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${c.accent}, ${c.accent2}, ${c.accent})` }} />
-            <div className="p-6 text-center">
-              <div className="mx-auto flex h-16 w-16 flex-col items-center justify-center rounded-full" style={{ border: `1.5px solid ${c.accent}`, color: c.accent }}>
+            {design.layers?.venue ? (
+              <div className="relative h-40 overflow-hidden">
+                <motion.img src={design.layers.venue} alt="" aria-hidden loading="lazy" className="h-full w-full object-cover"
+                  initial={{ scale: 1.15 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: "easeOut" }} />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 50%, ${c.surface})` }} />
+              </div>
+            ) : <div className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${c.accent}, ${c.accent2}, ${c.accent})` }} />}
+            <div className={`p-6 text-center ${design.layers?.venue ? "-mt-12 pt-0" : ""}`}>
+              <div className="relative mx-auto flex h-16 w-16 flex-col items-center justify-center rounded-full" style={{ border: `1.5px solid ${c.accent}`, color: c.accent, background: c.surface }}>
                 <span className="text-2xl leading-none" style={{ fontFamily: "var(--f-heading)" }}>{dp.day}</span>
                 <span className="text-[10px] tracking-[0.2em]">{dp.mon}</span>
               </div>

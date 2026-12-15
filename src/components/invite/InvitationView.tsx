@@ -51,7 +51,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     "--f-text": bn ? design.fonts.bnBody : design.fonts.body,
     "--f-script": bn ? design.fonts.bnDisplay : design.fonts.script,
     background: design.layers?.fabric ? `url(${design.layers.fabric}) 0 0 / 360px auto repeat, ${colors.bg}` : design.skin?.page ?? colors.bg,
-    "--btn-a": colors.accent, "--btn-stitch": colors.accent2, "--btn-ink": colors.ink, "--btn-paper": colors.surface, color: colors.ink, fontFamily: "var(--f-text)",
+    "--btn-a": colors.accent, "--btn-stitch": colors.accent2, "--btn-ink": colors.ink, "--btn-paper": design.layers?.button ? `url(${design.layers.button}) center / cover ${colors.surface}` : colors.surface, color: colors.ink, fontFamily: "var(--f-text)",
   } as React.CSSProperties;
   const themed = { ...design, colors };
   const stitch = !!design.skin?.heading;

@@ -206,6 +206,34 @@ function Ticket({ p, lang, design, on, event }: VP) {
 function Bloom({ p, lang, design, on, event }: VP) {
   const c = design.colors;
   const petals = 12;
+  const L = design.layers;
+  if (L?.wreath) return (
+    <>
+      <div className="relative mx-auto aspect-square w-[min(86vw,330px)]">
+        {/* embroidered flowers burst out from the middle, then the wreath stitches itself round */}
+        {(L.petals ?? []).slice(0, 10).map((src, i) => {
+          const a = (i / 10) * Math.PI * 2;
+          return (
+            <motion.img key={i} src={src} alt="" aria-hidden className="absolute left-1/2 top-1/2 w-8"
+              style={{ marginLeft: -16, marginTop: -16 }}
+              initial={{ x: 0, y: 0, opacity: 0, scale: 0.3, rotate: 0 }}
+              animate={on ? { x: Math.cos(a) * 190, y: Math.sin(a) * 190, opacity: [0, 1, 0], scale: 1, rotate: 200 } : {}}
+              transition={{ delay: 0.15 + i * 0.04, duration: 1.4, ease: "easeOut" }} />
+          );
+        })}
+        <motion.img src={L.wreath} alt="" aria-hidden className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 12px 18px rgba(31,42,90,.22))" }}
+          initial={{ opacity: 0, scale: 0.5, rotate: -120 }} animate={on ? { opacity: 1, scale: 1, rotate: 0 } : {}} transition={{ delay: 0.35, duration: 1.5, ease }} />
+        <motion.div className="absolute inset-[24%] flex flex-col items-center justify-center rounded-full text-center"
+          initial={{ scale: 0, opacity: 0 }} animate={on ? { scale: 1, opacity: 1 } : {}} transition={{ delay: 1.1, duration: 0.8, ease }}>
+          <span className="text-[10px] uppercase tracking-[0.25em]" style={{ color: c.muted }}>{p.weekday}</span>
+          <span className="text-6xl leading-none" style={{ fontFamily: "var(--f-heading)", color: c.accent }}>{num(p.day, lang)}</span>
+          <span className="mt-1 text-base" style={{ fontFamily: "var(--f-heading)" }}>{p.month}</span>
+          <span className="text-[11px]" style={{ color: c.muted }}>{num(p.year, lang)}</span>
+        </motion.div>
+      </div>
+      <p className="mt-2 text-sm" style={{ color: c.muted }}>{formatTime(event.time, lang)} · {t(event.venueName, lang)}</p>
+    </>
+  );
   return (
     <>
       <div className="relative mx-auto h-72 w-72">

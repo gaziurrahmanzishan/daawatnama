@@ -9,10 +9,10 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/rea
  */
 
 /** Chandelier hanging at the top of the hero: drops in on its chain, sways, then lights up. */
-export function Chandelier({ off, on, play, delay = 0 }: { off: string; on: string; play: boolean; delay?: number }) {
+export function Chandelier({ off, on, play, delay = 0, className = "w-[54%] max-w-[260px]" }: { off: string; on: string; play: boolean; delay?: number; className?: string }) {
   return (
     <motion.div
-      className="pointer-events-none absolute left-1/2 top-0 z-10 w-[54%] max-w-[260px]"
+      className={`pointer-events-none absolute left-1/2 top-0 z-10 ${className}`}
       style={{ x: "-50%", transformOrigin: "50% 0%", aspectRatio: "832 / 1248", marginTop: "-14%" }}
       initial={{ y: "-105%" }}
       animate={play ? { y: "0%", rotate: [0, 2.2, -1.6, 1, -0.5, 0] } : {}}
