@@ -21,18 +21,25 @@ export default function Countdown({ date, time, lang, design }: { date: string; 
     { v: Math.floor(diff / 1000) % 60, l: UI.seconds },
   ];
   const c = design.colors;
+  const drape = design.layers?.drape;
   return (
-    <div className="text-center">
+    <div className={`text-center ${drape ? "relative overflow-hidden rounded-3xl px-4 py-8" : ""}`}>
+      {drape && <>
+        <img src={drape} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${c.bg}66, ${c.bg}22 50%, ${c.bg}66)` }} />
+      </>}
+      <div className="relative">
       <p className="text-xs uppercase tracking-[0.3em]" style={{ color: c.muted }}>{t(UI.countdown, lang)}</p>
       <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-4">
         {parts.map((p, i) => (
-          <div key={i} className="rounded-2xl border py-4" style={{ borderColor: c.line, background: c.surface }}>
+          <div key={i} className="rounded-2xl border py-4" style={{ borderColor: c.line, background: drape ? `${c.surface}e6` : c.surface, backdropFilter: drape ? "blur(2px)" : undefined }}>
             <div className="text-3xl tabular-nums sm:text-4xl" style={{ fontFamily: "var(--f-heading)", color: c.accent }}>
               {now === null ? "–" : num(String(p.v).padStart(2, "0"), lang)}
             </div>
             <div className="mt-1 text-[11px] uppercase tracking-wider" style={{ color: c.muted }}>{t(p.l, lang)}</div>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

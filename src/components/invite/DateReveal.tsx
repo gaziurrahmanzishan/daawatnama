@@ -139,6 +139,21 @@ function Flip({ p, lang, design, on, look, event }: VP) {
 /** The day in a tall arch window, light sweeping across it. */
 function ArchDate({ p, lang, design, on, event }: VP) {
   const c = design.colors;
+  const wreath = design.layers?.wreath;
+  if (wreath) return (
+    <div className="relative mx-auto aspect-square w-[min(88vw,340px)]">
+      <motion.img src={wreath} alt="" aria-hidden className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 14px 22px rgba(80,20,20,.25))" }}
+        initial={{ opacity: 0, scale: 0.6, rotate: -40 }} animate={on ? { opacity: 1, scale: 1, rotate: 0 } : {}} transition={{ duration: 1.4, ease }} />
+      <motion.div className="absolute inset-[22%] flex flex-col items-center justify-center rounded-full text-center"
+        style={{ background: `radial-gradient(circle, ${c.surface} 60%, ${c.surface}00 72%)` }}
+        initial={{ opacity: 0, y: 10 }} animate={on ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.7, duration: 0.9, ease }}>
+        <p className="text-[10px] uppercase tracking-[0.3em]" style={{ color: c.muted }}>{p.weekday}</p>
+        <p className="text-[4.2rem] leading-none" style={{ fontFamily: "var(--f-heading)", color: c.accent }}>{num(p.day, lang)}</p>
+        <p className="mt-1 text-base" style={{ fontFamily: "var(--f-heading)" }}>{p.month} {num(p.year, lang)}</p>
+        <p className="mt-1 text-[11px]" style={{ color: c.muted }}>{formatTime(event.time, lang)}</p>
+      </motion.div>
+    </div>
+  );
   return (
     <>
       <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={on ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 1, ease }}

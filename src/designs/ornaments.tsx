@@ -56,6 +56,7 @@ function Star8({ x, y, r, fill, stroke }: { x: number; y: number; r: number; fil
 export function Divider({ design, className }: P) {
   const { accent, accent2, ink, muted } = design.colors;
   const cls = `mx-auto block h-10 w-64 ${className ?? ""}`;
+  if (design.layers?.divider) return <img src={design.layers.divider} alt="" aria-hidden className={`${cls} object-contain`} />;
   switch (design.family ?? design.id) {
     case "nakshi":
       return (

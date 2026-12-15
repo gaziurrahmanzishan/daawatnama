@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getDesign } from "@/designs/registry";
 import { Backdrop, Divider } from "@/designs/ornaments";
 import { lookFor, patternCss, RADIUS } from "@/designs/looks";
-import { SideBorders } from "./SceneLayers";
+import { PetalRain, Prop, SideBorders } from "./SceneLayers";
 import Hero, { Name } from "./Hero";
 import SectionTitle from "./SectionTitle";
 import Story from "./Story";
@@ -141,6 +141,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
       {!design.layers?.fabric && !design.skin?.page && <Backdrop design={themed} />}
       {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
+      {design.layers?.petals && !preview && <PetalRain petals={design.layers.petals} play={opened} />}
 
       {pattern && <div aria-hidden className="pointer-events-none absolute inset-0 z-0" style={{ background: pattern, opacity: design.dark ? 0.3 : 0.4 }} />}
 
@@ -156,7 +157,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         )}
 
         {/* MESSAGE + PARENTS */}
-        <motion.section {...reveal} className={`mt-16 text-center ${design.layers?.card ? "relative px-10 py-14 sm:px-14" : ""}`}
+        <motion.section {...reveal} className={`mt-16 text-center ${design.layers?.card ? "relative px-12 pb-20 pt-16 sm:px-16" : ""}`}
           style={design.layers?.card ? { background: `url(${design.layers.card}) center/100% 100% no-repeat`, color: "#3a2416", filter: "drop-shadow(0 18px 30px rgba(0,0,0,.35))" } : undefined}>
           {d.bismillah && (
             <div className="mb-8">
@@ -244,6 +245,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <motion.section {...reveal} className="mt-20">
             <SectionTitle {...st} title={t(UI.rsvp, lang)} label={bn ? "আসবেন তো?" : "Will you join us"} index={next()}
               sub={d.rsvp.deadline ? `${t(UI.rsvpBy, lang)} ${formatShortDate(d.rsvp.deadline, lang)}` : undefined} />
+            {design.layers?.props?.rsvp && <div className="mt-6"><Prop src={design.layers.props.rsvp} /></div>}
             <RsvpForm
               invitationId={invitation.id}
               events={events}
@@ -263,6 +265,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {d.wishes.enabled && (
           <motion.section {...reveal} className="mt-20">
             <SectionTitle {...st} title={t(UI.wishes, lang)} label={bn ? "দোয়া ও ভালোবাসা" : "Leave a wish"} index={next()} />
+            {design.layers?.props?.wishes && <div className="mt-6"><Prop src={design.layers.props.wishes} className="w-28" /></div>}
             <Wishes invitationId={invitation.id} lang={lang} design={themed} guestCode={viewer?.guest?.code} guestName={viewer?.guest?.name} disabled={preview || isDemo} />
           </motion.section>
         )}
@@ -271,6 +274,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         {d.sections.contacts && d.contacts.length > 0 && (
           <motion.section {...reveal} className="mt-20">
             <SectionTitle {...st} title={t(UI.contacts, lang)} label={bn ? "কোনো প্রশ্ন?" : "Questions?"} index={next()} />
+            {design.layers?.props?.contacts && <div className="mt-6"><Prop src={design.layers.props.contacts} className="w-32" /></div>}
             <div className="mt-7 grid gap-3">
               {d.contacts.map((c) => (
                 <div key={c.id} className="flex items-center gap-4 px-5 py-4" style={{ background: colors.surface, border: `1px solid ${colors.line}`, borderRadius: radius }}>
@@ -290,12 +294,25 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* CLOSING */}
         <motion.section {...reveal} className="relative mt-24 overflow-hidden px-6 pb-12 pt-14 text-center" style={{ background: colors.surface, borderRadius: radius, boxShadow: `0 0 0 1px ${colors.line}, 0 30px 60px -40px ${colors.ink}88` }}>
-          {(d.heroImage || design.layers?.stage) && (
+          {design.layers?.closing ? (
+            <>
+              <img src={design.layers.closing} alt="" aria-hidden loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 100%" }} />
+              <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, ${colors.surface}f2 0%, ${colors.surface}d9 55%, ${colors.surface}40 100%)` }} />
+            </>
+          ) : (d.heroImage || design.layers?.stage) && (
             <img src={d.heroImage || design.layers?.stage} alt="" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-48 w-full object-cover"
               style={{ opacity: 0.35, filter: d.heroImage === design.art ? design.artFilter : undefined, maskImage: "linear-gradient(#000, transparent)", WebkitMaskImage: "linear-gradient(#000, transparent)" }} />
           )}
-          <div className="relative">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-sm" style={{ border: `1px solid ${colors.accent2}`, color: colors.accent, fontFamily: design.fonts.display, background: colors.surface }}>{monogram}</span>
+          {design.layers?.corner && [["left-0 top-0", ""], ["right-0 top-0", "scaleX(-1)"]].map(([pos, tf]) => (
+            <img key={pos} src={design.layers!.corner} alt="" aria-hidden className={`pointer-events-none absolute ${pos} w-24 sm:w-28`} style={{ transform: tf || undefined }} />
+          ))}
+          <div className={`relative ${design.layers?.closing ? "pb-48" : ""}`}>
+            {design.layers?.medallion ? (
+              <span className="relative mx-auto flex h-24 w-24 items-center justify-center">
+                <img src={design.layers.medallion} alt="" aria-hidden className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 8px 12px rgba(90,40,10,.3))" }} />
+                <span className="relative text-lg" style={{ color: "#6b1420", fontFamily: design.fonts.display, textShadow: "0 1px 0 rgba(255,236,180,.8)" }}>{monogram}</span>
+              </span>
+            ) : <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-sm" style={{ border: `1px solid ${colors.accent2}`, color: colors.accent, fontFamily: design.fonts.display, background: colors.surface }}>{monogram}</span>}
             <p className="mt-6 text-[11px] uppercase tracking-[0.4em]" style={{ color: colors.muted }}>{bn ? "আপনার অপেক্ষায়" : "We can't wait to see you"}</p>
             <p className="mt-2 text-sm" style={{ color: colors.muted }}>{t(UI.withLove, lang)}</p>
             <div className="mt-4">
