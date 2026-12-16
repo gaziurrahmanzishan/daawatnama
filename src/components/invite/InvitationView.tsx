@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import MadeWith from "./MadeWith";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getDesign } from "@/designs/registry";
@@ -394,9 +394,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
         </motion.section>
         )}
 
-        <footer className="mt-10 text-center">
-          <Link href="/" className="inline-block text-xs opacity-60 hover:opacity-100">{t(UI.madeWith, lang)}</Link>
-        </footer>
+        <MadeWith design={themed} lang={lang} radius={radius} slug={isDemo ? undefined : invitation.slug} />
       </main>
     </div>
   );
