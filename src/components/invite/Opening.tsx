@@ -9,6 +9,7 @@ export { OPENINGS } from "@/designs/openings";
 import RoyalOpening, { type Layers } from "./RoyalOpening";
 import Opening3D, { type Opening3DProps } from "./Openings3D";
 import VideoOpening from "./VideoOpening";
+import PaperEnvelope from "./PaperEnvelope";
 
 
 type Props = {
@@ -40,6 +41,10 @@ export default function Opening(props: Props) {
     }
     if (kind === "royal") {
       return <RoyalOpening design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} monogram={props.monogram ?? ""} guestName={props.guestName} heroImage={props.heroImage} layers={props.layers} onOpen={props.onOpen} onDone={finish} />;
+    }
+    const L = design.layers;
+    if (kind === "envelope" && L?.envelope) {
+      return <PaperEnvelope design={design} lang={props.lang} monogram={props.monogram ?? ""} guestName={props.guestName} env={L.envelope} stage={L.stage} curtain={L.curtain} doves={L.doves} petals={L.petals} onOpen={props.onOpen} onDone={finish} />;
     }
     if (["garland", "bloom", "arch", "popup", "envelope"].includes(kind)) {
       return <Opening3D kind={kind as Opening3DProps["kind"]} design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} guestName={props.guestName} heroImage={props.heroImage} onOpen={props.onOpen} onDone={finish} />;
