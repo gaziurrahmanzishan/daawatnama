@@ -157,7 +157,9 @@ export default function Hero(p: Props) {
 
   if (look.hero === "editorial") {
     return (
-      <section className="relative mt-8">
+      <section className={`relative ${L?.chandelier ? "pt-28" : "mt-8"}`}>
+        {/* a painted toran drops across the top and its bulbs light up */}
+        {L?.chandelier && <Chandelier off={L.chandelier.off} on={L.chandelier.on} aspect={L.chandelier.aspect} play={opened} delay={preview ? 0.3 : 1.2} className="w-full max-w-[440px]" />}
         <div className="relative ml-auto aspect-[4/5] w-[62%] overflow-hidden" style={{ borderRadius: r }}>
           <Art d={d} design={design} opened={opened} className="absolute inset-0 h-full w-full object-cover" />
         </div>
