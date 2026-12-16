@@ -140,7 +140,7 @@ export default function Hero(p: Props) {
             <motion.span className="absolute -bottom-9 left-1/2 flex h-20 w-20 items-center justify-center" style={{ x: "-50%", filter: "drop-shadow(0 6px 8px rgba(40,20,5,.3))" }}
               initial={{ scale: 0, rotate: -90 }} animate={opened ? { scale: 1, rotate: 0 } : {}} transition={{ delay: 1.1, duration: 0.9, ease }}>
               <img src={L.seal} alt="" aria-hidden className="absolute inset-0 h-full w-full" />
-              <span className="relative text-lg leading-none" style={{ fontFamily: design.fonts.script, color: c.ink }}>{p.monogram}</span>
+              <span className="relative text-lg leading-none" style={{ fontFamily: L.sealInk ? design.fonts.display : design.fonts.script, fontWeight: L.sealInk ? 600 : undefined, color: L.sealInk ?? c.ink, textShadow: L.sealInk ? "0 1px 0 rgba(255,175,150,.55)" : undefined }}>{p.monogram}</span>
             </motion.span>
           ) : (
           <span className="absolute -bottom-5 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full text-sm" style={{ background: c.accent, color: design.dark ? c.bg : "#fff", fontFamily: design.fonts.display, boxShadow: `0 0 0 4px ${c.surface}` }}>{p.monogram}</span>
@@ -196,7 +196,7 @@ export default function Hero(p: Props) {
             <motion.span className="absolute bottom-2 left-1/2 flex h-20 w-20 items-center justify-center" style={{ x: "-50%", filter: "drop-shadow(0 6px 8px rgba(40,20,5,.3))" }}
               initial={{ scale: 0, rotate: -90 }} animate={opened ? { scale: 1, rotate: 0 } : {}} transition={{ delay: 1.1, duration: 0.9, ease }}>
               <img src={L.seal} alt="" aria-hidden className="absolute inset-0 h-full w-full" />
-              <span className="relative text-lg leading-none" style={{ fontFamily: design.fonts.script, color: c.ink }}>{p.monogram}</span>
+              <span className="relative text-lg leading-none" style={{ fontFamily: L.sealInk ? design.fonts.display : design.fonts.script, fontWeight: L.sealInk ? 600 : undefined, color: L.sealInk ?? c.ink, textShadow: L.sealInk ? "0 1px 0 rgba(255,175,150,.55)" : undefined }}>{p.monogram}</span>
             </motion.span>
           ) : (
           <span className="absolute bottom-4 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full text-sm"

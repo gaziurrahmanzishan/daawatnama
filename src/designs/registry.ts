@@ -42,6 +42,8 @@ export type Design = {
     card?: string;
     /** CSS padding for text on the card, when its painted border is thick. */
     cardPad?: string;
+    /** Draw the card as a 9-slice (image px top right bottom left, and the CSS widths they show at) so corner decorations never stretch over the text. */
+    cardSlice?: { slice: string; width: string };
     /** Chandelier that drops into the hero and lights up (same framing, off and on). */
     chandelier?: { off: string; on: string; /** width/height when it is not a tall lamp (e.g. a wide toran) */ aspect?: number };
     /** Tall embroidered strip for both page sides (tiles vertically). */
@@ -72,6 +74,10 @@ export type Design = {
     button?: string;
     /** Round embroidered seal that carries the monogram on the video opening. */
     seal?: string;
+    /** Image-built envelope for the "envelope" opening (see PaperEnvelope). */
+    envelope?: import("@/components/invite/PaperEnvelope").EnvelopeLayers;
+    /** Colour of the monogram pressed into the seal (defaults to the ink colour). */
+    sealInk?: string;
   };
   /**
    * How the invitation's pieces are "made" (see /mnt/project-files/daawatnama/enveloh-study-and-theme-system.txt).
@@ -361,8 +367,34 @@ const BASE_DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
+    // The deckle-edged envelope: the wax seal cracks, the flap lifts, paper butterflies fly out,
+    // the letter slides up, then vellum curtains part onto the linen tabletop.
     defaultOpening: "envelope",
     art: "/art/kagoj.webp",
+    skin: { storyCards: true },
+    layers: {
+      envelope: {
+        front: "/art/kagoj/env-front.webp", flap: "/art/kagoj/env-flap.webp", flapUnder: "/art/kagoj/env-flap-under.webp",
+        back: "/art/kagoj/env-back.webp", aspect: 1024 / 1536, letter: "/art/kagoj/letter.webp",
+        seal: { src: "/art/kagoj/seal.webp", x: 0.496, y: 0.487, w: 0.25 },
+      },
+      stage: "/art/kagoj/stage.webp", hero: "/art/kagoj/hero.webp",
+      curtain: "/art/kagoj/curtain.webp", card: "/art/kagoj/card.webp", cardSlice: { slice: "260 50 205 50", width: "7.3rem 1.4rem 5.8rem 1.4rem" }, cardPad: "0 1rem 0.5rem",
+      chandelier: { off: "/art/kagoj/candle-off.webp", on: "/art/kagoj/candle-on.webp" },
+      doves: { up: "/art/kagoj/fly-up.webp", down: "/art/kagoj/fly-down.webp" },
+      border: "/art/kagoj/border.webp", fabric: "/art/kagoj/fabric.webp", button: "/art/kagoj/button.webp",
+      closing: "/art/kagoj/closing.webp", venue: "/art/kagoj/venue.webp", drape: "/art/kagoj/drape.webp",
+      // no corner flourish yet.
+      divider: "/art/kagoj/divider.webp", wreath: "/art/kagoj/wreath.webp", medallion: "/art/kagoj/frame.webp", seal: "/art/kagoj/seal.webp", sealInk: "#4a090d",
+      outfits: { women: "/art/kagoj/outfit-women.webp", men: "/art/kagoj/outfit-men.webp" },
+      props: { rsvp: "/art/kagoj/papers.webp", wishes: "/art/kagoj/inkpot.webp", contacts: "/art/kagoj/candle-on.webp" },
+      icons: {
+        rings: "/art/kagoj/icons/rings.webp", dinner: "/art/kagoj/icons/dinner.webp", cake: "/art/kagoj/icons/tea.webp",
+        camera: "/art/kagoj/icons/camera.webp", music: "/art/kagoj/icons/bouquet.webp", balloon: "/art/kagoj/icons/bouquet.webp",
+        star: "/art/kagoj/icons/pen.webp", holud: "/art/kagoj/icons/bouquet.webp",
+      },
+      petals: Array.from({ length: 16 }, (_, i) => `/art/kagoj/petals/petal${i}.webp`),
+    },
   },
 ];
 
