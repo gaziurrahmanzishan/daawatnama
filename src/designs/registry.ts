@@ -137,9 +137,8 @@ const BASE_DESIGNS: Design[] = [
     layers: {
       cover: "/art/shubhojatra/cover.webp", coverAspect: 1024 / 1536,
       gate: {
-        frame: "/art/shubhojatra/gate-frame.webp", left: "/art/shubhojatra/door-left.webp", right: "/art/shubhojatra/door-right.webp", aspect: 944 / 1188,
-        door: { x: 0.2309, y: 0.2121, w: 0.5381, h: 0.7441, ry: 0.3032 },
-        sky: "/art/shubhojatra/sky.webp", ground: "/art/shubhojatra/road.webp",
+        image: "/art/shubhojatra/gate-scene.webp", left: "/art/shubhojatra/door-left.webp", right: "/art/shubhojatra/door-right.webp", aspect: 1530 / 2720,
+        door: { x: 0.2288, y: 0.3779, w: 0.5438, h: 0.4816 },
       },
       stage: "/art/shubhojatra/stage.webp", hero: "/art/shubhojatra/sky.webp", coupleStage: "/art/shubhojatra/stage.webp",
       card: "/art/shubhojatra/card.webp", cardPad: "0 0.25rem",

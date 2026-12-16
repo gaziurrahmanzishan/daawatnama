@@ -42,7 +42,7 @@ export default function Opening(props: Props) {
       return <VideoOpening design={design} lang={props.lang} src={design.video} poster={design.videoPoster} loopEnd={design.videoLoop} monogram={props.monogram} title={props.title} subtitle={props.subtitle} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} fallback={render(fallbackKind)} />;
     }
     if (kind === "royal" && G?.gate) {
-      return <GateOpening design={design} lang={props.lang} gate={G.gate} stage={G.stage} seal={G.seal} monogram={props.monogram ?? ""} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} />;
+      return <GateOpening design={design} lang={props.lang} gate={G.gate} stage={G.stage} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} />;
     }
     if (kind === "royal") {
       return <RoyalOpening design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} monogram={props.monogram ?? ""} guestName={props.guestName} heroImage={props.heroImage} layers={props.layers} onOpen={props.onOpen} onDone={finish} />;
