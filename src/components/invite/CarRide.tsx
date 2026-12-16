@@ -17,9 +17,17 @@ export type Ride = {
   tyre: number;
   /** Roadside milestone (date) and signboards (one per event). */
   milestone?: string; signs?: string[];
+  /** Milestone width/height and where its blank face is (fractions), when it differs from the first one. */
+  milestoneAspect?: number; milestoneFace?: { top: number; h: number; left?: number; w?: number };
 };
 
-export type Stop = { img: string; aspect: number; title: string; sub?: string; /** where the text sits on the image, fractions */ face: { top: number; h: number } };
+export type Stop = {
+  img: string; aspect: number;
+  /** big: one large bold line (the day) above the title. */
+  big?: string; title: string; sub?: string;
+  /** where the blank face sits on the image, fractions (left/w default to a centred 68%) */
+  face: { top: number; h: number; left?: number; w?: number };
+};
 
 type Props = {
   ride: Ride;
@@ -88,9 +96,11 @@ export default function CarRide({ ride, dir, stops, caption, font, ink, preview 
           <motion.div key={i} className="relative" style={{ width: stops.length > 1 ? "clamp(96px, 27vw, 180px)" : "clamp(118px, 32vw, 210px)", aspectRatio: String(st.aspect) }}
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.15 }}>
             <img src={st.img} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 10px 10px rgba(70,20,30,.3))" }} />
-            <div className="absolute inset-x-[16%] flex flex-col items-center justify-center text-center leading-tight" style={{ top: `${st.face.top * 100}%`, height: `${st.face.h * 100}%` }}>
-              <span className={stops.length > 1 ? "text-[clamp(11px,3.4vw,19px)]" : "text-[clamp(12px,3.6vw,22px)]"} style={{ fontFamily: font, color: "#5a1428" }}>{st.title}</span>
-              {st.sub && <span className="mt-0.5 text-[clamp(8px,2.4vw,12px)]" style={{ color: "#7a4a3a" }}>{st.sub}</span>}
+            <div className="absolute flex flex-col items-center justify-center text-center leading-tight"
+              style={{ top: `${st.face.top * 100}%`, height: `${st.face.h * 100}%`, left: `${(st.face.left ?? 0.16) * 100}%`, width: `${(st.face.w ?? 0.68) * 100}%` }}>
+              {st.big && <span className="text-[clamp(30px,10vw,58px)] font-bold leading-none" style={{ fontFamily: "var(--f-heading)", color: "#8a1c3c", textShadow: "0 1px 0 rgba(255,255,255,.7)" }}>{st.big}</span>}
+              <span className={`font-bold ${st.big ? "mt-1 text-[clamp(12px,3.6vw,20px)]" : "text-[clamp(11px,3.4vw,19px)]"}`} style={{ fontFamily: "var(--f-heading)", color: "#5a1428" }}>{st.title}</span>
+              {st.sub && <span className="mt-0.5 text-[clamp(8px,2.4vw,12px)] font-semibold" style={{ color: "#7a4a3a" }}>{st.sub}</span>}
             </div>
           </motion.div>
         ))}

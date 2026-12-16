@@ -164,7 +164,11 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <div className="mt-10">
             <CarRide ride={ride} dir="left" preview={preview} font="var(--f-script)" ink={colors.accent}
               caption={single ? undefined : (bn ? "শুভযাত্রা শুরু" : "Our journey begins")}
-              stops={ride.milestone && firstEvent ? [{ img: ride.milestone, aspect: 867 / 1299, title: formatShortDate(firstEvent.date, lang), sub: t(firstEvent.title, lang), face: { top: 0.4, h: 0.36 } }] : []} />
+              stops={ride.milestone && firstEvent ? (() => {
+                // The day big and bold, then month and year, then the ceremony.
+                const [day, ...rest] = formatShortDate(firstEvent.date, lang).split(" ");
+                return [{ img: ride.milestone, aspect: ride.milestoneAspect ?? 867 / 1299, big: day, title: rest.join(" ").replace(/^,\s*/, ""), sub: t(firstEvent.title, lang), face: ride.milestoneFace ?? { top: 0.35, h: 0.43, left: 0.31, w: 0.41 } }];
+              })() : []} />
           </div>
         )}
 

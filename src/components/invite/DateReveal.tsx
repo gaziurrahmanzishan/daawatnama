@@ -209,7 +209,7 @@ function Bloom({ p, lang, design, on, event }: VP) {
   const L = design.layers;
   if (L?.wreath) return (
     <>
-      <div className="relative mx-auto aspect-square w-[min(86vw,330px)]">
+      <div className="relative mx-auto aspect-square w-[min(94vw,420px)]">
         {/* embroidered flowers burst out from the middle, then the wreath stitches itself round */}
         {(L.petals ?? []).slice(0, 10).map((src, i) => {
           const a = (i / 10) * Math.PI * 2;
@@ -222,13 +222,19 @@ function Bloom({ p, lang, design, on, event }: VP) {
           );
         })}
         <motion.img src={L.wreath} alt="" aria-hidden className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 12px 18px rgba(31,42,90,.22))" }}
-          initial={{ opacity: 0, scale: 0.5, rotate: -120 }} animate={on ? { opacity: 1, scale: 1, rotate: 0 } : {}} transition={{ delay: 0.35, duration: 1.5, ease }} />
-        <motion.div className="absolute inset-[24%] flex flex-col items-center justify-center rounded-full text-center"
-          initial={{ scale: 0, opacity: 0 }} animate={on ? { scale: 1, opacity: 1 } : {}} transition={{ delay: 1.1, duration: 0.8, ease }}>
-          <span className="text-[10px] uppercase tracking-[0.25em]" style={{ color: c.muted }}>{p.weekday}</span>
-          <span className="text-6xl leading-none" style={{ fontFamily: "var(--f-heading)", color: c.accent }}>{num(p.day, lang)}</span>
-          <span className="mt-1 text-base" style={{ fontFamily: "var(--f-heading)" }}>{p.month}</span>
-          <span className="text-[11px]" style={{ color: c.muted }}>{num(p.year, lang)}</span>
+          initial={{ opacity: 0, scale: 0.5, rotate: -120 }} animate={on ? { opacity: 1, scale: [0.5, 1.04, 1], rotate: 0 } : {}} transition={{ delay: 0.35, duration: 1.5, ease }} />
+        {/* a few petals keep drifting round the wreath */}
+        {on && (L.petals ?? []).slice(0, 6).map((src, i) => (
+          <motion.img key={`o${i}`} src={src} alt="" aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 w-6" style={{ marginLeft: -12, marginTop: -12 }}
+            animate={{ rotate: 360, x: [0, 1, 0].map((k) => Math.cos(i + k) * 175), y: [0, 1, 0].map((k) => Math.sin(i + k) * 175), opacity: [0, 0.9, 0] }}
+            transition={{ delay: 2 + i * 0.7, duration: 6, repeat: Infinity, ease: "easeInOut" }} />
+        ))}
+        <motion.div className="absolute inset-[21%] flex flex-col items-center justify-center rounded-full text-center"
+          initial={{ scale: 0, opacity: 0 }} animate={on ? { scale: [0, 1.12, 1], opacity: 1 } : {}} transition={{ delay: 1.1, duration: 0.9, ease }}>
+          <span className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: c.muted }}>{p.weekday}</span>
+          <span className="text-[clamp(72px,24vw,112px)] font-bold leading-none" style={{ fontFamily: "var(--f-heading)", color: c.accent, textShadow: "0 3px 0 rgba(255,255,255,.6), 0 8px 18px rgba(80,10,30,.18)" }}>{num(p.day, lang)}</span>
+          <span className="mt-1 text-2xl font-bold" style={{ fontFamily: "var(--f-heading)", color: c.ink }}>{p.month}</span>
+          <span className="text-base font-semibold" style={{ color: c.muted }}>{num(p.year, lang)}</span>
         </motion.div>
       </div>
       <p className="mt-2 text-sm" style={{ color: c.muted }}>{formatTime(event.time, lang)} · {t(event.venueName, lang)}</p>
