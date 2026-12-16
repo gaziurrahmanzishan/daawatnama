@@ -149,7 +149,11 @@ const birthdayData = (): InvitationData => ({
 export function sampleData(occasion: Occasion): InvitationData {
   if (occasion === "holud") return holudData();
   if (occasion === "birthday" || occasion === "anniversary" || occasion === "other") return birthdayData();
-  return weddingData();
+  const d = weddingData();
+  // A theme starts with its own ceremony only; the host can add holud, walima and others in the editor.
+  const own = d.events.filter((e) => e.kind === occasion);
+  if (own.length) d.events = own;
+  return d;
 }
 
 export function demoInvitation(designId: string): Invitation {

@@ -57,7 +57,7 @@ export default function Wishes({ invitationId, lang, design, guestCode, guestNam
       </form>
       {list.length > 0 && (
         <>
-          <div className="wish-track -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3">
+          <div className="wish-track -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 pt-4">
             {list.map((w, i) => (
               <motion.figure
                 key={w.id}

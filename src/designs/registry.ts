@@ -78,6 +78,18 @@ export type Design = {
     envelope?: import("@/components/invite/PaperEnvelope").EnvelopeLayers;
     /** Colour of the monogram pressed into the seal (defaults to the ink colour). */
     sealInk?: string;
+    /** Wedding-car journey scenes (see CarRide). */
+    ride?: import("@/components/invite/CarRide").Ride;
+    /** Little objects above the bride's and the groom's names (bouquet, pagri...). */
+    couple?: { bride?: string; groom?: string };
+    /** Arched frame for the closing names (inside is a plain panel). inset = text box inside it, CSS padding in %. */
+    frame?: { src: string; aspect: number; inset: string; keepsake?: string };
+    /** Couple-on-stage scene used as the hero. */
+    coupleStage?: string;
+    /** Image-built wedding gate opening (see GateOpening); used instead of the royal box. */
+    gate?: import("@/components/invite/GateOpening").GateLayers;
+    /** Keep a few petals falling the whole time instead of one shower. */
+    petalLoop?: boolean;
   };
   /**
    * How the invitation's pieces are "made" (see /mnt/project-files/daawatnama/enveloh-study-and-theme-system.txt).
@@ -105,6 +117,59 @@ export const TIER_PRICE: Record<Tier, number> = {
 };
 
 const BASE_DESIGNS: Design[] = [
+  {
+    id: "shubhojatra",
+    family: "jamdani",
+    name: { bn: "শুভযাত্রা", en: "Shubhojatra" },
+    tagline: { bn: "ফুলে সাজানো গাড়িতে বর-কনের শুভযাত্রা", en: "The couple's flower-decked ride to forever" },
+    occasions: ["wedding", "engagement", "anniversary"],
+    tier: "premium",
+    price: TIER_PRICE.premium,
+    dark: false,
+    colors: {
+      bg: "#fbf3ec", surface: "#fffaf5", ink: "#4a1428", muted: "#8a5a66",
+      accent: "#a3264f", accent2: "#c9a043", line: "#a3264f33",
+    },
+    fonts: {
+      script: "var(--f-pinyon)", display: "var(--f-playfair)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+    },
+    // The flower gate swings open onto the couple on their stage; petals keep falling.
+    defaultOpening: "royal",
+    art: "/art/shubhojatra/sky.webp",
+    skin: { button: "silk" },
+    layers: {
+      cover: "/art/shubhojatra/cover.webp", coverAspect: 1024 / 1536,
+      gate: {
+        image: "/art/shubhojatra/gate-scene.webp", left: "/art/shubhojatra/door-left.webp", right: "/art/shubhojatra/door-right.webp", aspect: 1530 / 2720,
+        door: { x: 0.2288, y: 0.3779, w: 0.5438, h: 0.4816 },
+      },
+      stage: "/art/shubhojatra/stage.webp", hero: "/art/shubhojatra/sky.webp", coupleStage: "/art/shubhojatra/stage.webp",
+      card: "/art/shubhojatra/card.webp", cardPad: "0 0.25rem",
+      cardSlice: { slice: "390 130 360 130", width: "calc(min(33.5rem, 100vw - 2.5rem) * .5) calc(min(33.5rem, 100vw - 2.5rem) * .168) calc(min(33.5rem, 100vw - 2.5rem) * .465) calc(min(33.5rem, 100vw - 2.5rem) * .168)" },
+      fabric: "/art/shubhojatra/fabric.webp", button: "/art/shubhojatra/button.webp",
+      closing: "/art/shubhojatra/closing.webp", venue: "/art/shubhojatra/venue.webp",
+      divider: "/art/shubhojatra/divider.webp", corner: "/art/shubhojatra/corner.webp", wreath: "/art/shubhojatra/wreath.webp", medallion: "/art/shubhojatra/seal.webp", seal: "/art/shubhojatra/seal.webp",
+      outfits: { women: "/art/shubhojatra/outfit-women.webp", men: "/art/shubhojatra/outfit-men.webp" },
+      props: { rsvp: "/art/shubhojatra/letter.webp", wishes: "/art/shubhojatra/horn.webp", contacts: "/art/shubhojatra/icons/car.webp" },
+      icons: {
+        rings: "/art/shubhojatra/icons/rings.webp", dinner: "/art/shubhojatra/icons/sweets.webp", cake: "/art/shubhojatra/icons/sweets.webp",
+        camera: "/art/shubhojatra/icons/camera.webp", music: "/art/shubhojatra/icons/lantern.webp", lantern: "/art/shubhojatra/icons/lantern.webp",
+        holud: "/art/shubhojatra/icons/holud.webp", car: "/art/shubhojatra/icons/car.webp", palki: "/art/shubhojatra/icons/car.webp", star: "/art/shubhojatra/icons/lantern.webp", balloon: "/art/shubhojatra/icons/lantern.webp",
+      },
+      petals: Array.from({ length: 14 }, (_, i) => `/art/shubhojatra/petals/petal${i}.webp`),
+      petalLoop: true,
+      couple: { bride: "/art/shubhojatra/bride-bouquet.webp", groom: "/art/shubhojatra/groom-pagri.webp" },
+      frame: { src: "/art/shubhojatra/frame.webp", aspect: 760 / 1174, inset: "38% 19% 13% 22%", keepsake: "/art/shubhojatra/icons/car.webp" },
+      ride: {
+        sky: "/art/shubhojatra/sky.webp", trees: "/art/shubhojatra/trees.webp", road: "/art/shubhojatra/road.webp",
+        car: "/art/shubhojatra/car.webp", carAspect: 1200 / 574, tyre: 0.174,
+        wheels: [{ src: "/art/shubhojatra/wheel-front.webp", x: 152 / 1200, y: 462 / 574, d: 160 / 1200 }, { src: "/art/shubhojatra/wheel-rear.webp", x: 960 / 1200, y: 460 / 574, d: 160 / 1200 }],
+        milestone: "/art/shubhojatra/milestone.webp", milestoneAspect: 700 / 1038, milestoneFace: { top: 0.24, h: 0.5, left: 0.22, w: 0.55 },
+        signs: ["/art/shubhojatra/sign0.webp", "/art/shubhojatra/sign1.webp", "/art/shubhojatra/sign2.webp"],
+      },
+    },
+  },
   {
     id: "nakshi",
     name: { bn: "নকশি", en: "Nakshi" },

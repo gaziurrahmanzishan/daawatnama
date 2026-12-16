@@ -21,6 +21,9 @@ import Wishes from "./Wishes";
 import DateReveal, { btn, btnStyle } from "./DateReveal";
 import Schedule from "./Schedule";
 import DressCode from "./DressCode";
+import CarRide from "./CarRide";
+import StageScene from "./StageScene";
+import { useAutoScroll } from "./useAutoScroll";
 
 type Props = {
   invitation: Invitation;
@@ -60,6 +63,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   const radius = RADIUS[look.radius];
   const pattern = design.layers?.fabric ? undefined : patternCss(look.pattern, colors.line, colors.accent);
   const st = { design: themed, look, lang };
+  const ride = design.layers?.ride;
   let sectionNo = 0;
   const next = () => ++sectionNo;
   // Sections printed on an ivory card image need dark ink.
@@ -77,6 +81,9 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   }, [d.events, viewer?.group?.event_ids]);
   const monogram = single ? initial(t(d.hostA.name, "en")) : `${initial(t(d.hostA.name, "en"))}&${initial(t(d.hostB.name, "en"))}`;
   const firstEvent = [...events].sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0];
+
+  // After the opening, the page glides down by itself whenever the guest pauses.
+  useAutoScroll(opened && !preview);
 
   // Count the visit once the card is opened.
   useEffect(() => {
@@ -141,12 +148,29 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
       {!design.layers?.fabric && !design.skin?.page && <Backdrop design={themed} />}
       {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
-      {design.layers?.petals && !preview && <PetalRain petals={design.layers.petals} play={opened} />}
+      {design.layers?.petals && !preview && <PetalRain petals={design.layers.petals} play={opened} loop={design.layers.petalLoop} />}
 
       {pattern && <div aria-hidden className="pointer-events-none absolute inset-0 z-0" style={{ background: pattern, opacity: design.dark ? 0.3 : 0.4 }} />}
 
       <main className="relative z-[1] mx-auto max-w-xl px-5 pb-16">
-        <Hero design={themed} look={look} d={d} lang={lang} opened={opened} preview={preview} single={single} firstEvent={firstEvent} monogram={monogram} />
+        {design.layers?.coupleStage ? (
+          // The gate opens straight onto this: the couple seated together on their stage.
+          <StageScene src={design.layers.coupleStage} radius={radius} font="var(--f-script)" names={coupleTitle} className="mt-6"
+            eyebrow={bn ? "শুভ বিবাহ" : "The wedding of"} sub={firstEvent ? formatDate(firstEvent.date, lang) : undefined} />
+        ) : <Hero design={themed} look={look} d={d} lang={lang} opened={opened} preview={preview} single={single} firstEvent={firstEvent} monogram={monogram} />}
+
+        {/* WEDDING-CAR JOURNEY 1: right to left, past the milestone with the date */}
+        {ride && (
+          <div className="mt-10">
+            <CarRide ride={ride} dir="left" preview={preview} font="var(--f-script)" ink={colors.accent}
+              caption={single ? undefined : (bn ? "শুভযাত্রা শুরু" : "Our journey begins")}
+              stops={ride.milestone && firstEvent ? (() => {
+                // The day big and bold, then month and year, then the ceremony.
+                const [day, ...rest] = formatShortDate(firstEvent.date, lang).split(" ");
+                return [{ img: ride.milestone, aspect: ride.milestoneAspect ?? 867 / 1299, big: day, title: rest.join(" ").replace(/^,\s*/, ""), sub: t(firstEvent.title, lang), face: ride.milestoneFace ?? { top: 0.35, h: 0.43, left: 0.31, w: 0.41 } }];
+              })() : []} />
+          </div>
+        )}
 
         {(viewer?.guest || viewer?.group) && (
           <motion.div {...reveal} className="mx-auto mt-12 max-w-xs px-6 py-5 text-center" style={{ borderTop: `1px solid ${colors.line}`, borderBottom: `1px solid ${colors.line}` }}>
@@ -171,14 +195,28 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <Divider design={themed} />
           <p className="mx-auto mt-6 max-w-md text-[1.15rem] leading-relaxed">{t(d.message, lang)}</p>
           {!single && (
-            <div className="mt-10 grid grid-cols-2 gap-6">
-              {[d.hostA, d.hostB].map((p, i) => (
-                <div key={i} className={i ? "border-l pl-4" : "pr-2"} style={{ borderColor: onCard ? "#c9a24a66" : colors.line }}>
-                  {p.photo && <img src={p.photo} alt="" className="mx-auto mb-3 h-24 w-24 rounded-full object-cover" style={{ border: `3px solid ${mAccent}` }} />}
-                  <p className="text-2xl" style={{ fontFamily: "var(--f-heading)", color: mAccent }}>{t(p.name, lang)}</p>
-                  <p className="mt-1 text-sm leading-snug" style={{ color: mMuted }}>{t(p.parents, lang)}</p>
-                </div>
-              ))}
+            <div className="mt-10">
+              <p className="text-[11px] uppercase tracking-[0.35em]" style={{ color: mMuted }}>{t(d.headline, lang)}</p>
+              <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-start gap-2">
+                {[d.hostA, d.hostB].map((p, i) => {
+                  // Bride or groom, read from the parents line (daughter of / son of).
+                  const pr = `${t(p.parents, "en")} ${t(p.parents, "bn")}`.toLowerCase();
+                  const role = /daughter|কন্যা/.test(pr) ? "bride" : /son of|পুত্র|ছেলে/.test(pr) ? "groom" : null;
+                  const item = role ? design.layers?.couple?.[role] : undefined;
+                  const cell = (
+                    <div key={i} className="flex flex-col items-center">
+                      {item && <motion.img src={item} alt="" aria-hidden loading="lazy" className="mb-3 h-24 w-24 object-contain sm:h-28 sm:w-28"
+                        style={{ filter: "drop-shadow(0 10px 12px rgba(70,20,10,.25))" }}
+                        initial={{ opacity: 0, y: 14, scale: 0.9 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.15 }} />}
+                      {p.photo && !item && <img src={p.photo} alt="" className="mx-auto mb-3 h-24 w-24 rounded-full object-cover" style={{ border: `3px solid ${mAccent}` }} />}
+                      {role && <p className="text-[11px] uppercase tracking-[0.3em]" style={{ color: onCard ? "#4a2a1e" : colors.ink }}>{bn ? (role === "bride" ? "কনে" : "বর") : (role === "bride" ? "The bride" : "The groom")}</p>}
+                      <p className="mt-2 text-2xl leading-tight sm:text-3xl" style={{ fontFamily: "var(--f-heading)", color: mAccent }}>{t(p.name, lang)}</p>
+                      <p className="mt-2 text-sm leading-snug" style={{ color: mMuted }}>{t(p.parents, lang)}</p>
+                    </div>
+                  );
+                  return i === 0 ? cell : [<span key="amp" className="self-center pt-6 text-3xl" style={{ fontFamily: "var(--f-script)", color: colors.accent2 }}>&amp;</span>, cell];
+                })}
+              </div>
             </div>
           )}
         </motion.section>
@@ -198,6 +236,15 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <motion.section {...reveal} className="mt-14">
             <Countdown date={firstEvent.date} time={firstEvent.time} lang={lang} design={themed} />
           </motion.section>
+        )}
+
+        {/* WEDDING-CAR JOURNEY 2: left to right, past a signboard for each event */}
+        {ride && events.length > 0 && (
+          <div className="mt-20">
+            <CarRide ride={ride} dir="right" preview={preview} font="var(--f-heading)" ink={colors.accent}
+              caption={bn ? "অনুষ্ঠানের পথে" : "On the way to the celebrations"}
+              stops={(ride.signs ?? []).length ? events.slice(0, 3).map((e, i) => ({ img: ride.signs![i % ride.signs!.length], aspect: 449 / 641, title: t(e.title, lang), sub: formatShortDate(e.date, lang), face: { top: 0.21, h: 0.23, left: 0.21, w: 0.58 } })) : []} />
+          </div>
         )}
 
         {/* EVENTS */}
@@ -295,7 +342,25 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           </motion.section>
         )}
 
-        {/* CLOSING */}
+        {/* CLOSING, inside the design's arched frame */}
+        {design.layers?.frame ? (
+          <motion.section className="relative mx-auto mt-24 w-full max-w-md" style={{ aspectRatio: String(design.layers.frame.aspect) }}
+            initial={{ opacity: 0, scale: 0.94 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1, ease: "easeOut" }}>
+            <img src={design.layers.frame.src} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 24px 30px rgba(70,20,30,.28))" }} />
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center" style={{ padding: design.layers.frame.inset }}>
+              <p className="text-[10px] uppercase tracking-[0.35em]" style={{ color: "#7a5a44" }}>{bn ? "আপনার অপেক্ষায়" : "We can't wait to see you"}</p>
+              <div className="mt-3 w-full">
+                <Name text={coupleTitle} design={themed} look={look} lang={lang} size={single ? 0.7 : 0.5} />
+              </div>
+              {firstEvent && <p className="mt-3 text-xs tracking-[0.15em]" style={{ fontFamily: "var(--f-heading)", color: "#4a2a1e" }}>{formatDate(firstEvent.date, lang)}</p>}
+              {d.hashtag && <p className="mt-2 text-sm" style={{ color: colors.accent, fontFamily: "var(--f-heading)" }}>{d.hashtag}</p>}
+              {design.layers.frame.keepsake && (
+                <motion.img src={design.layers.frame.keepsake} alt="" aria-hidden loading="lazy" className="mt-4 w-[55%]" style={{ filter: "drop-shadow(0 12px 12px rgba(70,20,10,.3))" }}
+                  animate={{ y: [0, -4, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }} />
+              )}
+            </div>
+          </motion.section>
+        ) : (
         <motion.section {...reveal} className="relative mt-24 overflow-hidden px-6 pb-12 pt-14 text-center" style={{ background: colors.surface, borderRadius: radius, boxShadow: `0 0 0 1px ${colors.line}, 0 30px 60px -40px ${colors.ink}88` }}>
           {design.layers?.closing ? (
             <>
@@ -327,6 +392,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
             <Divider design={themed} className="mt-6" />
           </div>
         </motion.section>
+        )}
 
         <MadeWith design={themed} lang={lang} radius={radius} slug={isDemo ? undefined : invitation.slug} />
       </main>
