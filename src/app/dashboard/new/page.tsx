@@ -1,4 +1,5 @@
-import { DESIGNS, OCCASIONS } from "@/designs/registry";
+import { OCCASIONS } from "@/designs/registry";
+import { liveDesigns } from "@/lib/catalog";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 import { createInvitation } from "../actions";
@@ -9,6 +10,7 @@ export default async function NewInvitation({ searchParams }: PageProps<"/dashbo
   const lang = await siteLang();
   const bn = lang === "bn";
   const { design } = await searchParams;
+  const DESIGNS = await liveDesigns();
   const chosen = typeof design === "string" ? design : DESIGNS[0].id;
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">

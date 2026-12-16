@@ -76,7 +76,7 @@ export default function GuestManager({ invitationId, slug, published, events, ti
   async function addBulk() {
     const rows = bulk.split("\n").map((l) => l.trim()).filter(Boolean).map((line) => {
       const [name, phone, count] = line.split(/[,\t]/).map((x) => x?.trim());
-      return { invitation_id: invitationId, name, phone: phone || null, max_headcount: Math.max(1, Math.min(50, Number(count) || 2)), group_id: bulkGroup || null };
+      return { invitation_id: invitationId, name, phone: phone || null, max_headcount: Math.max(1, Math.min(50, Number(count) || 10)), group_id: bulkGroup || null };
     }).filter((r) => r.name);
     if (!rows.length) return;
     if (guests.length + rows.length > 300) return setErr(L("একটা দাওয়াতে ৩০০ জন পর্যন্ত অতিথি রাখা যায়। আরও লাগলে আমাদের জানান।", "You can add up to 300 guests per invitation. Need more? Just let us know."));

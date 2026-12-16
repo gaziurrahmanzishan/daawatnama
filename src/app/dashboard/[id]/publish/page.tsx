@@ -1,7 +1,7 @@
 import QRCode from "qrcode";
+import { liveDesign } from "@/lib/catalog";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { getDesign } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
@@ -21,7 +21,7 @@ async function submitPayment(form: FormData) {
   if (!row) return;
   const order = {
     invitation_id: inv,
-    amount: getDesign(row.design).price,
+    amount: (await liveDesign(row.design)).price,
     method: String(form.get("method") || "bkash").slice(0, 20),
     trx_id: String(form.get("trx") || "").trim().slice(0, 40),
     sender: String(form.get("sender") || "").trim().slice(0, 20),
@@ -68,7 +68,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
     sb.from("orders").select("*").eq("invitation_id", id).order("created_at", { ascending: false }),
     sb.rpc("is_admin"),
   ]);
-  const design = getDesign(inv!.design);
+  const design = await liveDesign(inv!.design);
   const h = await headers();
   const origin = process.env.NEXT_PUBLIC_SITE_URL || `https://${h.get("host")}`;
   const link = `${origin}/${inv!.slug}`;

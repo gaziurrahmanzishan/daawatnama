@@ -1,9 +1,9 @@
 import { safeNext } from "@/lib/safe-next";
+import { liveDesign, liveDesigns } from "@/lib/catalog";
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
 import { siteLang } from "@/lib/site-lang";
 import LoginForm from "./LoginForm";
-import { DESIGNS, getDesign } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 
 export const metadata = { title: "Log in" };
@@ -59,8 +59,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const { next, error } = await searchParams;
   const bn = lang === "bn";
   const nextStr = safeNext(typeof next === "string" ? next : null);
-  const picked = DESIGNS.find((d) => nextStr.startsWith("/start?design=") && d.id === nextStr.split("design=")[1]);
-  const show = picked ?? getDesign("jamdani");
+  const picked = (await liveDesigns()).find((d) => nextStr.startsWith("/start?design=") && d.id === nextStr.split("design=")[1]);
+  const show = picked ?? (await liveDesign("jamdani"));
 
   return (
     <main className="relative min-h-screen overflow-hidden" style={{ background: "linear-gradient(180deg, #fbeee6 0%, #f8e9e0 55%, #f3e2d6 100%)" }}>

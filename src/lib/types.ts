@@ -63,6 +63,8 @@ export type InvitationData = {
   accent?: string; // optional override of the design's accent colour
   countdown: boolean;
   rsvp: { enabled: boolean; deadline?: string; maxHeadcount: number; askSide?: boolean };
+  /** Email the owner on every new RSVP and wish (default on). */
+  notifyEmail?: boolean;
   /** Opens the message with Bismillah (Arabic + translation). */
   bismillah?: boolean;
   /** "Save the date" card the guest taps to reveal the date. */

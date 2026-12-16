@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import InvitationView from "@/components/invite/InvitationView";
 import { OPENINGS } from "@/designs/openings";
-import { DESIGNS, OCCASIONS, TIERS, getDesign } from "@/designs/registry";
+import { DESIGNS, OCCASIONS, TIERS, getDesign, type Tier } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/browser";
 import type { BiText, EventItem, Invitation, InvitationData, Lang, Occasion } from "@/lib/types";
@@ -13,13 +13,15 @@ import VenueSearch from "./VenueSearch";
 import AiArt from "./AiArt";
 import ScheduleIcon, { ICON_LABEL, SCHEDULE_ICONS } from "@/components/invite/ScheduleIcon";
 
-type Props = { initial: Invitation; lang: Lang; welcome?: boolean };
+/** Live category, price and visibility per design id, from /admin/designs. */
+export type DesignPricing = Record<string, { tier: Tier; price: number; hidden: boolean }>;
+type Props = { initial: Invitation; lang: Lang; welcome?: boolean; pricing?: DesignPricing };
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const emptyBi: BiText = { bn: "", en: "" };
 const blank = (b?: BiText) => !b || (!b.bn?.trim() && !b.en?.trim());
 
-export default function Editor({ initial, lang, welcome }: Props) {
+export default function Editor({ initial, lang, welcome, pricing = {} }: Props) {
   const bn = lang === "bn";
   const L = (b: string, e: string) => (bn ? b : e);
   const [data, setData] = useState<InvitationData>(initial.data);
@@ -56,7 +58,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
   }, [data, design, slug]);
 
   const previewInv = useMemo<Invitation>(() => ({ ...initial, id: `demo-${initial.id}`, design, slug, data }), [initial, design, slug, data]);
-  const d = getDesign(design);
+  const d = { ...getDesign(design), ...pricing[design] };
   const single = data.occasion === "birthday" || data.occasion === "aqiqah";
   const sec = data.sections;
 
@@ -112,7 +114,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
             </div>
             {pickDesign && (
               <div className="grid max-h-80 grid-cols-3 gap-2 overflow-y-auto pr-1">
-                {DESIGNS.map((x) => (
+                {DESIGNS.filter((x) => !pricing[x.id]?.hidden || x.id === design).map((x) => ({ ...x, ...pricing[x.id] })).map((x) => (
                   <button key={x.id} type="button" onClick={() => { setDesign(x.id); set("opening", x.defaultOpening); if (!data.heroImage || data.heroImage.startsWith("/art/")) set("heroImage", x.art); }}
                     className={`overflow-hidden rounded-xl border-2 text-left ${design === x.id ? "border-[#7a1f35]" : "border-transparent ring-1 ring-ink/10"}`}>
                     <img src={x.art} alt="" className="h-20 w-full object-cover" style={{ filter: x.artFilter }} />
@@ -275,9 +277,10 @@ export default function Editor({ initial, lang, welcome }: Props) {
         </div></Panel>}
           {(data.rsvp.enabled || data.wishes.enabled) && <Panel label={L("উপস্থিতি ও শুভকামনা", "RSVP & wishes")}><div className="space-y-4">          <div className="grid grid-cols-2 gap-3">
             <div><Label>{L("শেষ তারিখ", "Reply by")}</Label><input type="date" className={inputCls} value={data.rsvp.deadline ?? ""} onChange={(e) => set("rsvp", { ...data.rsvp, deadline: e.target.value })} /></div>
-            <div><Label>{L("প্রতি উত্তরে সর্বোচ্চ জন", "Max per reply")}</Label><input type="number" min={1} max={20} className={inputCls} value={data.rsvp.maxHeadcount} onChange={(e) => set("rsvp", { ...data.rsvp, maxHeadcount: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} /></div>
+            <div><Label hint={L("১ থেকে ২০", "1 to 20")}>{L("একজন অতিথি সর্বোচ্চ কতজন নিয়ে আসতে পারবেন", "Most people one guest can bring")}</Label><input type="number" min={1} max={20} className={inputCls} value={data.rsvp.maxHeadcount} onChange={(e) => set("rsvp", { ...data.rsvp, maxHeadcount: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} /></div>
           </div>
           <Toggle label={L("অতিথি কোন পক্ষের, সেটা জিজ্ঞেস করুন", "Ask which side the guest is from")} checked={!!data.rsvp.askSide} onChange={(v) => set("rsvp", { ...data.rsvp, askSide: v })} />
+          <Toggle label={L("কেউ উত্তর বা শুভকামনা পাঠালেই আমাকে ইমেইল করুন", "Email me whenever someone replies or sends a wish")} checked={data.notifyEmail !== false} onChange={(v) => set("notifyEmail", v)} />
           <p className="text-xs text-ink-soft">{L("ব্যক্তিগত লিংকে প্রতিটি অতিথির আলাদা সীমা দিতে পারবেন (অতিথি ট্যাবে)।", "Personal links can have their own limit (Guests tab).")}</p>          <Toggle label={L("শুভকামনা প্রকাশের আগে আমি অনুমোদন দেব", "I approve wishes before they show")} checked={data.wishes.moderate} onChange={(v) => set("wishes", { ...data.wishes, moderate: v })} />
         </div></Panel>}
           {sec.contacts && <Panel label={L("যোগাযোগ", "Contacts")}><div className="space-y-4">          {data.contacts.map((c) => (

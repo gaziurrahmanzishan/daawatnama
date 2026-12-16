@@ -2,7 +2,8 @@ import Link from "next/link";
 import DesignCard from "@/components/site/DesignCard";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import { DESIGNS, OCCASIONS, TIERS, TIER_PRICE } from "@/designs/registry";
+import { OCCASIONS, TIERS } from "@/designs/registry";
+import { liveCatalog } from "@/lib/catalog";
 import { num } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
@@ -10,7 +11,7 @@ import { siteLang } from "@/lib/site-lang";
 export const metadata = { title: "Designs" };
 
 export default async function DesignsPage({ searchParams }: PageProps<"/designs">) {
-  const lang = await siteLang();
+  const [lang, { visible: DESIGNS, tierPrice: TIER_PRICE }] = await Promise.all([siteLang(), liveCatalog()]);
   const { occasion } = await searchParams;
   const list = occasion ? DESIGNS.filter((d) => d.occasions.includes(occasion as never)) : DESIGNS;
   const bn = lang === "bn";

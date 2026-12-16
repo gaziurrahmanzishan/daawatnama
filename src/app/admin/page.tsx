@@ -132,6 +132,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
       <div className="flex items-center justify-between">
         <Link href="/dashboard"><Logo /></Link>
         <div className="flex items-center gap-3 text-sm">
+          <Link href="/admin/designs" className="font-semibold text-sindoor hover:underline">ডিজাইন ও দাম</Link>
           <Link href="/admin/emails" className="text-ink-soft hover:text-sindoor">ইমেইল টেমপ্লেট</Link>
           <span className="rounded-full bg-turmeric/30 px-3 py-1">Admin</span>
         </div>

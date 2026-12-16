@@ -9,14 +9,14 @@ type Info = { email: string; slug: string; id: string; data: InvitationData; tot
 
 async function info(invitationId: string): Promise<Info | null> {
   const secret = process.env.EMAIL_HOOK_SECRET;
-  if (!secret || !process.env.RESEND_API_KEY) return null;
+  if (!secret || !(process.env.RESEND_API_KEY || process.env.SMTP_USER)) return null;
   const { data } = await createPublicClient().rpc("notify_info", { p_invitation: invitationId, p_secret: secret });
   return (data as Info) ?? null;
 }
 
 export async function notifyRsvp(invitationId: string, guest: string, answers: { eventId: string; attending: boolean; headcount: number }[], note?: string) {
   const i = await info(invitationId);
-  if (!i) return;
+  if (!i || i.data.notifyEmail === false) return;
   const ev = (id: string) => t(i.data.events.find((e) => e.id === id)?.title, "bn") || id;
   const totals = i.data.events.map((e) => `${t(e.title, "bn")}: ${i.totals[e.id] ?? 0} জন`).join(" · ");
   await sendEmail(i.email, newRsvpEmail({
@@ -31,7 +31,7 @@ export async function notifyRsvp(invitationId: string, guest: string, answers: {
 
 export async function notifyWish(invitationId: string, name: string, message: string, approved: boolean) {
   const i = await info(invitationId);
-  if (!i) return;
+  if (!i || i.data.notifyEmail === false) return;
   await sendEmail(i.email, newWishEmail({
     title: inviteTitle({ data: i.data }, "bn"),
     name, message, needsApproval: !approved,

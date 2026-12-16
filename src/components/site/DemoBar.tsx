@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDesign } from "@/designs/registry";
+import { liveDesign } from "@/lib/catalog";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 
@@ -7,7 +7,7 @@ import { siteLang } from "@/lib/site-lang";
 export default async function DemoBar({ design }: { design: string }) {
   const lang = await siteLang();
   const bn = lang === "bn";
-  const d = getDesign(design);
+  const d = await liveDesign(design);
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] flex justify-center p-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
       <div className="flex w-full max-w-md items-center gap-3 rounded-full bg-ink/90 py-2 pl-5 pr-2 text-paper shadow-lg backdrop-blur" style={{ fontFamily: "var(--font-sans)" }}>

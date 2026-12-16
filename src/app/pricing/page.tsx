@@ -2,7 +2,8 @@ import Link from "next/link";
 import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import { DESIGNS, TIER_PRICE, type Tier } from "@/designs/registry";
+import type { Tier } from "@/designs/registry";
+import { liveCatalog } from "@/lib/catalog";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 
@@ -10,17 +11,17 @@ export const metadata = { title: "Pricing" };
 
 // Every feature is in every package; packages differ only in how rich the design is.
 const TIERS: { id: Tier; name: { bn: string; en: string }; pitch: { bn: string; en: string }; perks: { bn: string; en: string }[] }[] = [
-  { id: "classic", name: { bn: "ক্লাসিক", en: "Classic" }, pitch: { bn: "ছোট আয়োজন, ঘরোয়া দাওয়াত", en: "For intimate, homely events" }, perks: [
+  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, pitch: { bn: "ছোট আয়োজন, ঘরোয়া দাওয়াত", en: "For intimate, homely events" }, perks: [
     { bn: "সহজ, পরিচ্ছন্ন আর মিষ্টি ডিজাইন", en: "Simple, clean and charming designs" },
     { bn: "কাগজ, ঘুড়ি, চা-বাগান, নৌকার মতো হালকা থিম", en: "Light themes: paper, kites, tea gardens, boats" },
     { bn: "সব ফিচার: নামে নামে লিংক, RSVP, শুভকামনা", en: "Every feature: named links, RSVP, wishes" },
   ] },
-  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, pitch: { bn: "সবচেয়ে বেশি পছন্দের", en: "Most loved" }, perks: [
+  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, pitch: { bn: "সবচেয়ে বেশি পছন্দের", en: "Most loved" }, perks: [
     { bn: "নকশি কাঁথা, শাপলা, আলপনা, মেহেদির কারুকাজ", en: "Nakshi kantha, shapla, alpona and mehedi craft" },
     { bn: "ফুল আর রঙে ভরা, উৎসবের আমেজ", en: "Full of flowers, colour and festivity" },
     { bn: "সব ফিচার: নামে নামে লিংক, RSVP, শুভকামনা", en: "Every feature: named links, RSVP, wishes" },
   ] },
-  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, pitch: { bn: "সবচেয়ে জমকালো আয়োজনের জন্য", en: "For the grandest celebrations" }, perks: [
+  { id: "vip", name: { bn: "ভিআইপি", en: "VIP" }, pitch: { bn: "সবচেয়ে জমকালো আয়োজনের জন্য", en: "For the grandest celebrations" }, perks: [
     { bn: "জামদানি, বেনারসি, রাজমহলের রাজকীয় ডিজাইন", en: "Royal jamdani, benarosi and palace designs" },
     { bn: "রাজকীয় ৩ডি খোলার দৃশ্য আর জরির কারুকাজ", en: "Royal 3D openings and gold zari detail" },
     { bn: "সব ফিচার: নামে নামে লিংক, RSVP, শুভকামনা", en: "Every feature: named links, RSVP, wishes" },
@@ -39,7 +40,7 @@ const ALL = [
 ];
 
 export default async function Pricing() {
-  const lang = await siteLang();
+  const [lang, { visible: DESIGNS, tierPrice: TIER_PRICE }] = await Promise.all([siteLang(), liveCatalog()]);
   const bn = lang === "bn";
   return (
     <>
@@ -52,7 +53,7 @@ export default async function Pricing() {
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {TIERS.map((tier) => {
-            const hot = tier.id === "standard";
+            const hot = tier.id === "premium";
             const names = DESIGNS.filter((d) => d.tier === tier.id);
             return (
               <div key={tier.id} className={`relative flex flex-col rounded-[32px] border p-8 ${hot ? "border-sindoor bg-white shadow-xl" : "border-ink/10 bg-white/70"}`}>
