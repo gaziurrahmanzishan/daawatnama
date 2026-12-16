@@ -78,6 +78,12 @@ export type Design = {
     envelope?: import("@/components/invite/PaperEnvelope").EnvelopeLayers;
     /** Colour of the monogram pressed into the seal (defaults to the ink colour). */
     sealInk?: string;
+    /** Wedding-car journey scenes (see CarRide). */
+    ride?: import("@/components/invite/CarRide").Ride;
+    /** Couple-on-stage scene shown after the events. */
+    coupleStage?: string;
+    /** Keep a few petals falling the whole time instead of one shower. */
+    petalLoop?: boolean;
   };
   /**
    * How the invitation's pieces are "made" (see /mnt/project-files/daawatnama/enveloh-study-and-theme-system.txt).
@@ -105,6 +111,53 @@ export const TIER_PRICE: Record<Tier, number> = {
 };
 
 const BASE_DESIGNS: Design[] = [
+  {
+    id: "shubhojatra",
+    family: "jamdani",
+    name: { bn: "শুভযাত্রা", en: "Shubhojatra" },
+    tagline: { bn: "ফুলে সাজানো গাড়িতে বর-কনের শুভযাত্রা", en: "The couple's flower-decked ride to forever" },
+    occasions: ["wedding", "engagement", "anniversary"],
+    tier: "premium",
+    price: TIER_PRICE.premium,
+    dark: false,
+    colors: {
+      bg: "#fbf3ec", surface: "#fffaf5", ink: "#4a1428", muted: "#8a5a66",
+      accent: "#a3264f", accent2: "#c9a043", line: "#a3264f33",
+    },
+    fonts: {
+      script: "var(--f-pinyon)", display: "var(--f-playfair)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+    },
+    // The flower gate swings open onto the couple on their stage; petals keep falling.
+    defaultOpening: "royal",
+    art: "/art/shubhojatra/sky.webp",
+    skin: { button: "silk" },
+    layers: {
+      cover: "/art/shubhojatra/cover.webp", coverAspect: 1024 / 1536,
+      stage: "/art/shubhojatra/stage.webp", hero: "/art/shubhojatra/sky.webp", coupleStage: "/art/shubhojatra/stage.webp",
+      card: "/art/shubhojatra/card.webp", cardPad: "0 0.25rem",
+      cardSlice: { slice: "390 130 360 130", width: "calc(min(33.5rem, 100vw - 2.5rem) * .5) calc(min(33.5rem, 100vw - 2.5rem) * .168) calc(min(33.5rem, 100vw - 2.5rem) * .465) calc(min(33.5rem, 100vw - 2.5rem) * .168)" },
+      fabric: "/art/shubhojatra/fabric.webp", button: "/art/shubhojatra/button.webp",
+      closing: "/art/shubhojatra/closing.webp", venue: "/art/shubhojatra/venue.webp",
+      divider: "/art/shubhojatra/divider.webp", corner: "/art/shubhojatra/corner.webp", wreath: "/art/shubhojatra/wreath.webp", medallion: "/art/shubhojatra/seal.webp", seal: "/art/shubhojatra/seal.webp",
+      outfits: { women: "/art/shubhojatra/outfit-women.webp", men: "/art/shubhojatra/outfit-men.webp" },
+      props: { rsvp: "/art/shubhojatra/letter.webp", wishes: "/art/shubhojatra/horn.webp", contacts: "/art/shubhojatra/icons/car.webp" },
+      icons: {
+        rings: "/art/shubhojatra/icons/rings.webp", dinner: "/art/shubhojatra/icons/sweets.webp", cake: "/art/shubhojatra/icons/sweets.webp",
+        camera: "/art/shubhojatra/icons/camera.webp", music: "/art/shubhojatra/icons/lantern.webp", lantern: "/art/shubhojatra/icons/lantern.webp",
+        holud: "/art/shubhojatra/icons/holud.webp", car: "/art/shubhojatra/icons/car.webp", palki: "/art/shubhojatra/icons/car.webp", star: "/art/shubhojatra/icons/lantern.webp", balloon: "/art/shubhojatra/icons/lantern.webp",
+      },
+      petals: Array.from({ length: 14 }, (_, i) => `/art/shubhojatra/petals/petal${i}.webp`),
+      petalLoop: true,
+      ride: {
+        sky: "/art/shubhojatra/sky.webp", trees: "/art/shubhojatra/trees.webp", road: "/art/shubhojatra/road.webp",
+        car: "/art/shubhojatra/car.webp", carAspect: 1200 / 574, wheel: "/art/shubhojatra/wheel.webp",
+        wheels: [{ x: 0.127, y: 0.805, d: 0.175 }, { x: 0.8, y: 0.801, d: 0.175 }],
+        milestone: "/art/shubhojatra/milestone.webp",
+        signs: ["/art/shubhojatra/sign0.webp", "/art/shubhojatra/sign1.webp", "/art/shubhojatra/sign2.webp"],
+      },
+    },
+  },
   {
     id: "nakshi",
     name: { bn: "নকশি", en: "Nakshi" },

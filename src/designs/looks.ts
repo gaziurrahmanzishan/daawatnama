@@ -31,6 +31,7 @@ const L = (l: Partial<Look>) => l;
 
 export const LOOKS: Record<string, Partial<Look>> = {
   // ── Premium ──
+  shubhojatra: L({ hero: "fullbleed", titles: "center", date: "bloom", story: "cards", events: "framed", names: "script", radius: "soft" }),
   jamdani: L({ hero: "fullbleed", titles: "center", date: "arch", story: "cards", events: "framed", names: "script", radius: "soft" }),
   noor: L({ hero: "arch", titles: "center", date: "arch", story: "timeline", events: "framed", pattern: "stars", names: "serif", radius: "square" }),
   rajmahal: L({ hero: "arch", titles: "banner", date: "arch", story: "cards", events: "framed", pattern: "jali", names: "caps", radius: "square" }),

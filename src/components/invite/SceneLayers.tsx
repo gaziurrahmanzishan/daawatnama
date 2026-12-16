@@ -104,17 +104,20 @@ const PETALS = Array.from({ length: 18 }, (_, i) => {
   return { x: r(1) * 100, drift: (r(2) - 0.5) * 30, size: 18 + r(3) * 22, delay: r(4) * 2.6, dur: 5.5 + r(5) * 3.5, spin: (r(6) - 0.5) * 720 };
 });
 
-/** Rose petals that drift down across the screen once, after the card opens. */
-export function PetalRain({ petals, play }: { petals: string[]; play: boolean }) {
+/** Rose petals that drift down across the screen once, after the card opens. With `loop`, a few keep falling the whole time (fewer on phones). */
+export function PetalRain({ petals, play, loop }: { petals: string[]; play: boolean; loop?: boolean }) {
   if (!play || !petals.length) return null;
+  const list = loop ? PETALS.slice(0, 12) : PETALS;
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
-      {PETALS.map((p, i) => (
-        <motion.img key={i} src={petals[i % petals.length]} alt="" className="absolute top-0"
+      {list.map((p, i) => (
+        <motion.img key={i} src={petals[i % petals.length]} alt="" className={`absolute top-0 ${loop && i % 3 === 2 ? "max-sm:hidden" : ""}`}
           style={{ left: `${p.x}%`, width: p.size, filter: "drop-shadow(0 3px 3px rgba(80,10,10,.25))" }}
           initial={{ y: "-12vh", x: 0, rotate: 0, opacity: 0 }}
           animate={{ y: "112vh", x: [0, p.drift, -p.drift / 2, p.drift], rotate: p.spin, opacity: [0, 1, 1, 0.9] }}
-          transition={{ duration: p.dur, delay: p.delay, ease: "linear" }} />
+          transition={loop
+            ? { duration: p.dur * 1.8, delay: p.delay * 3, ease: "linear", repeat: Infinity, repeatDelay: p.delay * 2 }
+            : { duration: p.dur, delay: p.delay, ease: "linear" }} />
       ))}
     </div>
   );

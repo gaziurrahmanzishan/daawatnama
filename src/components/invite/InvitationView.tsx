@@ -21,6 +21,8 @@ import Wishes from "./Wishes";
 import DateReveal, { btn, btnStyle } from "./DateReveal";
 import Schedule from "./Schedule";
 import DressCode from "./DressCode";
+import CarRide from "./CarRide";
+import StageScene from "./StageScene";
 
 type Props = {
   invitation: Invitation;
@@ -60,6 +62,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   const radius = RADIUS[look.radius];
   const pattern = design.layers?.fabric ? undefined : patternCss(look.pattern, colors.line, colors.accent);
   const st = { design: themed, look, lang };
+  const ride = design.layers?.ride;
   let sectionNo = 0;
   const next = () => ++sectionNo;
   // Sections printed on an ivory card image need dark ink.
@@ -141,12 +144,21 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
       {!design.layers?.fabric && !design.skin?.page && <Backdrop design={themed} />}
       {design.layers?.border && !preview && <SideBorders src={design.layers.border} />}
-      {design.layers?.petals && !preview && <PetalRain petals={design.layers.petals} play={opened} />}
+      {design.layers?.petals && !preview && <PetalRain petals={design.layers.petals} play={opened} loop={design.layers.petalLoop} />}
 
       {pattern && <div aria-hidden className="pointer-events-none absolute inset-0 z-0" style={{ background: pattern, opacity: design.dark ? 0.3 : 0.4 }} />}
 
       <main className="relative z-[1] mx-auto max-w-xl px-5 pb-16">
         <Hero design={themed} look={look} d={d} lang={lang} opened={opened} preview={preview} single={single} firstEvent={firstEvent} monogram={monogram} />
+
+        {/* WEDDING-CAR JOURNEY 1: right to left, past the milestone with the date */}
+        {ride && (
+          <div className="mt-10">
+            <CarRide ride={ride} dir="left" preview={preview} font="var(--f-script)" ink={colors.accent}
+              caption={single ? undefined : (bn ? "শুভযাত্রা শুরু" : "Our journey begins")}
+              stops={ride.milestone && firstEvent ? [{ img: ride.milestone, aspect: 867 / 1299, title: formatShortDate(firstEvent.date, lang), sub: t(firstEvent.title, lang), face: { top: 0.4, h: 0.36 } }] : []} />
+          </div>
+        )}
 
         {(viewer?.guest || viewer?.group) && (
           <motion.div {...reveal} className="mx-auto mt-12 max-w-xs px-6 py-5 text-center" style={{ borderTop: `1px solid ${colors.line}`, borderBottom: `1px solid ${colors.line}` }}>
@@ -200,11 +212,26 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           </motion.section>
         )}
 
+        {/* WEDDING-CAR JOURNEY 2: left to right, past a signboard for each event */}
+        {ride && events.length > 0 && (
+          <div className="mt-20">
+            <CarRide ride={ride} dir="right" preview={preview} font="var(--f-heading)" ink={colors.accent}
+              caption={bn ? "অনুষ্ঠানের পথে" : "On the way to the celebrations"}
+              stops={(ride.signs ?? []).length ? events.slice(0, 3).map((e, i) => ({ img: ride.signs![i % ride.signs!.length], aspect: 449 / 641, title: t(e.title, lang), sub: formatShortDate(e.date, lang), face: { top: 0.1, h: 0.3 } })) : []} />
+          </div>
+        )}
+
         {/* EVENTS */}
         <motion.section {...reveal} className="mt-20">
           <SectionTitle {...st} title={t(viewer?.group ? UI.forEvents : UI.events, lang)} label={bn ? "অনুষ্ঠান" : "The celebrations"} index={next()} />
           <Events events={events} lang={lang} design={themed} look={look} coupleTitle={coupleTitle} />
         </motion.section>
+
+        {/* THE COUPLE ON STAGE */}
+        {design.layers?.coupleStage && (
+          <StageScene src={design.layers.coupleStage} radius={radius} font="var(--f-script)" names={coupleTitle}
+            eyebrow={bn ? "বর-কনের আসর" : "The couple, together"} />
+        )}
 
         {/* DAY TIMELINE */}
         {d.sections.schedule && (d.schedule?.length ?? 0) > 0 && (
