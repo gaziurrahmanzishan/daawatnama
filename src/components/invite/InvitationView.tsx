@@ -158,7 +158,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
         {/* MESSAGE + PARENTS */}
         <motion.section {...reveal} className={`mt-16 text-center ${design.layers?.card ? "relative px-12 pb-20 pt-16 sm:px-16" : ""}`}
-          style={design.layers?.card ? { background: `url(${design.layers.card}) center/100% 100% no-repeat`, color: "#3a2416", filter: "drop-shadow(0 18px 30px rgba(0,0,0,.35))" } : undefined}>
+          style={design.layers?.card ? { background: `url(${design.layers.card}) center/100% 100% no-repeat`, color: "#3a2416", filter: "drop-shadow(0 18px 30px rgba(0,0,0,.35))", padding: design.layers.cardPad } : undefined}>
           {d.bismillah && (
             <div className="mb-8">
               <p dir="rtl" lang="ar" className="text-3xl leading-loose" style={{ fontFamily: "var(--f-amiri), serif", color: mAccent }}>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
