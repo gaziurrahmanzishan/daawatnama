@@ -54,7 +54,7 @@ export const LOOKS: Record<string, Partial<Look>> = {
   moyurponkhi: L({ hero: "fullbleed", titles: "banner", date: "ticket", story: "cards", events: "ticket", pattern: "waves", names: "script", radius: "square" }),
   // ── Classic ──
   genda: L({ hero: "fullbleed", titles: "banner", date: "bloom", story: "cards", events: "card", pattern: "dots", names: "script", radius: "round" }),
-  rongdhonu: L({ hero: "editorial", titles: "banner", date: "flip", story: "polaroid", events: "ticket", pattern: "stripes", names: "serif", radius: "round" }),
+  rongdhonu: L({ hero: "editorial", titles: "banner", date: "bloom", story: "polaroid", events: "ticket", pattern: "stripes", names: "serif", radius: "round" }),
   kagoj: L({ hero: "letter", titles: "editorial", date: "calendar", story: "timeline", events: "card", pattern: "grain", names: "script", radius: "square" }),
   rojonigondha: L({ hero: "editorial", titles: "center", date: "calendar", story: "timeline", events: "framed", pattern: "none", names: "serif", radius: "square" }),
   chithi: L({ hero: "letter", titles: "editorial", date: "ticket", story: "polaroid", events: "ticket", pattern: "grain", names: "script", radius: "square" }),

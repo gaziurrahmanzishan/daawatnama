@@ -43,7 +43,7 @@ export type Design = {
     /** CSS padding for text on the card, when its painted border is thick. */
     cardPad?: string;
     /** Chandelier that drops into the hero and lights up (same framing, off and on). */
-    chandelier?: { off: string; on: string };
+    chandelier?: { off: string; on: string; /** width/height when it is not a tall lamp (e.g. a wide toran) */ aspect?: number };
     /** Tall embroidered strip for both page sides (tiles vertically). */
     border?: string;
     /** Timeline rope (tiles vertically) and the bead that slides down it. */
@@ -318,8 +318,32 @@ const BASE_DESIGNS: Design[] = [
       script: "var(--f-un)", display: "var(--f-un)", body: "var(--f-poppins)",
       bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
-    defaultOpening: "popup",
+    // Painted rickshaw-art doors with a peacock toran part down the middle onto the painted stage,
+    // magpie-robins fly out, the painted curtains draw back; the toran drops over the hero and its bulbs light up.
+    defaultOpening: "royal",
     art: "/art/rongdhonu.webp",
+    skin: { storyCards: true },
+    layers: {
+      cover: "/art/rongdhonu/cover.webp", coverAspect: 941 / 1672,
+      locket: { x: 0.5, y: 0.509, w: 0.3 },
+      stage: "/art/rongdhonu/stage.webp", hero: "/art/rongdhonu/hero.webp",
+      curtain: "/art/rongdhonu/curtain.webp", card: "/art/rongdhonu/card.webp", cardPad: "8.5rem 17% 11rem",
+      chandelier: { off: "/art/rongdhonu/toran-off.webp", on: "/art/rongdhonu/toran-on.webp", aspect: 900 / 611 },
+      doves: { up: "/art/rongdhonu/fly-up.webp", down: "/art/rongdhonu/fly-down.webp" },
+      border: "/art/rongdhonu/border.webp", fabric: "/art/rongdhonu/fabric.webp", button: "/art/rongdhonu/button.webp",
+      closing: "/art/rongdhonu/closing.webp", venue: "/art/rongdhonu/venue.webp", drape: "/art/rongdhonu/drape.webp",
+      divider: "/art/rongdhonu/divider.webp", corner: "/art/rongdhonu/corner.webp", wreath: "/art/rongdhonu/wreath.webp",
+      medallion: "/art/rongdhonu/wreath.webp", seal: "/art/rongdhonu/seal.webp",
+      outfits: { women: "/art/rongdhonu/outfit-women.webp", men: "/art/rongdhonu/outfit-men.webp" },
+      props: { rsvp: "/art/rongdhonu/mailbox.webp", wishes: "/art/rongdhonu/balloons.webp", contacts: "/art/rongdhonu/rickshaw.webp" },
+      icons: {
+        cake: "/art/rongdhonu/icons/cake.webp", balloon: "/art/rongdhonu/icons/balloon.webp", rings: "/art/rongdhonu/icons/gift.webp",
+        holud: "/art/rongdhonu/icons/gift.webp", camera: "/art/rongdhonu/icons/camera.webp", music: "/art/rongdhonu/icons/bell.webp",
+        star: "/art/rongdhonu/icons/bell.webp", mosque: "/art/rongdhonu/icons/bell.webp", dinner: "/art/rongdhonu/icons/icecream.webp",
+        car: "/art/rongdhonu/icons/balloon.webp", palki: "/art/rongdhonu/icons/gift.webp", lantern: "/art/rongdhonu/icons/bell.webp",
+      },
+      petals: Array.from({ length: 16 }, (_, i) => `/art/rongdhonu/petals/petal${i}.webp`),
+    },
   },
   {
     id: "kagoj",
