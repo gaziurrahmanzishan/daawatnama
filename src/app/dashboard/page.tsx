@@ -7,6 +7,7 @@ import { getUser } from "@/lib/supabase/server";
 import type { Invitation } from "@/lib/types";
 import DeleteDraft from "@/components/dashboard/DeleteDraft";
 import PushToggle from "@/components/dashboard/PushToggle";
+import ShareBox from "@/components/dashboard/ShareBox";
 
 export const metadata = { title: "Dashboard" };
 
@@ -55,6 +56,7 @@ export default async function Dashboard() {
                   <p className="mt-1 text-xs text-ink-soft">{num(inv.data.events.length, lang)} {bn ? "টি অনুষ্ঠান" : "events"}</p>
                 </div>
               </Link>
+              {inv.status === "published" && <div className="px-5 pb-5"><ShareBox compact path={`/${inv.slug}`} title={inviteTitle(inv, lang)} bn={bn} /></div>}
               </div>
             );
           })}

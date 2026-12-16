@@ -6,6 +6,7 @@ import { getUser } from "@/lib/supabase/server";
 import type { Invitation } from "@/lib/types";
 import Tabs from "./Tabs";
 import PushToggle from "@/components/dashboard/PushToggle";
+import ShareBox from "@/components/dashboard/ShareBox";
 
 export default async function InvitationLayout({ children, params }: LayoutProps<"/dashboard/[id]">) {
   const { id } = await params;
@@ -27,6 +28,7 @@ export default async function InvitationLayout({ children, params }: LayoutProps
             </span>
             {inv.status === "published" && <a href={`/${inv.slug}`} target="_blank" className="text-sm text-sindoor underline">/{inv.slug} ↗</a>}
           </div>
+          {inv.status === "published" && <div className="mt-4"><ShareBox path={`/${inv.slug}`} title={inviteTitle(inv, lang)} bn={bn} /></div>}
           <div className="mt-4"><PushToggle bn={bn} /></div>
           <Tabs id={id} lang={lang} />
         </div>
