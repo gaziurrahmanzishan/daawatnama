@@ -7,7 +7,6 @@ import type { Invitation } from "@/lib/types";
 import Tabs from "./Tabs";
 import PushToggle from "@/components/dashboard/PushToggle";
 import ShareBox from "@/components/dashboard/ShareBox";
-import CopyLinkIcon from "@/components/dashboard/CopyLinkIcon";
 
 export default async function InvitationLayout({ children, params }: LayoutProps<"/dashboard/[id]">) {
   const { id } = await params;
@@ -28,7 +27,6 @@ export default async function InvitationLayout({ children, params }: LayoutProps
               {inv.status === "published" ? (bn ? "প্রকাশিত" : "Live") : bn ? "খসড়া" : "Draft"}
             </span>
             {inv.status === "published" && <a href={`/${inv.slug}`} target="_blank" className="text-sm text-sindoor underline">/{inv.slug} ↗</a>}
-            {inv.status === "published" && <CopyLinkIcon path={`/${inv.slug}`} bn={bn} />}
           </div>
           {inv.status === "published" && <div className="mt-4"><ShareBox path={`/${inv.slug}`} title={inviteTitle(inv, lang)} bn={bn} /></div>}
           <div className="mt-4"><PushToggle bn={bn} /></div>
