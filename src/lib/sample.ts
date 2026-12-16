@@ -68,7 +68,7 @@ const weddingData = (): InvitationData => ({
   music: null,
   opening: "thread",
   countdown: true,
-  rsvp: { enabled: true, deadline: futureDate(30), maxHeadcount: 4, askSide: true },
+  rsvp: { enabled: true, deadline: futureDate(30), maxHeadcount: 10, askSide: true },
   wishes: { enabled: true, moderate: true },
   bismillah: true,
   dateReveal: true,
@@ -136,7 +136,7 @@ const birthdayData = (): InvitationData => ({
     { id: "s3", year: "2027", title: { bn: "এবার পাঁচ!", en: "Now she's five!" }, text: { bn: "কেক, বেলুন আর আপনাদের সবার দোয়া চাই।", en: "Cake, balloons and all your blessings, please." } },
   ],
   bismillah: false,
-  rsvp: { enabled: true, maxHeadcount: 4, askSide: false },
+  rsvp: { enabled: true, maxHeadcount: 10, askSide: false },
   schedule: [
     { id: "t1", time: "17:30", title: { bn: "খেলাধুলা", en: "Games" }, icon: "balloon" },
     { id: "t2", time: "18:30", title: { bn: "কেক কাটা", en: "Cake cutting" }, icon: "cake" },

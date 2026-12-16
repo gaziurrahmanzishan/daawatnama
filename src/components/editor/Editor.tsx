@@ -277,9 +277,10 @@ export default function Editor({ initial, lang, welcome, pricing = {} }: Props) 
         </div></Panel>}
           {(data.rsvp.enabled || data.wishes.enabled) && <Panel label={L("উপস্থিতি ও শুভকামনা", "RSVP & wishes")}><div className="space-y-4">          <div className="grid grid-cols-2 gap-3">
             <div><Label>{L("শেষ তারিখ", "Reply by")}</Label><input type="date" className={inputCls} value={data.rsvp.deadline ?? ""} onChange={(e) => set("rsvp", { ...data.rsvp, deadline: e.target.value })} /></div>
-            <div><Label>{L("প্রতি উত্তরে সর্বোচ্চ জন", "Max per reply")}</Label><input type="number" min={1} max={20} className={inputCls} value={data.rsvp.maxHeadcount} onChange={(e) => set("rsvp", { ...data.rsvp, maxHeadcount: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} /></div>
+            <div><Label hint={L("১ থেকে ২০", "1 to 20")}>{L("একজন অতিথি সর্বোচ্চ কতজন নিয়ে আসতে পারবেন", "Most people one guest can bring")}</Label><input type="number" min={1} max={20} className={inputCls} value={data.rsvp.maxHeadcount} onChange={(e) => set("rsvp", { ...data.rsvp, maxHeadcount: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} /></div>
           </div>
           <Toggle label={L("অতিথি কোন পক্ষের, সেটা জিজ্ঞেস করুন", "Ask which side the guest is from")} checked={!!data.rsvp.askSide} onChange={(v) => set("rsvp", { ...data.rsvp, askSide: v })} />
+          <Toggle label={L("কেউ উত্তর বা শুভকামনা পাঠালেই আমাকে ইমেইল করুন", "Email me whenever someone replies or sends a wish")} checked={data.notifyEmail !== false} onChange={(v) => set("notifyEmail", v)} />
           <p className="text-xs text-ink-soft">{L("ব্যক্তিগত লিংকে প্রতিটি অতিথির আলাদা সীমা দিতে পারবেন (অতিথি ট্যাবে)।", "Personal links can have their own limit (Guests tab).")}</p>          <Toggle label={L("শুভকামনা প্রকাশের আগে আমি অনুমোদন দেব", "I approve wishes before they show")} checked={data.wishes.moderate} onChange={(v) => set("wishes", { ...data.wishes, moderate: v })} />
         </div></Panel>}
           {sec.contacts && <Panel label={L("যোগাযোগ", "Contacts")}><div className="space-y-4">          {data.contacts.map((c) => (

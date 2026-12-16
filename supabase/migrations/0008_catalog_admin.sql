@@ -24,3 +24,8 @@ end; $$;
 revoke execute on function public.admin_set_catalog(jsonb, jsonb) from public, anon;
 grant execute on function public.admin_set_catalog(jsonb, jsonb) to authenticated;
 grant execute on function public.get_public_settings() to anon, authenticated;
+
+-- RSVP: let guests bring up to 10 people by default (was 2 per personal link, 4 per invitation).
+alter table public.guests alter column max_headcount set default 10;
+update public.invitations set data = jsonb_set(data, '{rsvp,maxHeadcount}', '10')
+where (data->'rsvp'->>'maxHeadcount') = '4';
