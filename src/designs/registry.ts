@@ -82,6 +82,8 @@ export type Design = {
     ride?: import("@/components/invite/CarRide").Ride;
     /** Couple-on-stage scene shown after the events. */
     coupleStage?: string;
+    /** Image-built wedding gate opening (see GateOpening); used instead of the royal box. */
+    gate?: import("@/components/invite/GateOpening").GateLayers;
     /** Keep a few petals falling the whole time instead of one shower. */
     petalLoop?: boolean;
   };
@@ -134,6 +136,11 @@ const BASE_DESIGNS: Design[] = [
     skin: { button: "silk" },
     layers: {
       cover: "/art/shubhojatra/cover.webp", coverAspect: 1024 / 1536,
+      gate: {
+        frame: "/art/shubhojatra/gate-frame.webp", left: "/art/shubhojatra/door-left.webp", right: "/art/shubhojatra/door-right.webp", aspect: 944 / 1188,
+        door: { x: 0.2309, y: 0.2121, w: 0.5381, h: 0.7441, ry: 0.3032 },
+        sky: "/art/shubhojatra/sky.webp", ground: "/art/shubhojatra/road.webp",
+      },
       stage: "/art/shubhojatra/stage.webp", hero: "/art/shubhojatra/sky.webp", coupleStage: "/art/shubhojatra/stage.webp",
       card: "/art/shubhojatra/card.webp", cardPad: "0 0.25rem",
       cardSlice: { slice: "390 130 360 130", width: "calc(min(33.5rem, 100vw - 2.5rem) * .5) calc(min(33.5rem, 100vw - 2.5rem) * .168) calc(min(33.5rem, 100vw - 2.5rem) * .465) calc(min(33.5rem, 100vw - 2.5rem) * .168)" },
