@@ -42,6 +42,8 @@ export type Design = {
     card?: string;
     /** CSS padding for text on the card, when its painted border is thick. */
     cardPad?: string;
+    /** Draw the card as a 9-slice (image px top right bottom left, and the CSS widths they show at) so corner decorations never stretch over the text. */
+    cardSlice?: { slice: string; width: string };
     /** Chandelier that drops into the hero and lights up (same framing, off and on). */
     chandelier?: { off: string; on: string; /** width/height when it is not a tall lamp (e.g. a wide toran) */ aspect?: number };
     /** Tall embroidered strip for both page sides (tiles vertically). */
@@ -377,7 +379,7 @@ const BASE_DESIGNS: Design[] = [
         seal: { src: "/art/kagoj/seal.webp", x: 0.496, y: 0.487, w: 0.25 },
       },
       stage: "/art/kagoj/stage.webp", hero: "/art/kagoj/hero.webp",
-      curtain: "/art/kagoj/curtain.webp", card: "/art/kagoj/card.webp", cardPad: "10.5rem 3rem 8rem 3.5rem",
+      curtain: "/art/kagoj/curtain.webp", card: "/art/kagoj/letter.webp", cardSlice: { slice: "320 60 345 60", width: "9rem 1.7rem 9.7rem 1.7rem" }, cardPad: "0 1rem 0.5rem",
       chandelier: { off: "/art/kagoj/candle-off.webp", on: "/art/kagoj/candle-on.webp" },
       doves: { up: "/art/kagoj/fly-up.webp", down: "/art/kagoj/fly-down.webp" },
       border: "/art/kagoj/border.webp", fabric: "/art/kagoj/fabric.webp", button: "/art/kagoj/button.webp",
