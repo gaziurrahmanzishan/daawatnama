@@ -239,8 +239,30 @@ const BASE_DESIGNS: Design[] = [
       script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
-    defaultOpening: "bloom",
+    // The closed lily bud parts down the middle like two doors onto the misty pond, dragonflies fly out, reed curtains draw back.
+    defaultOpening: "royal",
     art: "/art/shapla.webp",
+    skin: { storyCards: true },
+    layers: {
+      cover: "/art/shapla/cover.webp", coverAspect: 941 / 1672,
+      stage: "/art/shapla/stage.webp", hero: "/art/shapla/hero.webp",
+      curtain: "/art/shapla/curtain.webp", card: "/art/shapla/card.webp", cardPad: "8rem 26% 8rem 15%",
+      chandelier: { off: "/art/shapla/diya-off.webp", on: "/art/shapla/diya-on.webp" },
+      doves: { up: "/art/shapla/fly-up.webp", down: "/art/shapla/fly-down.webp" },
+      border: "/art/shapla/border.webp", fabric: "/art/shapla/fabric.webp", button: "/art/shapla/button.webp",
+      closing: "/art/shapla/closing.webp", venue: "/art/shapla/venue.webp", drape: "/art/shapla/drape.webp",
+      divider: "/art/shapla/divider.webp", corner: "/art/shapla/corner.webp", wreath: "/art/shapla/wreath.webp",
+      medallion: "/art/shapla/seal.webp", seal: "/art/shapla/seal.webp",
+      // women's saree not generated yet: only the panjabi hangs for now.
+      outfits: { men: "/art/shapla/outfit-men.webp" },
+      props: { rsvp: "/art/shapla/ringbox.webp", wishes: "/art/shapla/boat.webp", contacts: "/art/shapla/lantern.webp" },
+      icons: {
+        rings: "/art/shapla/icons/rings.webp", lantern: "/art/shapla/icons/lantern.webp", star: "/art/shapla/icons/diya.webp",
+        mosque: "/art/shapla/icons/diya.webp", holud: "/art/shapla/icons/diya-unlit.webp", car: "/art/shapla/icons/boat.webp",
+        palki: "/art/shapla/icons/boat.webp", music: "/art/shapla/icons/lily.webp", balloon: "/art/shapla/icons/lily.webp",
+      },
+      petals: Array.from({ length: 12 }, (_, i) => `/art/shapla/petals/petal${i}.webp`),
+    },
   },
   {
     id: "noor",

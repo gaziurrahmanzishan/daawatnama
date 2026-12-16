@@ -124,7 +124,9 @@ export default function Hero(p: Props) {
 
   if (look.hero === "medallion") {
     return (
-      <section className="relative mx-auto mt-10 text-center">
+      <section className={`relative mx-auto text-center ${L?.chandelier ? "pt-48" : "mt-10"}`}>
+        {/* a hanging lamp drops in above the medallion and lights up */}
+        {L?.chandelier && <Chandelier off={L.chandelier.off} on={L.chandelier.on} play={opened} delay={preview ? 0.3 : 1.2} className="w-[34%] max-w-[150px]" />}
         {quote && <p className="mx-auto mb-6 max-w-xs text-sm italic" style={{ color: c.muted }}>{quote}</p>}
         <div className="relative mx-auto h-64 w-64">
           <motion.span className="absolute -inset-4 rounded-full" style={{ border: `1px dashed ${c.accent2}` }} animate={{ rotate: 360 }} transition={{ duration: 80, repeat: Infinity, ease: "linear" }} />
@@ -132,9 +134,17 @@ export default function Hero(p: Props) {
           <div className="absolute inset-0 overflow-hidden rounded-full" style={{ boxShadow: `0 24px 50px -24px ${c.ink}88` }}>
             <Art d={d} design={design} opened={opened} className="h-full w-full object-cover" />
           </div>
+          {L?.seal ? (
+            <motion.span className="absolute -bottom-9 left-1/2 flex h-20 w-20 items-center justify-center" style={{ x: "-50%", filter: "drop-shadow(0 6px 8px rgba(40,20,5,.3))" }}
+              initial={{ scale: 0, rotate: -90 }} animate={opened ? { scale: 1, rotate: 0 } : {}} transition={{ delay: 1.1, duration: 0.9, ease }}>
+              <img src={L.seal} alt="" aria-hidden className="absolute inset-0 h-full w-full" />
+              <span className="relative text-lg leading-none" style={{ fontFamily: design.fonts.script, color: c.ink }}>{p.monogram}</span>
+            </motion.span>
+          ) : (
           <span className="absolute -bottom-5 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full text-sm" style={{ background: c.accent, color: design.dark ? c.bg : "#fff", fontFamily: design.fonts.display, boxShadow: `0 0 0 4px ${c.surface}` }}>{p.monogram}</span>
+          )}
         </div>
-        <div className="mt-12 px-4">
+        <div className={`${L?.seal ? "mt-16" : "mt-12"} px-4`}>
           <Eyebrow design={design} text={t(d.headline, lang)} />
           <div className="mt-4"><Names {...p} /></div>
           {firstEvent && <motion.div {...rise(0.4)} className="mt-7"><DateLine design={design} e={firstEvent} lang={lang} /></motion.div>}
