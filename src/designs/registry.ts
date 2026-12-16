@@ -280,8 +280,27 @@ const BASE_DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
-    defaultOpening: "arch",
+    // Carved wooden doors with lattice and lanterns part down the middle onto the moonlit courtyard pool,
+    // white doves fly out, sheer gold-starred curtains draw back.
+    defaultOpening: "royal",
     art: "/art/noor.webp",
+    skin: { storyCards: true },
+    layers: {
+      cover: "/art/noor/cover.webp", coverAspect: 941 / 1672,
+      locket: { x: 0.5, y: 0.712, w: 0.17 },
+      stage: "/art/noor/stage.webp", hero: "/art/noor/hero.webp",
+      curtain: "/art/noor/curtain.webp", card: "/art/noor/card.webp", cardPad: "8.5rem 4.5rem 7rem",
+      chandelier: { off: "/art/noor/lantern-off.webp", on: "/art/noor/lantern-on.webp" },
+      doves: { up: "/art/noor/fly-up.webp", down: "/art/noor/fly-down.webp" },
+      border: "/art/noor/border.webp", fabric: "/art/noor/fabric.webp", button: "/art/noor/button.webp",
+      closing: "/art/noor/closing.webp", venue: "/art/noor/venue.webp", drape: "/art/noor/drape.webp",
+      // no corner flourish or 6-icon sheet yet: the timeline keeps its drawn icons.
+      divider: "/art/noor/divider.webp", wreath: "/art/noor/wreath.webp",
+      medallion: "/art/noor/medallion.webp",
+      outfits: { women: "/art/noor/outfit-women.webp", men: "/art/noor/outfit-men.webp" },
+      props: { rsvp: "/art/noor/scrollbox.webp", wishes: "/art/noor/attar.webp", contacts: "/art/noor/lantern-on.webp" },
+      petals: Array.from({ length: 16 }, (_, i) => `/art/noor/petals/petal${i}.webp`),
+    },
   },
   {
     id: "rongdhonu",

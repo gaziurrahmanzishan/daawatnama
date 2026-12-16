@@ -310,7 +310,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
             {design.layers?.medallion ? (
               <span className="relative mx-auto flex h-24 w-24 items-center justify-center">
                 <img src={design.layers.medallion} alt="" aria-hidden className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 8px 12px rgba(90,40,10,.3))" }} />
-                <span className="relative text-lg" style={{ color: "#6b1420", fontFamily: design.fonts.display, textShadow: "0 1px 0 rgba(255,236,180,.8)" }}>{monogram}</span>
+                <span className="relative text-lg" style={design.dark ? { color: colors.accent, fontFamily: design.fonts.display, textShadow: "0 1px 6px rgba(0,0,0,.6)" } : { color: "#6b1420", fontFamily: design.fonts.display, textShadow: "0 1px 0 rgba(255,236,180,.8)" }}>{monogram}</span>
               </span>
             ) : <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-sm" style={{ border: `1px solid ${colors.accent2}`, color: colors.accent, fontFamily: design.fonts.display, background: colors.surface }}>{monogram}</span>}
             <p className="mt-6 text-[11px] uppercase tracking-[0.4em]" style={{ color: colors.muted }}>{bn ? "আপনার অপেক্ষায়" : "We can't wait to see you"}</p>

@@ -107,8 +107,10 @@ export default function Hero(p: Props) {
       <section className="relative mx-auto mt-8 px-2 text-center">
         <div className="relative mx-auto w-[82%] max-w-[360px]">
           <div className="relative aspect-[3/4] overflow-hidden" style={{ borderRadius: "999px 999px 6px 6px", boxShadow: `0 0 0 6px ${c.surface}, 0 0 0 7px ${c.accent2}, 0 30px 60px -30px ${c.ink}66` }}>
-            <Art d={d} design={design} opened={opened} className="absolute inset-0 h-full w-full object-cover" style={{ opacity: design.dark ? 0.75 : 1 }} />
+            <Art d={d} design={design} opened={opened} className="absolute inset-0 h-full w-full object-cover" style={{ opacity: design.dark && !L?.hero ? 0.75 : 1 }} />
             <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 55%, ${c.surface}aa)` }} />
+            {/* a lantern drops into the arch and lights up */}
+            {L?.chandelier && <Chandelier off={L.chandelier.off} on={L.chandelier.on} play={opened} delay={preview ? 0.3 : 1.2} className="w-[58%]" />}
           </div>
           <span className="absolute -bottom-3 left-1/2 h-6 w-6 -translate-x-1/2 rotate-45" style={{ background: c.accent, boxShadow: `0 0 0 4px ${c.surface}` }} />
         </div>
