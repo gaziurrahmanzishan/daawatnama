@@ -247,11 +247,11 @@ const BASE_DESIGNS: Design[] = [
       chandelier: { off: "/art/genda/lamp-off.webp", on: "/art/genda/lamp-on.webp" },
       doves: { up: "/art/genda/butterfly-up.webp", down: "/art/genda/butterfly-down.webp" },
       border: "/art/genda/border.webp", fabric: "/art/genda/fabric.webp", button: "/art/genda/button.webp",
-      // closing: no own closing scene yet, the stage stands in for it.
-      closing: "/art/genda/stage.webp", venue: "/art/genda/venue.webp", drape: "/art/genda/hero.webp",
+      closing: "/art/genda/closing.webp", venue: "/art/genda/venue.webp", drape: "/art/genda/hero.webp",
       divider: "/art/genda/divider.webp", corner: "/art/genda/corner.webp", wreath: "/art/genda/wreath.webp",
+      medallion: "/art/genda/seal.webp", seal: "/art/genda/seal.webp",
       outfits: { women: "/art/genda/outfit-women.webp", men: "/art/genda/outfit-men.webp" },
-      props: { rsvp: "/art/genda/pot.webp", wishes: "/art/genda/dala.webp", contacts: "/art/genda/icons/dhol.webp" },
+      props: { rsvp: "/art/genda/pot.webp", wishes: "/art/genda/piri.webp", contacts: "/art/genda/dala.webp" },
       icons: {
         holud: "/art/genda/icons/holud.webp", rings: "/art/genda/icons/mehedi.webp", music: "/art/genda/icons/dhol.webp",
         dinner: "/art/genda/icons/sweets.webp", cake: "/art/genda/icons/sweets.webp", camera: "/art/genda/icons/camera.webp",
