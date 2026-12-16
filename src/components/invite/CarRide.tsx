@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /** Image layers for the wedding-car journey (see the "shubhojatra" design). */
 export type Ride = {
@@ -11,8 +11,10 @@ export type Ride = {
   trees: string; road: string;
   /** The open-top car with the couple, facing left. Mirrored when it drives right. */
   car: string; carAspect: number;
-  /** One wheel, front-on, spun over the car's wheels. x, y = centre, d = diameter, as fractions of the car image. */
-  wheel: string; wheels: { x: number; y: number; d: number }[];
+  /** The car's own wheel discs (cut from the car picture), spun in place. x, y = centre, d = disc diameter, as fractions of the car image. */
+  wheels: { src: string; x: number; y: number; d: number }[];
+  /** Tyre diameter as a fraction of the car width, so the spin matches the distance driven. */
+  tyre: number;
   /** Roadside milestone (date) and signboards (one per event). */
   milestone?: string; signs?: string[];
 };
@@ -41,7 +43,19 @@ export default function CarRide({ ride, dir, stops, caption, font, ink, preview 
   const s = dir === "left" ? 1 : -1;
   // Car crosses from one side to the other while the scene is on screen.
   const carLeft = useTransform(p, [0.12, 0.88], dir === "left" ? ["118%", "-18%"] : ["-18%", "118%"]);
-  const spin = useTransform(p, [0, 1], [0, -1080]);
+  // Wheels roll by exactly the distance the car covers over the road (car travel + road slide).
+  const [w, setW] = useState(390);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const carW = Math.min(0.64 * w, 560);
+  const spin = useTransform(p, (v) => {
+    const travel = (Math.min(Math.max((v - 0.12) / 0.76, 0), 1)) * 1.36 * w; // across the screen
+    const dist = travel + 840 * v; // plus the road sliding the other way
+    return -(dist / (Math.PI * ride.tyre * carW)) * 360;
+  });
   // The world slides the other way, a little, at three speeds.
   const skyX = useTransform(p, [0, 1], [-20 * s, 20 * s]);
   const treesX = useTransform(p, [0, 1], [-160 * s, 160 * s]);
@@ -88,12 +102,13 @@ export default function CarRide({ ride, dir, stops, caption, font, ink, preview 
 
       {/* the car */}
       <motion.div className="absolute bottom-[5%] z-[2]" style={{ left: carLeft, x: "-50%", width: "min(64%, 560px)", aspectRatio: String(ride.carAspect) }}>
-        <motion.div className="relative h-full w-full" style={{ transform: dir === "right" ? "scaleX(-1)" : undefined }}
-          animate={{ y: [0, -2.5, 0, -1.5, 0] }} transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}>
-          <img src={ride.car} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 14px 10px rgba(60,20,20,.35))" }} />
-          {ride.wheels.map((w, i) => (
-            <motion.img key={i} src={ride.wheel} alt="" aria-hidden loading="lazy" className="absolute rounded-full"
-              style={{ left: `${(w.x - w.d / 2) * 100}%`, top: `${(w.y - (w.d / 2) * ride.carAspect) * 100}%`, width: `${w.d * 100}%`, aspectRatio: "1", rotate: spin }} />
+        <motion.div className="relative h-full w-full" style={{ scaleX: dir === "right" ? -1 : 1 }}>
+          {/* the body rocks gently on its springs; the wheels stay on the road */}
+          <motion.img src={ride.car} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 14px 10px rgba(60,20,20,.35))" }}
+            animate={{ y: [0, -1.5, 0, -1, 0] }} transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }} />
+          {ride.wheels.map((wh, i) => (
+            <motion.img key={i} src={wh.src} alt="" aria-hidden loading="lazy" className="absolute"
+              style={{ left: `${(wh.x - wh.d / 2) * 100}%`, top: `${(wh.y - (wh.d / 2) * ride.carAspect) * 100}%`, width: `${wh.d * 100}%`, aspectRatio: "1", rotate: spin }} />
           ))}
         </motion.div>
       </motion.div>

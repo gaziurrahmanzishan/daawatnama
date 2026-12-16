@@ -8,9 +8,9 @@ const SPARKS = Array.from({ length: 14 }, (_, i) => {
 });
 
 /** The couple seated together on the wedding stage, with the names above and the fairy lights twinkling. */
-export default function StageScene({ src, eyebrow, names, font, radius }: { src: string; eyebrow: string; names: string; font: string; radius: string }) {
+export default function StageScene({ src, eyebrow, names, sub, font, radius, className = "mt-20" }: { src: string; eyebrow: string; names: string; sub?: string; font: string; radius: string; className?: string }) {
   return (
-    <motion.section className="relative mt-20 overflow-hidden" style={{ borderRadius: radius, aspectRatio: "2 / 3", boxShadow: "0 30px 60px -30px rgba(80,20,40,.55)" }}
+    <motion.section className={`relative overflow-hidden ${className}`} style={{ borderRadius: radius, aspectRatio: "2 / 3", boxShadow: "0 30px 60px -30px rgba(80,20,40,.55)" }}
       initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.9 }}>
       <motion.img src={src} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full object-cover"
         initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 3, ease: "easeOut" }} />
@@ -24,6 +24,7 @@ export default function StageScene({ src, eyebrow, names, font, radius }: { src:
       <div className="relative px-6 pt-10 text-center">
         <p className="text-[11px] uppercase tracking-[0.4em]" style={{ color: "#ffe7c2" }}>{eyebrow}</p>
         <p className="mt-3 text-4xl leading-tight sm:text-5xl" style={{ fontFamily: font, color: "#fff4e4", textShadow: "0 2px 18px rgba(0,0,0,.5)" }}>{names}</p>
+        {sub && <p className="mt-3 text-sm tracking-[0.15em]" style={{ color: "#ffe7c2", textShadow: "0 1px 8px rgba(0,0,0,.5)" }}>{sub}</p>}
       </div>
     </motion.section>
   );

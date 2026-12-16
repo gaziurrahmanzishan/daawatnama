@@ -34,29 +34,35 @@ const EASE = [0.65, 0, 0.35, 1] as const;
  */
 export default function GateOpening({ design, lang, gate, stage, guestName, onOpen, onDone }: Props) {
   const [step, setStep] = useState<0 | 1 | 2>(0); // closed, doors open, walk in
+  const [walk, setWalk] = useState({ zoom: 3, x: 0, y: 0 });
   const bn = lang === "bn";
   const d = gate.door;
 
   const start = () => {
     if (step) return;
+    // Walk in until the doorway (the stage) fills the whole screen, centred.
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const sw = Math.max(vw, vh * gate.aspect), sh = sw / gate.aspect;
+    const zoom = Math.max(vw / (d.w * sw), vh / (d.h * sh)) * 1.03;
+    setWalk({ zoom, x: -(d.x + d.w / 2 - 0.5) * sw, y: -(d.y + d.h / 2 - 0.5) * sh });
     setStep(1);
     onOpen();
     setTimeout(() => setStep(2), 1500);
     setTimeout(onDone, 3300);
   };
 
-  // Zoom until the doorway fills the screen.
-  const zoom = Math.min(1 / d.w, 1 / d.h) * 1.15;
   const p = (n: number) => `${n * 100}%`;
 
   return (
     <motion.div className="fixed inset-0 z-50 select-none overflow-hidden" style={{ background: "#2a0e16", cursor: step ? "default" : "pointer" }}
       onClick={start} role="button" aria-label={t(UI.open, lang)}
       animate={step === 2 ? { opacity: [1, 1, 0] } : { opacity: 1 }} transition={step === 2 ? { duration: 1.8, times: [0, 0.7, 1] } : {}}>
+      {/* the camera: slides the doorway to the centre while it moves in */}
+      <motion.div className="absolute inset-0" animate={step === 2 ? { x: walk.x, y: walk.y } : { x: 0, y: 0 }} transition={{ duration: 1.8, ease: [0.5, 0, 0.3, 1] }}>
       {/* the scene covers the screen and keeps its proportions */}
       <motion.div className="absolute left-1/2 top-1/2"
         style={{ width: `max(100vw, 100dvh * ${gate.aspect})`, aspectRatio: String(gate.aspect), x: "-50%", y: "-50%", transformOrigin: `${p(d.x + d.w / 2)} ${p(d.y + d.h / 2)}` }}
-        animate={step === 2 ? { scale: zoom } : { scale: 1 }} transition={{ duration: 1.8, ease: [0.5, 0, 0.3, 1] }}>
+        animate={step === 2 ? { scale: walk.zoom } : { scale: 1 }} transition={{ duration: 1.8, ease: [0.5, 0, 0.3, 1] }}>
         {/* stage behind the doors */}
         <div className="absolute overflow-hidden" style={{ left: p(d.x), top: p(d.y), width: p(d.w), height: p(d.h), background: "#2a0e16" }}>
           {stage && <img src={stage} alt="" className="absolute inset-0 h-full w-full object-cover" />}
@@ -81,6 +87,7 @@ export default function GateOpening({ design, lang, gate, stage, guestName, onOp
             );
           })}
         </div>
+      </motion.div>
       </motion.div>
 
       {step === 0 && (

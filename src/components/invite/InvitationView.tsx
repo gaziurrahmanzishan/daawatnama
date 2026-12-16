@@ -149,7 +149,11 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
       {pattern && <div aria-hidden className="pointer-events-none absolute inset-0 z-0" style={{ background: pattern, opacity: design.dark ? 0.3 : 0.4 }} />}
 
       <main className="relative z-[1] mx-auto max-w-xl px-5 pb-16">
-        <Hero design={themed} look={look} d={d} lang={lang} opened={opened} preview={preview} single={single} firstEvent={firstEvent} monogram={monogram} />
+        {design.layers?.coupleStage ? (
+          // The gate opens straight onto this: the couple seated together on their stage.
+          <StageScene src={design.layers.coupleStage} radius={radius} font="var(--f-script)" names={coupleTitle} className="mt-6"
+            eyebrow={t(d.headline, lang)} sub={firstEvent ? formatDate(firstEvent.date, lang) : undefined} />
+        ) : <Hero design={themed} look={look} d={d} lang={lang} opened={opened} preview={preview} single={single} firstEvent={firstEvent} monogram={monogram} />}
 
         {/* WEDDING-CAR JOURNEY 1: right to left, past the milestone with the date */}
         {ride && (
@@ -226,12 +230,6 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <SectionTitle {...st} title={t(viewer?.group ? UI.forEvents : UI.events, lang)} label={bn ? "অনুষ্ঠান" : "The celebrations"} index={next()} />
           <Events events={events} lang={lang} design={themed} look={look} coupleTitle={coupleTitle} />
         </motion.section>
-
-        {/* THE COUPLE ON STAGE */}
-        {design.layers?.coupleStage && (
-          <StageScene src={design.layers.coupleStage} radius={radius} font="var(--f-script)" names={coupleTitle}
-            eyebrow={bn ? "বর-কনের আসর" : "The couple, together"} />
-        )}
 
         {/* DAY TIMELINE */}
         {d.sections.schedule && (d.schedule?.length ?? 0) > 0 && (

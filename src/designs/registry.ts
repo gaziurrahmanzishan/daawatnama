@@ -157,8 +157,8 @@ const BASE_DESIGNS: Design[] = [
       petalLoop: true,
       ride: {
         sky: "/art/shubhojatra/sky.webp", trees: "/art/shubhojatra/trees.webp", road: "/art/shubhojatra/road.webp",
-        car: "/art/shubhojatra/car.webp", carAspect: 1200 / 574, wheel: "/art/shubhojatra/wheel.webp",
-        wheels: [{ x: 0.127, y: 0.805, d: 0.175 }, { x: 0.8, y: 0.801, d: 0.175 }],
+        car: "/art/shubhojatra/car.webp", carAspect: 1200 / 574, tyre: 0.174,
+        wheels: [{ src: "/art/shubhojatra/wheel-front.webp", x: 152 / 1200, y: 462 / 574, d: 160 / 1200 }, { src: "/art/shubhojatra/wheel-rear.webp", x: 960 / 1200, y: 460 / 574, d: 160 / 1200 }],
         milestone: "/art/shubhojatra/milestone.webp",
         signs: ["/art/shubhojatra/sign0.webp", "/art/shubhojatra/sign1.webp", "/art/shubhojatra/sign2.webp"],
       },
