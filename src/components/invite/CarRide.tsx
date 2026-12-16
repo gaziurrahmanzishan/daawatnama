@@ -93,14 +93,14 @@ export default function CarRide({ ride, dir, stops, caption, font, ink, preview 
       {/* roadside stops, riding with the road */}
       <motion.div className="absolute inset-x-0 bottom-[15%] z-[1] flex items-end justify-around px-[2%]" style={{ x: roadX }}>
         {stops.map((st, i) => (
-          <motion.div key={i} className="relative" style={{ width: stops.length > 1 ? "clamp(96px, 27vw, 180px)" : "clamp(118px, 32vw, 210px)", aspectRatio: String(st.aspect) }}
+          <motion.div key={i} className="relative" style={{ width: stops.length > 1 ? "clamp(96px, 27vw, 180px)" : "clamp(118px, 32vw, 210px)", aspectRatio: String(st.aspect), containerType: "inline-size" }}
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: i * 0.15 }}>
             <img src={st.img} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" style={{ filter: "drop-shadow(0 10px 10px rgba(70,20,30,.3))" }} />
             <div className="absolute flex flex-col items-center justify-center text-center leading-tight"
               style={{ top: `${st.face.top * 100}%`, height: `${st.face.h * 100}%`, left: `${(st.face.left ?? 0.16) * 100}%`, width: `${(st.face.w ?? 0.68) * 100}%` }}>
-              {st.big && <span className="text-[clamp(30px,10vw,58px)] font-bold leading-none" style={{ fontFamily: "var(--f-heading)", color: "#8a1c3c", textShadow: "0 1px 0 rgba(255,255,255,.7)" }}>{st.big}</span>}
-              <span className={`font-bold ${st.big ? "mt-1 text-[clamp(12px,3.6vw,20px)]" : "text-[clamp(11px,3.4vw,19px)]"}`} style={{ fontFamily: "var(--f-heading)", color: "#5a1428" }}>{st.title}</span>
-              {st.sub && <span className="mt-0.5 text-[clamp(8px,2.4vw,12px)] font-semibold" style={{ color: "#7a4a3a" }}>{st.sub}</span>}
+              {st.big && <span className="text-[30cqw] font-bold leading-none" style={{ fontFamily: "var(--f-heading)", color: "#8a1c3c", textShadow: "0 1px 0 rgba(255,255,255,.7)" }}>{st.big}</span>}
+              <span className={`font-bold leading-tight [text-wrap:balance] ${st.big ? "mt-1 text-[10.5cqw]" : "text-[12.5cqw]"}`} style={{ fontFamily: "var(--f-heading)", color: "#5a1428" }}>{st.title}</span>
+              {st.sub && <span className="mt-0.5 text-[8cqw] font-semibold leading-tight" style={{ color: "#7a4a3a" }}>{st.sub}</span>}
             </div>
           </motion.div>
         ))}

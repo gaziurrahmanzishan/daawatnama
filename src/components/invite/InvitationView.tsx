@@ -243,7 +243,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
           <div className="mt-20">
             <CarRide ride={ride} dir="right" preview={preview} font="var(--f-heading)" ink={colors.accent}
               caption={bn ? "অনুষ্ঠানের পথে" : "On the way to the celebrations"}
-              stops={(ride.signs ?? []).length ? events.slice(0, 3).map((e, i) => ({ img: ride.signs![i % ride.signs!.length], aspect: 449 / 641, title: t(e.title, lang), sub: formatShortDate(e.date, lang), face: { top: 0.1, h: 0.3 } })) : []} />
+              stops={(ride.signs ?? []).length ? events.slice(0, 3).map((e, i) => ({ img: ride.signs![i % ride.signs!.length], aspect: 449 / 641, title: t(e.title, lang), sub: formatShortDate(e.date, lang), face: { top: 0.21, h: 0.23, left: 0.21, w: 0.58 } })) : []} />
           </div>
         )}
 
