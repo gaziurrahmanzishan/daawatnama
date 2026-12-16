@@ -36,7 +36,7 @@ export default function Opening(props: Props) {
     if (kind === "video") {
       const fallbackKind = design.defaultOpening === "video" ? "royal" : design.defaultOpening;
       if (!design.video) return render(fallbackKind);
-      return <VideoOpening design={design} lang={props.lang} src={design.video} poster={design.videoPoster} title={props.title} subtitle={props.subtitle} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} fallback={render(fallbackKind)} />;
+      return <VideoOpening design={design} lang={props.lang} src={design.video} poster={design.videoPoster} loopEnd={design.videoLoop} monogram={props.monogram} title={props.title} subtitle={props.subtitle} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} fallback={render(fallbackKind)} />;
     }
     if (kind === "royal") {
       return <RoyalOpening design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} monogram={props.monogram ?? ""} guestName={props.guestName} heroImage={props.heroImage} layers={props.layers} onOpen={props.onOpen} onDone={finish} />;

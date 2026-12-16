@@ -100,6 +100,7 @@ export default function Hero(p: Props) {
   const c = design.colors;
   const r = RADIUS[look.radius];
   const quote = d.quote && t(d.quote, lang);
+  const L = design.layers;
 
   if (look.hero === "arch") {
     return (
@@ -164,17 +165,29 @@ export default function Hero(p: Props) {
     return (
       <section className="relative mx-auto mt-10 px-1">
         <motion.div initial={{ rotate: -2.5, y: 30, opacity: 0 }} animate={opened ? { rotate: -1, y: 0, opacity: 1 } : {}} transition={{ duration: 1.2, ease }}
-          className="relative overflow-hidden px-7 pb-16 pt-8 text-center"
+          className={`relative overflow-hidden px-7 pt-8 text-center ${L?.seal ? "pb-24" : "pb-16"}`}
           style={{ background: c.surface, borderRadius: r, boxShadow: `0 1px 0 ${c.line}, 0 30px 60px -28px ${c.ink}66`, outline: `1px solid ${c.line}`, outlineOffset: "-10px" }}>
-          <div className="relative mx-auto h-40 overflow-hidden" style={{ borderRadius: r }}>
+          <div className={`relative mx-auto overflow-hidden ${L?.hero ? "aspect-[4/5]" : "h-40"}`} style={{ borderRadius: r }}>
             <Art d={d} design={design} opened={opened} className="absolute inset-0 h-full w-full object-cover" />
+            {L?.chandelier && <Chandelier off={L.chandelier.off} on={L.chandelier.on} play={opened} delay={preview ? 0.3 : 1.4} className="w-[30%] max-w-[150px]" />}
           </div>
           <div className="mt-7"><Eyebrow design={design} text={t(d.headline, lang)} /></div>
           <div className="mt-4"><Names {...p} size={0.9} /></div>
           {firstEvent && <div className="mt-7"><DateLine design={design} e={firstEvent} lang={lang} /></div>}
           {quote && <p className="mx-auto mt-6 max-w-xs text-sm italic" style={{ color: c.muted }}>{quote}</p>}
+          {L?.corner && [["left-2 bottom-2", "scaleY(-1)"], ["right-2 bottom-2", "scale(-1)"]].map(([pos, tf]) => (
+            <img key={pos} src={L.corner} alt="" aria-hidden className={`pointer-events-none absolute ${pos} w-20`} style={{ transform: tf }} />
+          ))}
+          {L?.seal ? (
+            <motion.span className="absolute bottom-2 left-1/2 flex h-20 w-20 items-center justify-center" style={{ x: "-50%", filter: "drop-shadow(0 6px 8px rgba(40,20,5,.3))" }}
+              initial={{ scale: 0, rotate: -90 }} animate={opened ? { scale: 1, rotate: 0 } : {}} transition={{ delay: 1.1, duration: 0.9, ease }}>
+              <img src={L.seal} alt="" aria-hidden className="absolute inset-0 h-full w-full" />
+              <span className="relative text-lg leading-none" style={{ fontFamily: design.fonts.script, color: c.ink }}>{p.monogram}</span>
+            </motion.span>
+          ) : (
           <span className="absolute bottom-4 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full text-sm"
             style={{ background: `radial-gradient(circle at 35% 30%, ${c.accent}, color-mix(in srgb, ${c.accent} 60%, #000))`, color: "#fff8ee", fontFamily: design.fonts.display, boxShadow: `0 6px 14px -4px ${c.ink}88` }}>{p.monogram}</span>
+          )}
         </motion.div>
       </section>
     );

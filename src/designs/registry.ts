@@ -66,6 +66,10 @@ export type Design = {
     icons?: Record<string, string>;
     /** Petal cutouts that drift down after the opening. */
     petals?: string[];
+    /** Cloth swatch for the light (ghost) fabric buttons. */
+    button?: string;
+    /** Round embroidered seal that carries the monogram on the video opening. */
+    seal?: string;
   };
   /**
    * How the invitation's pieces are "made" (see /mnt/project-files/daawatnama/enveloh-study-and-theme-system.txt).
@@ -77,6 +81,8 @@ export type Design = {
   /** Optional pre-rendered opening video (9:16 mp4) and its first frame. */
   video?: string;
   videoPoster?: string;
+  /** Seconds of the video that loop before the tap. 0 holds the first frame still. Default 2. */
+  videoLoop?: number;
   /** Path under /public to the AI-generated hero art (Gemini). */
   art: string;
   /** CSS filter to recolour borrowed art until the design gets its own image. */
@@ -107,8 +113,29 @@ const BASE_DESIGNS: Design[] = [
       script: "var(--f-pinyon)", display: "var(--f-fraunces)", body: "var(--f-cormorant)",
       bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
     },
-    defaultOpening: "royal",
+    defaultOpening: "video",
     art: "/art/nakshi.webp",
+    // Bamboo doors with kantha panels swing open onto the village courtyard.
+    video: "/art/nakshi/opening.mp4", videoPoster: "/art/nakshi/poster.webp", videoLoop: 0,
+    layers: {
+      cover: "/art/nakshi/doors.webp", coverAspect: 941 / 1672,
+      stage: "/art/nakshi/stage.webp", hero: "/art/nakshi/hero.webp",
+      curtain: "/art/nakshi/curtain.webp", card: "/art/nakshi/card.webp",
+      chandelier: { off: "/art/nakshi/lantern-off.webp", on: "/art/nakshi/lantern-on.webp" },
+      doves: { up: "/art/nakshi/bird-up.webp", down: "/art/nakshi/bird-down.webp" },
+      border: "/art/nakshi/border.webp", fabric: "/art/nakshi/fabric.webp", button: "/art/nakshi/button.webp",
+      closing: "/art/nakshi/closing.webp", venue: "/art/nakshi/venue.webp", drape: "/art/nakshi/doors-open.webp",
+      divider: "/art/nakshi/divider.webp", corner: "/art/nakshi/corner.webp", wreath: "/art/nakshi/wreath.webp",
+      medallion: "/art/nakshi/seal.webp", seal: "/art/nakshi/seal.webp",
+      outfits: { women: "/art/nakshi/outfit-women.webp", men: "/art/nakshi/outfit-men.webp" },
+      props: { rsvp: "/art/nakshi/basket.webp", wishes: "/art/nakshi/bundle.webp", contacts: "/art/nakshi/spool.webp" },
+      icons: {
+        rings: "/art/nakshi/icons/rings.webp", dinner: "/art/nakshi/icons/thali.webp", camera: "/art/nakshi/icons/camera.webp",
+        music: "/art/nakshi/icons/ektara.webp", palki: "/art/nakshi/icons/palki.webp", lantern: "/art/nakshi/icons/lamp.webp",
+        car: "/art/nakshi/icons/palki.webp", mosque: "/art/nakshi/icons/lamp.webp", star: "/art/nakshi/icons/lamp.webp",
+      },
+      petals: Array.from({ length: 12 }, (_, i) => `/art/nakshi/petals/petal${i}.webp`),
+    },
     skin: {
       heading: "running", button: "kantha", storyCards: true,
       // soft cotton: fine weave lines over cream
