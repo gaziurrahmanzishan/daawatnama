@@ -379,7 +379,7 @@ const BASE_DESIGNS: Design[] = [
         seal: { src: "/art/kagoj/seal.webp", x: 0.496, y: 0.487, w: 0.25 },
       },
       stage: "/art/kagoj/stage.webp", hero: "/art/kagoj/hero.webp",
-      curtain: "/art/kagoj/curtain.webp", card: "/art/kagoj/letter.webp", cardSlice: { slice: "320 60 345 60", width: "9rem 1.7rem 9.7rem 1.7rem" }, cardPad: "0 1rem 0.5rem",
+      curtain: "/art/kagoj/curtain.webp", card: "/art/kagoj/card.webp", cardSlice: { slice: "260 50 205 50", width: "7.3rem 1.4rem 5.8rem 1.4rem" }, cardPad: "0 1rem 0.5rem",
       chandelier: { off: "/art/kagoj/candle-off.webp", on: "/art/kagoj/candle-on.webp" },
       doves: { up: "/art/kagoj/fly-up.webp", down: "/art/kagoj/fly-down.webp" },
       border: "/art/kagoj/border.webp", fabric: "/art/kagoj/fabric.webp", button: "/art/kagoj/button.webp",
