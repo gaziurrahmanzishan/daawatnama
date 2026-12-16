@@ -5,7 +5,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { OPENINGS } from "@/designs/openings";
 import Icon from "@/components/site/Icon";
-import { DESIGNS, getDesign, TIER_PRICE } from "@/designs/registry";
+import { liveCatalog } from "@/lib/catalog";
 import { num, t } from "@/lib/i18n";
 import { siteLang } from "@/lib/site-lang";
 
@@ -39,8 +39,9 @@ const FAQ = [
 const FEATURED = ["jamdani", "noor", "nakshi", "genda"];
 
 export default async function Home() {
-  const lang = await siteLang();
+  const [lang, { visible: DESIGNS, all, tierPrice: TIER_PRICE }] = await Promise.all([siteLang(), liveCatalog()]);
   const bn = lang === "bn";
+  const featured = FEATURED.map((id) => all.find((d) => d.id === id && !d.hidden)).filter((d): d is NonNullable<typeof d> => !!d);
   const L = (x: { bn: string[]; en: string[] }) => (bn ? x.bn : x.en);
 
   return (
@@ -72,7 +73,7 @@ export default async function Home() {
               </div>
               <p className="t-small mt-5 flex items-center gap-2">
                 <Icon name="shield" className="h-4 w-4 text-leaf" />
-                {bn ? `বানানো ও প্রিভিউ সম্পূর্ণ ফ্রি। পছন্দ হলে তবেই পেমেন্ট, ৳${num(TIER_PRICE.classic, lang)} থেকে।` : `Free to build and preview. Pay only when you publish, from ৳${TIER_PRICE.classic}.`}
+                {bn ? `বানানো ও প্রিভিউ সম্পূর্ণ ফ্রি। পছন্দ হলে তবেই পেমেন্ট, ৳${num(TIER_PRICE.standard, lang)} থেকে।` : `Free to build and preview. Pay only when you publish, from ৳${TIER_PRICE.standard}.`}
               </p>
             </div>
             <div className="relative flex justify-center">
@@ -135,7 +136,7 @@ export default async function Home() {
               <Link href="/designs" className="btn btn-ghost px-5 py-2.5">{bn ? `সব ${num(DESIGNS.length, lang)}টি ডিজাইন` : `All ${DESIGNS.length} designs`} <Icon name="arrow" className="h-4 w-4" /></Link>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {FEATURED.map((id) => getDesign(id)).map((d) => <DesignCard key={d.id} design={d} lang={lang} />)}
+              {featured.map((d) => <DesignCard key={d.id} design={d} lang={lang} />)}
             </div>
           </div>
         </section>
@@ -182,7 +183,7 @@ export default async function Home() {
               <p className="t-eyebrow !text-turmeric">{bn ? "মূল্য" : "Pricing"}</p>
               <h2 className="t-h2 mt-3">{bn ? "একবারই পেমেন্ট। সাবস্ক্রিপশন নেই, লুকানো খরচও নেই।" : "Pay once. No subscription, no hidden fees."}</h2>
               <p className="mt-3 text-paper/75">
-                {bn ? `ক্লাসিক ৳${num(TIER_PRICE.classic, lang)} · স্ট্যান্ডার্ড ৳${num(TIER_PRICE.standard, lang)} · প্রিমিয়াম ৳${num(TIER_PRICE.premium, lang)}` : `Classic ৳${TIER_PRICE.classic} · Standard ৳${TIER_PRICE.standard} · Premium ৳${TIER_PRICE.premium}`}
+                {bn ? `স্ট্যান্ডার্ড ৳${num(TIER_PRICE.standard, lang)} · প্রিমিয়াম ৳${num(TIER_PRICE.premium, lang)} · ভিআইপি ৳${num(TIER_PRICE.vip, lang)}` : `Standard ৳${TIER_PRICE.standard} · Premium ৳${TIER_PRICE.premium} · VIP ৳${TIER_PRICE.vip}`}
               </p>
             </div>
             <Link href="/pricing" className="btn relative mt-6 shrink-0 bg-turmeric px-6 py-3 text-ink md:mt-0">{bn ? "প্যাকেজগুলো দেখুন" : "Compare packages"}</Link>

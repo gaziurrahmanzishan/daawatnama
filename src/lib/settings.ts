@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/server";
 
 /** A manual "Send Money" method shown on the payment page. Edited at /admin. */
@@ -11,7 +12,7 @@ export type PaymentMethod = {
   note?: string;
 };
 export type SupportSettings = { whatsapp?: string; message?: string; enabled?: boolean };
-export type PublicSettings = { payment_methods?: PaymentMethod[]; support?: SupportSettings };
+export type PublicSettings = { payment_methods?: PaymentMethod[]; support?: SupportSettings; catalog?: import("@/lib/catalog").CatalogSettings };
 
 export const PROVIDERS: Record<PaymentMethod["provider"], { name: string; color: string }> = {
   bkash: { name: "bKash", color: "#e2136e" },
@@ -21,14 +22,14 @@ export const PROVIDERS: Record<PaymentMethod["provider"], { name: string; color:
   bank: { name: "Bank", color: "#1f4e79" },
 };
 
-export async function getPublicSettings(): Promise<PublicSettings> {
+export const getPublicSettings = cache(async (): Promise<PublicSettings> => {
   try {
     const { data } = await createPublicClient().rpc("get_public_settings");
     return (data ?? {}) as PublicSettings;
   } catch {
     return {};
   }
-}
+});
 
 /** Manual methods to show; falls back to the old env number until the admin saves some. */
 export function activeMethods(s: PublicSettings): PaymentMethod[] {

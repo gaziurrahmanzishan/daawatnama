@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDesign } from "@/designs/registry";
+import { liveDesign } from "@/lib/catalog";
 import { executePayment } from "@/lib/bkash";
 import { adminEmails, sendEmail, siteUrl } from "@/lib/email/send";
 import { adminNewPaymentEmail, publishedEmail } from "@/lib/email/templates";
@@ -23,7 +23,7 @@ export async function GET(req: Request) {
     const res = await executePayment(paymentID);
     const sb = createServiceClient();
     const { data: row } = await sb.from("invitations").select("id,design,slug,owner_id,paid").eq("id", inv).single();
-    if (!row || !res.ok || res.invoice !== row.id || res.amount < getDesign(row.design).price) {
+    if (!row || !res.ok || res.invoice !== row.id || res.amount < (await liveDesign(row.design)).price) {
       return NextResponse.redirect(`${back}?pay=failed`);
     }
     if (!row.paid) {

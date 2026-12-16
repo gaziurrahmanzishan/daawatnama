@@ -1,12 +1,13 @@
 import type { BiText, Occasion } from "@/lib/types";
 import { EXTRA_DESIGNS } from "./catalog";
 
-export type Tier = "classic" | "standard" | "premium";
+export type Tier = "standard" | "premium" | "vip";
 
+/** Display order, most lavish first. Category and price of each design can be changed at /admin/designs. */
 export const TIERS: { id: Tier; name: BiText; blurb: BiText }[] = [
-  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, blurb: { bn: "রাজকীয় ৩ডি দৃশ্য আর জরির কারুকাজ, সবচেয়ে জমকালো", en: "Royal 3D scenes and gold zari detail, the most lavish" } },
-  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, blurb: { bn: "দেশি কারুকাজ আর ফুলের থিম, গল্প ও গ্যালারিসহ", en: "Bangladeshi craft and floral themes, with story and gallery" } },
-  { id: "classic", name: { bn: "ক্লাসিক", en: "Classic" }, blurb: { bn: "সহজ, সুন্দর আর সাশ্রয়ী", en: "Simple, lovely and affordable" } },
+  { id: "vip", name: { bn: "ভিআইপি", en: "VIP" }, blurb: { bn: "রাজকীয় ৩ডি দৃশ্য আর জরির কারুকাজ, সবচেয়ে জমকালো", en: "Royal 3D scenes and gold zari detail, the most lavish" } },
+  { id: "premium", name: { bn: "প্রিমিয়াম", en: "Premium" }, blurb: { bn: "দেশি কারুকাজ আর ফুলের থিম, গল্প ও গ্যালারিসহ", en: "Bangladeshi craft and floral themes, with story and gallery" } },
+  { id: "standard", name: { bn: "স্ট্যান্ডার্ড", en: "Standard" }, blurb: { bn: "সহজ, সুন্দর আর সাশ্রয়ী", en: "Simple, lovely and affordable" } },
 ];
 
 export type Design = {
@@ -109,11 +110,14 @@ export type Design = {
   artFilter?: string;
 };
 
-// Keep in sync with public.design_prices in Supabase (used by TrxID auto-match, migration 0006).
+/**
+ * Default price per category. The live prices are set at /admin/designs (stored in Supabase,
+ * site_settings key "catalog", and copied to public.design_prices for payment checks); see src/lib/catalog.ts.
+ */
 export const TIER_PRICE: Record<Tier, number> = {
-  classic: 690,
-  standard: 1290,
-  premium: 2190,
+  standard: 690,
+  premium: 1290,
+  vip: 2190,
 };
 
 const BASE_DESIGNS: Design[] = [
@@ -123,8 +127,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "শুভযাত্রা", en: "Shubhojatra" },
     tagline: { bn: "ফুলে সাজানো গাড়িতে বর-কনের শুভযাত্রা", en: "The couple's flower-decked ride to forever" },
     occasions: ["wedding", "engagement", "anniversary"],
-    tier: "premium",
-    price: TIER_PRICE.premium,
+    tier: "vip",
+    price: TIER_PRICE.vip,
     dark: false,
     colors: {
       bg: "#fbf3ec", surface: "#fffaf5", ink: "#4a1428", muted: "#8a5a66",
@@ -175,8 +179,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "নকশি", en: "Nakshi" },
     tagline: { bn: "কাঁথার সেলাইয়ে বোনা ভালোবাসা", en: "Love, stitched like a kantha" },
     occasions: ["wedding", "engagement", "anniversary"],
-    tier: "standard",
-    price: TIER_PRICE.standard,
+    tier: "premium",
+    price: TIER_PRICE.premium,
     dark: false,
     colors: {
       bg: "#f6efe2", surface: "#fffaf1", ink: "#1f2a5a", muted: "#5b6285",
@@ -220,8 +224,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "গাঁদা", en: "Genda" },
     tagline: { bn: "হলুদের রঙে গাঁদার উৎসব", en: "Marigold mornings for your holud" },
     occasions: ["holud", "birthday", "other"],
-    tier: "classic",
-    price: TIER_PRICE.classic,
+    tier: "standard",
+    price: TIER_PRICE.standard,
     dark: false,
     colors: {
       bg: "#fff4d6", surface: "#fffbec", ink: "#3b2a07", muted: "#7a5d22",
@@ -262,8 +266,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "জামদানি", en: "Jamdani" },
     tagline: { bn: "সোনালি জরির রাজকীয় আমন্ত্রণ", en: "A royal weave of gold" },
     occasions: ["wedding", "walima", "engagement"],
-    tier: "premium",
-    price: TIER_PRICE.premium,
+    tier: "vip",
+    price: TIER_PRICE.vip,
     dark: false,
     colors: {
       bg: "#fbf8f1", surface: "#fffdf8", ink: "#3b1a14", muted: "#86624c",
@@ -299,8 +303,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "শাপলা", en: "Shapla" },
     tagline: { bn: "জলের ওপর ফোটা শান্ত শাপলা", en: "Calm as a lily on still water" },
     occasions: ["walima", "engagement", "wedding", "aqiqah"],
-    tier: "standard",
-    price: TIER_PRICE.standard,
+    tier: "premium",
+    price: TIER_PRICE.premium,
     dark: false,
     colors: {
       bg: "#eef5f1", surface: "#f8fcfa", ink: "#123f3c", muted: "#4f7470",
@@ -340,8 +344,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "নূর", en: "Noor" },
     tagline: { bn: "চাঁদের আলোয় পবিত্র বন্ধন", en: "A sacred bond under moonlight" },
     occasions: ["wedding", "walima", "aqiqah"],
-    tier: "premium",
-    price: TIER_PRICE.premium,
+    tier: "vip",
+    price: TIER_PRICE.vip,
     dark: true,
     colors: {
       bg: "#0d1530", surface: "#141f42", ink: "#f4ecd8", muted: "#b9b3a0",
@@ -378,8 +382,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "রংধনু", en: "Rongdhonu" },
     tagline: { bn: "রিকশা আর্টের রঙিন আনন্দ", en: "Joyful colours of rickshaw art" },
     occasions: ["birthday", "anniversary", "holud", "other"],
-    tier: "classic",
-    price: TIER_PRICE.classic,
+    tier: "standard",
+    price: TIER_PRICE.standard,
     dark: false,
     colors: {
       bg: "#fff8ef", surface: "#ffffff", ink: "#2a1631", muted: "#6c5470",
@@ -421,8 +425,8 @@ const BASE_DESIGNS: Design[] = [
     name: { bn: "কাগজ", en: "Kagoj" },
     tagline: { bn: "সাদামাটা, তবু মনে রাখার মতো", en: "Quiet, simple, unforgettable" },
     occasions: ["wedding", "engagement", "walima", "birthday", "anniversary", "aqiqah", "holud", "other"],
-    tier: "classic",
-    price: TIER_PRICE.classic,
+    tier: "standard",
+    price: TIER_PRICE.standard,
     dark: false,
     colors: {
       bg: "#f5f3ee", surface: "#fdfcf9", ink: "#26262a", muted: "#6d6d73",
@@ -463,7 +467,8 @@ const BASE_DESIGNS: Design[] = [
   },
 ];
 
-export const DESIGNS: Design[] = [...BASE_DESIGNS, ...EXTRA_DESIGNS];
+/** Built-in defaults. Pages that show categories or prices should use liveDesigns() from src/lib/catalog.ts. */
+export const DESIGNS: Design[] = [...BASE_DESIGNS, ...EXTRA_DESIGNS].map((d) => ({ ...d, price: TIER_PRICE[d.tier] }));
 
 export function getDesign(id: string | null | undefined): Design {
   return DESIGNS.find((d) => d.id === id) ?? DESIGNS[0];

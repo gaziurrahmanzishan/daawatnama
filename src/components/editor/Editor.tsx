@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import InvitationView from "@/components/invite/InvitationView";
 import { OPENINGS } from "@/designs/openings";
-import { DESIGNS, OCCASIONS, TIERS, getDesign } from "@/designs/registry";
+import { DESIGNS, OCCASIONS, TIERS, getDesign, type Tier } from "@/designs/registry";
 import { num, t } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/browser";
 import type { BiText, EventItem, Invitation, InvitationData, Lang, Occasion } from "@/lib/types";
@@ -13,13 +13,15 @@ import VenueSearch from "./VenueSearch";
 import AiArt from "./AiArt";
 import ScheduleIcon, { ICON_LABEL, SCHEDULE_ICONS } from "@/components/invite/ScheduleIcon";
 
-type Props = { initial: Invitation; lang: Lang; welcome?: boolean };
+/** Live category, price and visibility per design id, from /admin/designs. */
+export type DesignPricing = Record<string, { tier: Tier; price: number; hidden: boolean }>;
+type Props = { initial: Invitation; lang: Lang; welcome?: boolean; pricing?: DesignPricing };
 
 const uid = () => Math.random().toString(36).slice(2, 9);
 const emptyBi: BiText = { bn: "", en: "" };
 const blank = (b?: BiText) => !b || (!b.bn?.trim() && !b.en?.trim());
 
-export default function Editor({ initial, lang, welcome }: Props) {
+export default function Editor({ initial, lang, welcome, pricing = {} }: Props) {
   const bn = lang === "bn";
   const L = (b: string, e: string) => (bn ? b : e);
   const [data, setData] = useState<InvitationData>(initial.data);
@@ -56,7 +58,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
   }, [data, design, slug]);
 
   const previewInv = useMemo<Invitation>(() => ({ ...initial, id: `demo-${initial.id}`, design, slug, data }), [initial, design, slug, data]);
-  const d = getDesign(design);
+  const d = { ...getDesign(design), ...pricing[design] };
   const single = data.occasion === "birthday" || data.occasion === "aqiqah";
   const sec = data.sections;
 
@@ -112,7 +114,7 @@ export default function Editor({ initial, lang, welcome }: Props) {
             </div>
             {pickDesign && (
               <div className="grid max-h-80 grid-cols-3 gap-2 overflow-y-auto pr-1">
-                {DESIGNS.map((x) => (
+                {DESIGNS.filter((x) => !pricing[x.id]?.hidden || x.id === design).map((x) => ({ ...x, ...pricing[x.id] })).map((x) => (
                   <button key={x.id} type="button" onClick={() => { setDesign(x.id); set("opening", x.defaultOpening); if (!data.heroImage || data.heroImage.startsWith("/art/")) set("heroImage", x.art); }}
                     className={`overflow-hidden rounded-xl border-2 text-left ${design === x.id ? "border-[#7a1f35]" : "border-transparent ring-1 ring-ink/10"}`}>
                     <img src={x.art} alt="" className="h-20 w-full object-cover" style={{ filter: x.artFilter }} />

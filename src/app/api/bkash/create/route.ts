@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDesign } from "@/designs/registry";
+import { liveDesign } from "@/lib/catalog";
 import { bkashConfigured, createPayment } from "@/lib/bkash";
 import { getUser } from "@/lib/supabase/server";
 
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   if (!row || row.paid) return NextResponse.redirect(back, 303);
   try {
     const { url: payUrl } = await createPayment({
-      amount: getDesign(row.design).price,
+      amount: (await liveDesign(row.design)).price,
       invoice: `${row.id}`,
       payer: row.slug,
       callbackURL: `${origin}/api/bkash/callback?inv=${row.id}`,
