@@ -80,7 +80,11 @@ export type Design = {
     sealInk?: string;
     /** Wedding-car journey scenes (see CarRide). */
     ride?: import("@/components/invite/CarRide").Ride;
-    /** Couple-on-stage scene shown after the events. */
+    /** Little objects above the bride's and the groom's names (bouquet, pagri...). */
+    couple?: { bride?: string; groom?: string };
+    /** Arched frame for the closing names (inside is a plain panel). inset = text box inside it, CSS padding in %. */
+    frame?: { src: string; aspect: number; inset: string; keepsake?: string };
+    /** Couple-on-stage scene used as the hero. */
     coupleStage?: string;
     /** Image-built wedding gate opening (see GateOpening); used instead of the royal box. */
     gate?: import("@/components/invite/GateOpening").GateLayers;
