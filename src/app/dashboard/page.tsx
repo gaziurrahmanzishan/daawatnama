@@ -6,6 +6,7 @@ import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
 import type { Invitation } from "@/lib/types";
 import DeleteDraft from "@/components/dashboard/DeleteDraft";
+import PushToggle from "@/components/dashboard/PushToggle";
 
 export const metadata = { title: "Dashboard" };
 
@@ -24,6 +25,7 @@ export default async function Dashboard() {
         </div>
         <Link href="/designs" className="btn btn-primary px-5 py-2.5 text-paper">+ {bn ? "নতুন দাওয়াত" : "New invitation"}</Link>
       </div>
+      {list.length > 0 && <div className="mt-6"><PushToggle bn={bn} /></div>}
       {list.length === 0 ? (
         <div className="mt-10 rounded-3xl border border-dashed border-ink/20 p-12 text-center">
           <h2 className="t-h3">{bn ? "এখনো কোনো দাওয়াত বানানো হয়নি" : "No invitations yet"}</h2>

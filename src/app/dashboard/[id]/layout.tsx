@@ -5,6 +5,7 @@ import { siteLang } from "@/lib/site-lang";
 import { getUser } from "@/lib/supabase/server";
 import type { Invitation } from "@/lib/types";
 import Tabs from "./Tabs";
+import PushToggle from "@/components/dashboard/PushToggle";
 
 export default async function InvitationLayout({ children, params }: LayoutProps<"/dashboard/[id]">) {
   const { id } = await params;
@@ -26,6 +27,7 @@ export default async function InvitationLayout({ children, params }: LayoutProps
             </span>
             {inv.status === "published" && <a href={`/${inv.slug}`} target="_blank" className="text-sm text-sindoor underline">/{inv.slug} ↗</a>}
           </div>
+          <div className="mt-4"><PushToggle bn={bn} /></div>
           <Tabs id={id} lang={lang} />
         </div>
       </div>
