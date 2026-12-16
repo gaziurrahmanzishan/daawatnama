@@ -8,7 +8,6 @@ import type { Invitation } from "@/lib/types";
 import DeleteDraft from "@/components/dashboard/DeleteDraft";
 import PushToggle from "@/components/dashboard/PushToggle";
 import ShareBox from "@/components/dashboard/ShareBox";
-import CopyLinkIcon from "@/components/dashboard/CopyLinkIcon";
 
 export const metadata = { title: "Dashboard" };
 
@@ -50,7 +49,6 @@ export default async function Dashboard() {
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-ink-soft">{t(d.name, lang)}{ev ? ` · ${formatShortDate(ev.date, lang)}` : ""}</span>
                     <span className="flex items-center gap-1.5">
-                      {inv.status === "published" && <CopyLinkIcon path={`/${inv.slug}`} bn={bn} />}
                       <span className={`rounded-full px-2.5 py-0.5 text-xs ${inv.status === "published" ? "bg-leaf/15 text-leaf" : "bg-turmeric/25"}`}>
                         {inv.status === "published" ? (bn ? "প্রকাশিত" : "Live") : bn ? "খসড়া" : "Draft"}
                       </span>
