@@ -158,16 +158,11 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
             )}
           </section>
         )}
-        <section className="card p-6">
-          <h3 className="font-semibold">{bn ? "শেয়ার করুন" : "Share"}</h3>
-          <code className="mt-2 block break-all rounded-lg bg-paper px-3 py-2 text-sm">{link}</code>
-          <div className="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href={`https://wa.me/?text=${encodeURIComponent(link)}`} target="_blank" className="rounded-full bg-[#25D366] px-4 py-2 text-white">WhatsApp</a>
-            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`} target="_blank" className="rounded-full bg-[#1877F2] px-4 py-2 text-white">Facebook</a>
-            <a href={`fb-messenger://share?link=${encodeURIComponent(link)}`} className="rounded-full bg-[#0084ff] px-4 py-2 text-white">Messenger</a>
-          </div>
-          <p className="mt-3 text-xs text-ink-soft">{bn ? "প্রত্যেক অতিথির নামে আলাদা লিংক পাঠাতে \"অতিথি ও লিংক\" ট্যাবে যান।" : "For personal links per guest, use the \"Guests & links\" tab."}</p>
-        </section>
+        {inv!.status !== "published" && (
+          <section className="card p-6 text-sm text-ink-soft">
+            {bn ? "পেমেন্ট হয়ে দাওয়াত প্রকাশ হলেই উপরে লিংক কপি আর শেয়ারের বাটন চলে আসবে।" : "Once your invitation is published, the copy and share buttons appear at the top."}
+          </section>
+        )}
       </div>
       <aside className="card p-6 text-center">
         <p className="font-semibold">{bn ? "QR কোড" : "QR code"}</p>
