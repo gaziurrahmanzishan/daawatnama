@@ -97,3 +97,36 @@ export function Doves({ up, down, play }: { up: string; down: string; play: bool
     </div>
   );
 }
+
+// Fixed pseudo-random spread so server and client render the same petals.
+const PETALS = Array.from({ length: 18 }, (_, i) => {
+  const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  return { x: r(1) * 100, drift: (r(2) - 0.5) * 30, size: 18 + r(3) * 22, delay: r(4) * 2.6, dur: 5.5 + r(5) * 3.5, spin: (r(6) - 0.5) * 720 };
+});
+
+/** Rose petals that drift down across the screen once, after the card opens. */
+export function PetalRain({ petals, play }: { petals: string[]; play: boolean }) {
+  if (!play || !petals.length) return null;
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+      {PETALS.map((p, i) => (
+        <motion.img key={i} src={petals[i % petals.length]} alt="" className="absolute top-0"
+          style={{ left: `${p.x}%`, width: p.size, filter: "drop-shadow(0 3px 3px rgba(80,10,10,.25))" }}
+          initial={{ y: "-12vh", x: 0, rotate: 0, opacity: 0 }}
+          animate={{ y: "112vh", x: [0, p.drift, -p.drift / 2, p.drift], rotate: p.spin, opacity: [0, 1, 1, 0.9] }}
+          transition={{ duration: p.dur, delay: p.delay, ease: "linear" }} />
+      ))}
+    </div>
+  );
+}
+
+/** A small pre-lit object (letter box, gift box...) that floats gently above a section. */
+export function Prop({ src, className = "w-36" }: { src: string; className?: string }) {
+  return (
+    <motion.div className={`mx-auto ${className}`} initial={{ opacity: 0, y: 24, scale: 0.9 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+      <motion.img src={src} alt="" aria-hidden loading="lazy" className="w-full" style={{ filter: "drop-shadow(0 18px 20px rgba(70,20,10,.28))" }}
+        animate={{ y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
+    </motion.div>
+  );
+}

@@ -84,11 +84,13 @@ function Names({ design, look, d, lang, single, size = 1, align = "center" }: Pi
 }
 
 function Art({ d, design, className, style, opened }: { d: InvitationData; design: Design; className: string; style?: React.CSSProperties; opened: boolean }) {
-  const src = d.heroImage || design.layers?.stage;
+  // The design's own hero layer wins over its default catalogue art; a couple's own photo wins over both.
+  const own = d.heroImage && d.heroImage !== design.art ? d.heroImage : undefined;
+  const src = own || design.layers?.hero || d.heroImage || design.layers?.stage;
   if (!src) return <div className={className} style={{ background: `linear-gradient(160deg, ${design.colors.accent}22, ${design.colors.accent2}33)`, ...style }} />;
   return (
     <motion.img src={src} alt="" className={className} onError={(e) => { e.currentTarget.style.display = "none"; }}
-      style={{ filter: d.heroImage === design.art ? design.artFilter : undefined, ...style }}
+      style={{ filter: src === design.art ? design.artFilter : undefined, ...style }}
       initial={{ scale: 1.12 }} animate={opened ? { scale: 1 } : {}} transition={{ duration: 3, ease: "easeOut" }} />
   );
 }

@@ -123,7 +123,7 @@ export default function RoyalOpening({ design, lang, title, subtitle, monogram, 
           );
         })}
         {/* valance across the top */}
-        {layers.valance ? <img src={layers.valance} alt="" className="absolute inset-x-0 top-0 w-full" /> : !(layers.cover && !layers.curtain) && (
+        {layers.valance ? <img src={layers.valance} alt="" className="absolute inset-x-0 top-0 w-full" /> : !layers.curtain && (
           <svg className="absolute inset-x-0 top-0 h-20 w-full" viewBox="0 0 400 80" preserveAspectRatio="none" style={{ filter: "drop-shadow(0 6px 8px rgba(0,0,0,.3))" }}>
             <defs>
               <linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={`color-mix(in srgb, ${c.surface} 80%, ${c.accent})`} /><stop offset="1" stopColor={`color-mix(in srgb, ${c.surface} 60%, ${c.accent})`} /></linearGradient>

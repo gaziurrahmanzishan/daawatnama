@@ -48,6 +48,24 @@ export type Design = {
     rope?: string; bead?: string;
     /** Tileable page cloth image. */
     fabric?: string;
+    /** Hero background (defaults to stage). */
+    hero?: string;
+    /** Background for the closing card with the couple's names. */
+    closing?: string;
+    /** Venue photo shown at the top of each event card. */
+    venue?: string;
+    /** Soft photo behind the countdown. */
+    drape?: string;
+    /** Image divider between sections, corner flourish, flower wreath round the date, medallion for the monogram. */
+    divider?: string; corner?: string; wreath?: string; medallion?: string;
+    /** Dress-code outfit cutouts. */
+    outfits?: { women?: string; men?: string };
+    /** Little 3D props that sit above sections. */
+    props?: { rsvp?: string; wishes?: string; contacts?: string };
+    /** Picture icons for the day's timeline, keyed by ScheduleIcon name. */
+    icons?: Record<string, string>;
+    /** Petal cutouts that drift down after the opening. */
+    petals?: string[];
   };
   /**
    * How the invitation's pieces are "made" (see /mnt/project-files/daawatnama/enveloh-study-and-theme-system.txt).
@@ -136,12 +154,21 @@ const BASE_DESIGNS: Design[] = [
     art: "/art/jamdani.webp",
     skin: { heading: "satin", button: "silk", storyCards: true },
     layers: {
-      cover: "/art/jamdani/cover.webp", coverAspect: 658 / 1186, locket: { x: 0.502, y: 0.702, w: 0.207 },
-      stage: "/art/jamdani/stage2.webp", card: "/art/jamdani/card.webp", curtain: "/art/jamdani/curtain.webp",
-      chandelier: { off: "/art/jamdani/chandelier-off.webp", on: "/art/jamdani/chandelier-on.webp" },
-      border: "/art/jamdani/border.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
-      doves: { up: "/art/jamdani/dove-up.webp", down: "/art/jamdani/dove-down.webp" },
-      fabric: "/art/jamdani/fabric-white.webp",
+      cover: "/art/jamdani/envelope.webp", coverAspect: 941 / 1672,
+      stage: "/art/jamdani/corridor.webp", hero: "/art/jamdani/hero-stage.webp",
+      card: "/art/jamdani/card-gold.webp", curtain: "/art/jamdani/curtain-white.webp",
+      border: "/art/jamdani/border-paisley.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
+      doves: { up: "/art/jamdani/dove2-up.webp", down: "/art/jamdani/dove2-down.webp" },
+      fabric: "/art/jamdani/fabric-motif.webp",
+      closing: "/art/jamdani/closing.webp", venue: "/art/jamdani/venue-gate.webp", drape: "/art/jamdani/drape.webp",
+      divider: "/art/jamdani/divider.webp", corner: "/art/jamdani/corner.webp", wreath: "/art/jamdani/wreath.webp", medallion: "/art/jamdani/medallion.webp",
+      outfits: { women: "/art/jamdani/outfit-women.webp", men: "/art/jamdani/outfit-men.webp" },
+      props: { rsvp: "/art/jamdani/letterbox.webp", wishes: "/art/jamdani/giftbox.webp", contacts: "/art/jamdani/paanbox.webp" },
+      icons: {
+        rings: "/art/jamdani/icons/rings.webp", dinner: "/art/jamdani/icons/plate.webp", camera: "/art/jamdani/icons/camera.webp",
+        music: "/art/jamdani/icons/shehnai.webp", car: "/art/jamdani/icons/car.webp", mosque: "/art/jamdani/icons/moon.webp", star: "/art/jamdani/icons/moon.webp",
+      },
+      petals: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `/art/jamdani/petals/petal${i}.webp`),
     },
   },
   {

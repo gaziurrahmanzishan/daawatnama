@@ -99,7 +99,13 @@ export default function Events({ events, lang, design, look, coupleTitle }: { ev
       <div className="mt-8 space-y-8">
         {sorted.map((e, i) => (
           <motion.article key={e.id} {...enter(i)} className="relative p-2" style={{ background: c.surface, borderRadius: r, boxShadow: `0 20px 44px -30px ${c.ink}77` }}>
-            <div className="relative px-6 py-9 text-center" style={{ border: `1px solid ${c.accent2}`, outline: `1px solid ${c.accent2}55`, outlineOffset: "4px", borderRadius: `calc(${r} - 6px)` }}>
+            <div className="relative px-6 py-9 text-center" style={{ border: `1px solid ${c.accent2}`, outline: `1px solid ${c.accent2}55`, outlineOffset: "4px", borderRadius: `calc(${r} - 6px)`, paddingTop: design.layers?.venue ? 0 : undefined }}>
+              {design.layers?.venue && (
+                <div className="relative -mx-6 mb-6 h-36 overflow-hidden" style={{ borderRadius: `calc(${r} - 7px) calc(${r} - 7px) 0 0` }}>
+                  <img src={design.layers.venue} alt="" aria-hidden className="h-full w-full object-cover" loading="lazy" />
+                  <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 45%, ${c.surface})` }} />
+                </div>
+              )}
               {[["-left-1.5 -top-1.5"], ["-right-1.5 -top-1.5"], ["-left-1.5 -bottom-1.5"], ["-right-1.5 -bottom-1.5"]].map(([pos]) => (
                 <span key={pos} className={`absolute ${pos} h-3 w-3 rotate-45`} style={{ background: c.accent2 }} />
               ))}
