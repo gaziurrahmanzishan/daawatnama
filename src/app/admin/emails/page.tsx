@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-guard";
 import { renderEmail } from "@/lib/email/layout";
 import {
@@ -29,9 +28,8 @@ export default async function EmailsPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8">
-      <Link href="/admin" className="text-sm text-ink-soft">← Admin</Link>
-      <h1 className="mt-2 text-3xl font-semibold">ইমেইল টেমপ্লেট</h1>
+    <main className="pb-10">
+      <h1 className="text-3xl font-bold">ইমেইল টেমপ্লেট</h1>
       <p className="mt-1 text-ink-soft">লগইন ইমেইলগুলো Supabase-এ বসাতে: <a className="text-sindoor underline" target="_blank" href="https://supabase.com/dashboard/project/aetepjfyeljfgtombhid/auth/templates">Supabase → Auth → Email Templates</a> খুলে প্রতিটির Subject আর HTML কপি করে বসান।</p>
       <h2 className="mt-8 text-xl font-semibold">লগইন ও অ্যাকাউন্ট (Supabase)</h2>
       <div className="mt-4 grid gap-6 lg:grid-cols-2">

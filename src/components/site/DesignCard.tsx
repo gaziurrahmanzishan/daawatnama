@@ -29,6 +29,11 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
         <span className="absolute right-5 top-5 rounded-full bg-black/55 px-3 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100">
           {bn ? "ডেমো দেখুন ↗" : "View demo ↗"}
         </span>
+        {design.regularPrice && (
+          <span className="absolute left-5 top-5 rounded-full bg-sindoor px-3 py-1 text-xs font-semibold text-paper shadow-md">
+            {bn ? `${num(Math.round((1 - design.price / design.regularPrice) * 100), lang)}% ছাড়` : `${Math.round((1 - design.price / design.regularPrice) * 100)}% off`}
+          </span>
+        )}
       </Link>
       <div className="mt-3 flex items-start justify-between gap-2 px-1">
         <div>
@@ -37,7 +42,12 @@ export default function DesignCard({ design, lang }: { design: Design; lang: Lan
           <p className="mt-1 text-xs text-ink-soft">{design.occasions.slice(0, 3).map((o) => t(OCCASIONS.find((x) => x.id === o)!.label, lang)).join(" · ")}</p>
         </div>
         <div className="text-right">
-          <p className="t-num text-lg text-sindoor">৳{num(design.price, lang)}</p>
+          {design.regularPrice ? (
+            <p className="leading-tight">
+              <s className="t-num block text-xs text-ink-soft">৳{num(design.regularPrice, lang)}</s>
+              <span className="t-num text-lg text-sindoor">৳{num(design.price, lang)}</span>
+            </p>
+          ) : <p className="t-num text-lg text-sindoor">৳{num(design.price, lang)}</p>}
           <Link href={`/start?design=${design.id}`} className="mt-1 inline-flex btn btn-primary px-3 py-1.5 text-xs">{bn ? "এটা দিয়ে বানান" : "Use this"}</Link>
         </div>
       </div>
