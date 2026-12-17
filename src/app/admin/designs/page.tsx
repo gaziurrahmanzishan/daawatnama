@@ -19,14 +19,15 @@ const toPrice = (v: FormDataEntryValue | null) => {
 async function saveCatalog(form: FormData) {
   "use server";
   const sb = await requireAdmin();
-  const { all } = await liveCatalog();
+  const { all, settings } = await liveCatalog();
   const bulk = String(form.get("bulk") || "");
   const picked = new Set(all.filter((d) => form.get(`sel_${d.id}`)).map((d) => d.id));
   const bulkPrice = toPrice(form.get("bulk_price"));
   const pct = Math.min(90, Math.max(0, Number(form.get("bulk_pct")) || 0));
 
   const bulkTier = String(form.get("bulk_tier") || "");
-  const value: CatalogSettings = { tierPrices: {}, designs: {} };
+  // Keep the home page's featured design (set at /admin/showcase).
+  const value: CatalogSettings = { tierPrices: {}, designs: {}, ...(settings.featured ? { featured: settings.featured } : {}) };
   for (const t of TIERS) {
     const tp = toPrice(form.get(`tier_${t.id}`));
     if (tp !== undefined) value.tierPrices![t.id] = tp;

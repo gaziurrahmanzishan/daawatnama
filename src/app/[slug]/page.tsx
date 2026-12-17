@@ -31,10 +31,12 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   };
 }
 
-export default async function Page({ params }: PageProps<"/[slug]">) {
-  const { slug } = await params;
+export default async function Page({ params, searchParams }: PageProps<"/[slug]">) {
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const inv = await load(slug);
   if (!inv) notFound();
+  // ?live=1 on a demo: the self-playing version shown inside the small phones on the home page.
+  if (slug.startsWith("demo-") && sp.live === "1") return <InvitationView invitation={withArt(inv)} showcase />;
   const view = <InvitationView invitation={withArt(inv)} />;
-  return slug.startsWith("demo-") ? <>{view}<DemoBar design={slug.slice(5)} /></> : view;
+  return slug.startsWith("demo-") && sp.embed !== "1" ? <>{view}<DemoBar design={slug.slice(5)} /></> : view;
 }

@@ -39,6 +39,7 @@ const SECTIONS: Item[] = [
 ];
 const PAGES: Item[] = [
   { href: "/admin/designs", label: "ডিজাইন ও দাম", icon: "designs" },
+  { href: "/admin/showcase", label: "হোমের লাইভ ডিজাইন", icon: "designs" },
   { href: "/admin/coupons", label: "কুপন কোড", icon: "coupon" },
   { href: "/admin/emails", label: "ইমেইল টেমপ্লেট", icon: "emails" },
 ];

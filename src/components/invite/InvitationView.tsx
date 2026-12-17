@@ -32,9 +32,11 @@ type Props = {
   /** Editor preview: skip the opening, no network calls, renders inside a frame. */
   preview?: boolean;
   previewLang?: Lang;
+  /** Home page showcase (?live=1 inside a small phone): opens by itself, glides to the end, then starts over. Silent. */
+  showcase?: boolean;
 };
 
-export default function InvitationView({ invitation, viewer, existingRsvps = [], preview, previewLang }: Props) {
+export default function InvitationView({ invitation, viewer, existingRsvps = [], preview, previewLang, showcase }: Props) {
   const design = getDesign(invitation.design);
   const d = invitation.data;
   const langMode = d.langMode ?? "both";
@@ -83,7 +85,22 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   const firstEvent = [...events].sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`))[0];
 
   // After the opening, the page glides down by itself whenever the guest pauses.
-  useAutoScroll(opened && !preview);
+  const [round, setRound] = useState(0);
+  useAutoScroll(opened && !preview, showcase ? {
+    idleMs: 1600, speed: 130, ignoreReducedMotion: true,
+    // At the end: pause, jump back to the top and play the opening again.
+    onEnd: () => window.setTimeout(() => { window.scrollTo(0, 0); setOpened(false); setRound((r) => r + 1); }, 2500),
+  } : undefined);
+
+  // Showcase: nobody taps, so "tap" the middle of the opening ourselves after a short look at the cover.
+  useEffect(() => {
+    if (!showcase || opened) return;
+    const id = window.setTimeout(() => {
+      const el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2) as HTMLElement | null;
+      el?.click();
+    }, 2400);
+    return () => clearTimeout(id);
+  }, [showcase, opened, round]);
 
   // Count the visit once the card is opened.
   useEffect(() => {
@@ -93,6 +110,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
   const onOpen = () => {
     setOpened(true);
+    if (showcase) return;
     if (d.music?.url && audio.current) {
       audio.current.play().then(() => setPlaying(true)).catch(() => {});
     }
@@ -115,6 +133,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     <div className="invite relative min-h-full overflow-x-hidden" style={style} lang={lang}>
       {!preview && (
         <Opening
+          key={round}
           design={themed}
           lang={lang}
           opening={d.opening}

@@ -10,6 +10,8 @@ import { getPublicSettings } from "@/lib/settings";
 export type CatalogSettings = {
   tierPrices?: Partial<Record<Tier, number>>;
   designs?: Record<string, { tier?: Tier; price?: number | null; offer?: number | null; hidden?: boolean; deleted?: boolean }>;
+  /** The design that plays live in the home page's "Experience our product" section. Chosen at /admin/showcase. */
+  featured?: string;
 };
 
 export type LiveDesign = Design & {
@@ -61,10 +63,12 @@ export function applyCatalog(c?: CatalogSettings): LiveDesign[] {
 /** Read once per request. Falls back to the built-in defaults if the settings can't be read. */
 export const liveCatalog = cache(async () => {
   const settings = await getPublicSettings();
-  const all = applyCatalog(settings.catalog);
+  const c = settings.catalog;
+  const all = applyCatalog(c);
   const visible = all.filter((d) => !d.hidden);
   const prices = (visible.length ? visible : all).map((d) => d.price);
-  return { all, visible, tierPrice: tierPrices(settings.catalog), minPrice: Math.min(...prices), maxPrice: Math.max(...prices) };
+  const featured = visible.find((d) => d.id === c?.featured) ?? visible.find((d) => d.id === "jamdani") ?? visible[0];
+  return { all, visible, tierPrice: tierPrices(c), minPrice: Math.min(...prices), maxPrice: Math.max(...prices), featured, settings: c ?? {} };
 });
 
 export async function liveDesigns() {
