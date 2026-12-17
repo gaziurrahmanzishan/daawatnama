@@ -3,11 +3,13 @@ import { BigPreviewButton, BigPreviewProvider } from "@/components/site/BigPrevi
 import CustomSection from "@/components/site/CustomSection";
 import LiveDesignCard from "@/components/site/LiveDesignCard";
 import LivePhone from "@/components/site/LivePhone";
-import PhoneFrame from "@/components/site/PhoneFrame";
+import HeroSlider, { type PhoneLook } from "@/components/site/HeroSlider";
+import { HERO_SLIDES } from "@/components/site/heroSlides";
+import { artExists } from "@/lib/art";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { OPENINGS } from "@/designs/openings";
-import { TIERS } from "@/designs/registry";
+import { getDesign, TIERS } from "@/designs/registry";
 import Icon from "@/components/site/Icon";
 import { liveCatalog } from "@/lib/catalog";
 import { num, t } from "@/lib/i18n";
@@ -43,6 +45,14 @@ const FAQ = [
 export default async function Home() {
   const [lang, { visible: DESIGNS, tierPrice: TIER_PRICE, featured }] = await Promise.all([siteLang(), liveCatalog()]);
   const bn = lang === "bn";
+  // Phone screens for the hero: each theme's own opening picture.
+  const looks: Record<string, PhoneLook> = {};
+  for (const id of new Set(HERO_SLIDES.flatMap((sl) => sl.phones?.map((p) => p.design) ?? []))) {
+    const d = getDesign(id);
+    const screen = d.layers?.cover ?? d.layers?.hero ?? d.thumb ?? d.art;
+    if (screen) looks[id] = { screen, accent: d.colors.accent, font: bn ? d.fonts.bnDisplay : d.fonts.script, bg: d.colors.bg };
+  }
+  const featuredItem = featured ? { id: featured.id, name: t(featured.name, lang), price: `৳${num(featured.price, lang)}` } : undefined;
   const L = (x: { bn: string[]; en: string[] }) => (bn ? x.bn : x.en);
 
   return (
@@ -50,46 +60,10 @@ export default async function Home() {
       <SiteHeader lang={lang} />
       <BigPreviewProvider bn={bn}>
       <main>
-        {/* HERO */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-turmeric/25 blur-3xl" />
-          <div className="pointer-events-none absolute -right-20 top-40 h-80 w-80 rounded-full bg-sindoor/15 blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:grid-cols-[1.05fr_1fr] md:pb-24 md:pt-20">
-            <div>
-              <p className="t-eyebrow">{bn ? "বিয়ে · গায়ে হলুদ · ওয়ালিমা · জন্মদিন · আকিকা" : "Weddings · Holud · Walima · Birthdays · Aqiqah"}</p>
-              <h1 className="t-display mt-5">
-                {bn ? <>দাওয়াত হোক<br /><span className="text-sindoor">মনে রাখার মতো</span></> : <>Invitations worth <span className="text-sindoor">remembering</span></>}
-              </h1>
-              <p className="t-lead mt-6 max-w-xl">
-                {bn
-                  ? "ফিতা খুলে ধীরে ধীরে মেলে ধরা এক অ্যানিমেটেড দাওয়াতপত্র, যা প্রত্যেক অতিথির কাছে যায় তাঁর নিজের নামে। কে আসছেন, কতজন আসছেন, সব দেখবেন এক জায়গায়।"
-                  : "An animated invitation that unties its ribbon and unfolds for each guest, in their own name. See who is coming, and with how many, all in one place."}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/#designs" className="btn btn-primary px-7 py-3.5 text-base">
-                  {bn ? "দাওয়াত বানানো শুরু করুন" : "Start your invitation"} <Icon name="arrow" className="h-4 w-4" />
-                </Link>
-                <Link href="/demo-jamdani" target="_blank" className="btn btn-ghost px-6 py-3.5 text-base">
-                  {bn ? "একটি নমুনা খুলে দেখুন" : "Open a sample"}
-                </Link>
-              </div>
-              <p className="t-small mt-5 flex items-center gap-2">
-                <Icon name="shield" className="h-4 w-4 text-leaf" />
-                {bn ? `বানানো ও প্রিভিউ সম্পূর্ণ ফ্রি। পছন্দ হলে তবেই পেমেন্ট, ৳${num(TIER_PRICE.standard, lang)} থেকে।` : `Free to build and preview. Pay only when you publish, from ৳${TIER_PRICE.standard}.`}
-              </p>
-            </div>
-            <div className="relative flex justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hero-landing.webp" alt="" aria-hidden width={720} height={960} fetchPriority="high"
-                className="absolute -left-2 top-6 hidden w-64 rotate-[-9deg] rounded-3xl object-cover shadow-2xl ring-8 ring-white md:block lg:-left-6 lg:w-72" />
-              <PhoneFrame src="/demo-jamdani" className="rotate-[-3deg]" />
-              <div className="absolute -bottom-4 right-4 hidden w-56 rotate-3 rounded-2xl bg-white p-4 shadow-xl md:block">
-                <p className="t-small">{bn ? "আজকের উত্তর" : "Replies today"}</p>
-                <p className="t-num text-2xl text-leaf">+{num(18, lang)} {bn ? "জন আসছেন" : "attending"}</p>
-                <div className="mt-2 h-2 rounded-full bg-paper-2"><div className="h-2 w-3/4 rounded-full bg-leaf" /></div>
-              </div>
-            </div>
-          </div>
+        {/* HERO: ten slides, a tab row underneath */}
+        <section className="relative">
+          <HeroSlider bn={bn} looks={looks} featured={featuredItem}
+            slides={HERO_SLIDES.map((sl) => ({ ...sl, hasPhoto: !!sl.photo && artExists(sl.photo) }))} />
           {/* proof strip */}
           <div className="relative border-y border-ink/10 bg-white/50">
             <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-5 px-5 py-6 md:grid-cols-4">
