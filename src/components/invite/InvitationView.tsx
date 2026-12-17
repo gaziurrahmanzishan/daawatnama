@@ -87,7 +87,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
   // After the opening, the page glides down by itself whenever the guest pauses.
   const [round, setRound] = useState(0);
   useAutoScroll(opened && !preview, showcase ? {
-    idleMs: 1600, speed: 130, ignoreReducedMotion: true,
+    idleMs: 2200, speed: 55, ignoreReducedMotion: true,
     // At the end: pause, jump back to the top and play the opening again.
     onEnd: () => window.setTimeout(() => { window.scrollTo(0, 0); setOpened(false); setRound((r) => r + 1); }, 2500),
   } : undefined);
@@ -98,7 +98,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
     const id = window.setTimeout(() => {
       const el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2) as HTMLElement | null;
       el?.click();
-    }, 2400);
+    }, 3000);
     return () => clearTimeout(id);
   }, [showcase, opened, round]);
 
@@ -131,6 +131,7 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
   return (
     <div className="invite relative min-h-full overflow-x-hidden" style={style} lang={lang}>
+      {showcase && <style>{"html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}"}</style>}
       {!preview && (
         <Opening
           key={round}

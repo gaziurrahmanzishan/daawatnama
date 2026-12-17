@@ -6,6 +6,15 @@ import { useEffect, useRef, useState } from "react";
 const SCREEN_W = 390;
 const SCREEN_H = 844;
 
+/** Phones that come into view start one after another, never all at once. */
+const GAP_MS = 1800;
+let nextSlot = 0;
+function takeSlot() {
+  const now = Date.now();
+  nextSlot = Math.max(now + 400, nextSlot + GAP_MS);
+  return nextSlot - now;
+}
+
 /**
  * A phone that plays a design by itself (/demo-<id>?live=1): it opens, glides down and starts again.
  * The page inside is only loaded while the phone is on screen, so a page full of them stays light.
@@ -23,19 +32,22 @@ export default function LivePhone({ design, poster, posterFilter, bg, size = "sm
   const [scale, setScale] = useState(0);
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
+  const [run, setRun] = useState(0); // bump to play it again from the start
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
     const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / SCREEN_W));
     ro.observe(el);
-    // Load a little before it scrolls in; drop it again once well out of sight.
+    // Start once it is really on screen (waiting its turn behind the others); stop when it leaves.
+    let timer = 0;
     const io = new IntersectionObserver(([e]) => {
-      setNear(e.isIntersecting);
-      if (!e.isIntersecting) setReady(false);
-    }, { rootMargin: "250px 0px" });
+      clearTimeout(timer);
+      if (e.isIntersecting) timer = window.setTimeout(() => setNear(true), takeSlot());
+      else { setNear(false); setReady(false); }
+    }, { threshold: 0.45 });
     io.observe(el);
-    return () => { ro.disconnect(); io.disconnect(); };
+    return () => { ro.disconnect(); io.disconnect(); clearTimeout(timer); };
   }, []);
 
   const lg = size === "lg";
@@ -44,7 +56,7 @@ export default function LivePhone({ design, poster, posterFilter, bg, size = "sm
       {/* side buttons */}
       <span className={`absolute -left-[3px] top-[18%] h-[8%] w-[3px] rounded-l bg-[#2a2622]`} />
       <span className={`absolute -right-[3px] top-[24%] h-[12%] w-[3px] rounded-r bg-[#2a2622]`} />
-      <div ref={box} className={`relative h-full w-full overflow-hidden ${lg ? "rounded-[36px]" : "rounded-[20px]"}`} style={{ background: bg ?? "#f4ede2" }}>
+      <div ref={box} onMouseEnter={() => { if (near) { setReady(false); setRun((r) => r + 1); } }} className={`relative h-full w-full overflow-hidden ${lg ? "rounded-[36px]" : "rounded-[20px]"}`} style={{ background: bg ?? "#f4ede2" }}>
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={poster} alt="" aria-hidden loading="lazy" style={{ filter: posterFilter }}
@@ -52,6 +64,7 @@ export default function LivePhone({ design, poster, posterFilter, bg, size = "sm
         )}
         {near && scale > 0 && (
           <iframe
+            key={run}
             src={`/demo-${design}?live=1`}
             title={label ?? "Live invitation"}
             tabIndex={-1}

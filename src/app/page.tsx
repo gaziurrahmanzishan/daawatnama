@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BigPreviewButton, BigPreviewProvider } from "@/components/site/BigPreview";
 import CustomSection from "@/components/site/CustomSection";
 import LiveDesignCard from "@/components/site/LiveDesignCard";
+import TierCarousel from "@/components/site/TierCarousel";
 import LivePhone from "@/components/site/LivePhone";
 import HeroSlider, { type PhoneLook } from "@/components/site/HeroSlider";
 import { HERO_SLIDES } from "@/components/site/heroSlides";
@@ -130,7 +131,7 @@ export default async function Home() {
             <div className="section-head t-center">
               <p className="t-eyebrow centered">{bn ? `${num(DESIGNS.length, lang)}টি ডিজাইন` : `${DESIGNS.length} designs`}</p>
               <h2 className="t-h2">{bn ? "দেশের সুতোয় বোনা ডিজাইন" : "Designs woven from home"}</h2>
-              <p className="t-lead">{bn ? "প্রতিটা ফোনে ডিজাইনটা নিজে নিজে চলছে, ঠিক যেভাবে অতিথিরা দেখবেন। যেকোনোটায় চাপ দিলে বড় করে দেখতে পাবেন।" : "Every phone is playing its design live, exactly as guests will see it. Tap any one to see it bigger."}</p>
+              <p className="t-lead">{bn ? "প্রতিটা ফোনে ডিজাইনটা নিজে নিজে খোলে, ঠিক যেভাবে অতিথিরা দেখবেন। পাশে সরিয়ে আরও দেখুন, যেকোনোটায় চাপ দিলে বড় করে দেখতে পাবেন।" : "Every phone is playing its design live, exactly as guests will see it. Tap any one to see it bigger."}</p>
             </div>
             <nav className="sticky top-[4.6rem] z-20 mx-auto mt-8 flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-full bg-white/90 p-1.5 shadow-sm ring-1 ring-ink/10 backdrop-blur no-scrollbar">
               {TIERS.map((tr) => DESIGNS.some((d) => d.tier === tr.id) && (
@@ -155,9 +156,9 @@ export default async function Home() {
                       <span className="block text-xs text-ink-soft">{bn ? `${num(items.length, lang)}টি ডিজাইন · একবারই পেমেন্ট` : `${items.length} designs · pay once`}</span>
                     </p>
                   </div>
-                  <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+                  <TierCarousel bn={bn}>
                     {items.map((d) => <LiveDesignCard key={d.id} design={d} lang={lang} />)}
-                  </div>
+                  </TierCarousel>
                 </div>
               );
             })}
