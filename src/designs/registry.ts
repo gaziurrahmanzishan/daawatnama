@@ -108,6 +108,8 @@ export type Design = {
   art: string;
   /** CSS filter to recolour borrowed art until the design gets its own image. */
   artFilter?: string;
+  /** Picture for the design's card in listings, when `art` (the hero/background) doesn't show the theme well. */
+  thumb?: string;
 };
 
 /**
@@ -141,6 +143,7 @@ const BASE_DESIGNS: Design[] = [
     // The flower gate swings open onto the couple on their stage; petals keep falling.
     defaultOpening: "royal",
     art: "/art/shubhojatra/sky.webp",
+    thumb: "/art/shubhojatra/card-thumb.webp",
     skin: { button: "silk" },
     layers: {
       cover: "/art/shubhojatra/cover.webp", coverAspect: 1024 / 1536,
