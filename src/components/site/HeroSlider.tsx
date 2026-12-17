@@ -9,7 +9,7 @@ import { num } from "@/lib/i18n";
 export type PhoneLook = { screen: string; accent: string; font: string; bg: string };
 type Slide = HeroSlideDef & { hasPhoto: boolean };
 
-const DURATION = 7000;
+const DURATION = 6000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function HeroSlider({ bn, slides, looks, featured }: {
