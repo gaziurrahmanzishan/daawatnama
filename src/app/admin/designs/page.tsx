@@ -20,8 +20,9 @@ const toPrice = (v: FormDataEntryValue | null) => {
 async function saveCatalog(form: FormData) {
   "use server";
   const sb = await requireAdmin();
-  const { all } = await liveCatalog();
-  const value: CatalogSettings = { tierPrices: {}, designs: {} };
+  const { all, settings } = await liveCatalog();
+  // Keep the home page's featured design (set at /admin/showcase).
+  const value: CatalogSettings = { tierPrices: {}, designs: {}, ...(settings.featured ? { featured: settings.featured } : {}) };
   for (const t of TIERS) {
     const p = toPrice(form.get(`tier_${t.id}`));
     if (p !== undefined) value.tierPrices![t.id] = p;
@@ -49,6 +50,7 @@ export default async function AdminDesigns({ searchParams }: PageProps<"/admin/d
       <div className="flex items-center justify-between">
         <Link href="/dashboard"><Logo /></Link>
         <div className="flex items-center gap-3 text-sm">
+          <Link href="/admin/showcase" className="text-ink-soft hover:text-sindoor">হোমের লাইভ ডিজাইন</Link>
           <Link href="/admin" className="text-ink-soft hover:text-sindoor">← অ্যাডমিন</Link>
           <span className="rounded-full bg-turmeric/30 px-3 py-1">Admin</span>
         </div>

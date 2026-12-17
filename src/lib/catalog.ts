@@ -6,6 +6,8 @@ import { getPublicSettings } from "@/lib/settings";
 export type CatalogSettings = {
   tierPrices?: Partial<Record<Tier, number>>;
   designs?: Record<string, { tier?: Tier; price?: number | null; hidden?: boolean }>;
+  /** The design that plays live in the home page's "Experience our product" section. Chosen at /admin/showcase. */
+  featured?: string;
 };
 
 export type LiveDesign = Design & { hidden: boolean; customPrice: boolean };
@@ -35,7 +37,9 @@ export const liveCatalog = cache(async () => {
   const settings = await getPublicSettings();
   const c = settings.catalog;
   const all = applyCatalog(c);
-  return { all, visible: all.filter((d) => !d.hidden), tierPrice: tierPrices(c) };
+  const visible = all.filter((d) => !d.hidden);
+  const featured = visible.find((d) => d.id === c?.featured) ?? visible.find((d) => d.id === "jamdani") ?? visible[0];
+  return { all, visible, tierPrice: tierPrices(c), featured, settings: c ?? {} };
 });
 
 export async function liveDesigns() {

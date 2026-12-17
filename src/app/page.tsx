@@ -1,9 +1,13 @@
 import Link from "next/link";
-import DesignCard from "@/components/site/DesignCard";
+import { BigPreviewButton, BigPreviewProvider } from "@/components/site/BigPreview";
+import CustomSection from "@/components/site/CustomSection";
+import LiveDesignCard from "@/components/site/LiveDesignCard";
+import LivePhone from "@/components/site/LivePhone";
 import PhoneFrame from "@/components/site/PhoneFrame";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { OPENINGS } from "@/designs/openings";
+import { TIERS } from "@/designs/registry";
 import Icon from "@/components/site/Icon";
 import { liveCatalog } from "@/lib/catalog";
 import { num, t } from "@/lib/i18n";
@@ -36,17 +40,15 @@ const FAQ = [
   { bn: ["দাওয়াত কতদিন অনলাইনে থাকবে?", "শেষ অনুষ্ঠানের পরেও অন্তত এক বছর। স্মৃতি হিসেবে রেখে দিতে পারবেন।"], en: ["How long does it stay online?", "At least a year after your last event, so you can keep it as a keepsake."] },
 ];
 
-const FEATURED = ["shubhojatra", "jamdani", "noor", "nakshi"];
-
 export default async function Home() {
-  const [lang, { visible: DESIGNS, all, tierPrice: TIER_PRICE }] = await Promise.all([siteLang(), liveCatalog()]);
+  const [lang, { visible: DESIGNS, tierPrice: TIER_PRICE, featured }] = await Promise.all([siteLang(), liveCatalog()]);
   const bn = lang === "bn";
-  const featured = FEATURED.map((id) => all.find((d) => d.id === id && !d.hidden)).filter((d): d is NonNullable<typeof d> => !!d);
   const L = (x: { bn: string[]; en: string[] }) => (bn ? x.bn : x.en);
 
   return (
     <>
       <SiteHeader lang={lang} />
+      <BigPreviewProvider bn={bn}>
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden">
@@ -64,7 +66,7 @@ export default async function Home() {
                   : "An animated invitation that unties its ribbon and unfolds for each guest, in their own name. See who is coming, and with how many, all in one place."}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/designs" className="btn btn-primary px-7 py-3.5 text-base">
+                <Link href="/#designs" className="btn btn-primary px-7 py-3.5 text-base">
                   {bn ? "দাওয়াত বানানো শুরু করুন" : "Start your invitation"} <Icon name="arrow" className="h-4 w-4" />
                 </Link>
                 <Link href="/demo-jamdani" target="_blank" className="btn btn-ghost px-6 py-3.5 text-base">
@@ -106,6 +108,30 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* EXPERIENCE: one design, chosen at /admin/showcase, playing live */}
+        {featured && (
+          <section className="relative overflow-hidden py-20 md:py-24" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${featured.colors.surface} 0%, ${featured.colors.bg} 55%, ${featured.colors.bg} 100%)`, color: featured.colors.ink }}>
+            {featured.layers?.fabric && <div className="pointer-events-none absolute inset-0 opacity-40" style={{ background: `url(${featured.layers.fabric}) 0 0 / 360px auto repeat` }} />}
+            <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto_1fr]">
+              <div className="text-center md:text-right">
+                <p className={`text-sm font-bold uppercase opacity-70 ${bn ? "" : "tracking-[0.25em]"}`}>{bn ? "নিজের চোখে দেখুন" : "Experience our product"}</p>
+                <h2 className="t-display mt-4" style={{ color: featured.colors.accent }}>{t(featured.name, lang)}</h2>
+                <p className="mt-3 text-lg opacity-80">{t(featured.tagline, lang)}</p>
+              </div>
+              <div className="mx-auto w-[270px] sm:w-[300px]">
+                <LivePhone design={featured.id} size="lg" poster={featured.thumb ?? featured.art} posterFilter={featured.thumb ? undefined : featured.artFilter} bg={featured.colors.bg} label={t(featured.name, lang)} />
+              </div>
+              <div className="flex flex-col items-center gap-3 md:items-start">
+                <p className="max-w-xs text-center opacity-80 md:text-left">{bn ? "অতিথিরা ঠিক এভাবেই দেখবেন: খুলে যায়, ধীরে ধীরে নামে, প্রতিটা অংশ জীবন্ত।" : "Exactly what your guests see: it opens, glides down, every part alive."}</p>
+                <BigPreviewButton item={{ id: featured.id, name: t(featured.name, lang), price: `৳${num(featured.price, lang)}` }} className="btn btn-primary px-6 py-3.5 text-base">
+                  {bn ? "বড় করে দেখুন" : "See it bigger"} <span aria-hidden>⤢</span>
+                </BigPreviewButton>
+                <Link href={`/start?design=${featured.id}`} className="text-sm font-semibold underline underline-offset-4 opacity-80 hover:opacity-100">{bn ? `এই ডিজাইনে বানান · ৳${num(featured.price, lang)}` : `Use this design · ৳${featured.price}`}</Link>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* HOW */}
         <section className="mx-auto max-w-6xl px-5 py-20">
           <div className="section-head t-center">
@@ -124,22 +150,47 @@ export default async function Home() {
           </ol>
         </section>
 
-        {/* DESIGNS */}
-        <section className="bg-paper-2 py-20">
+        {/* DESIGNS: every design, by package, each one playing live */}
+        <section id="designs" className="scroll-mt-16 bg-paper-2 py-20">
           <div className="mx-auto max-w-6xl px-5">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="section-head">
-                <p className="t-eyebrow">{bn ? "ডিজাইন" : "Designs"}</p>
-                <h2 className="t-h2">{bn ? "দেশের সুতোয় বোনা ডিজাইন" : "Designs woven from home"}</h2>
-                <p className="t-lead">{bn ? "জামদানির জরি, নকশি কাঁথার ফোঁড়, গাঁদার মালা, শাপলার পুকুর — প্রতিটি নকশা আলাদা করে ভাবা, শুধু রং বদলানো নয়।" : "Jamdani zari, kantha stitches, marigold garlands, shapla ponds: each design is its own idea, never just a recolour."}</p>
-              </div>
-              <Link href="/designs" className="btn btn-ghost px-5 py-2.5">{bn ? `সব ${num(DESIGNS.length, lang)}টি ডিজাইন` : `All ${DESIGNS.length} designs`} <Icon name="arrow" className="h-4 w-4" /></Link>
+            <div className="section-head t-center">
+              <p className="t-eyebrow centered">{bn ? `${num(DESIGNS.length, lang)}টি ডিজাইন` : `${DESIGNS.length} designs`}</p>
+              <h2 className="t-h2">{bn ? "দেশের সুতোয় বোনা ডিজাইন" : "Designs woven from home"}</h2>
+              <p className="t-lead">{bn ? "প্রতিটা ফোনে ডিজাইনটা নিজে নিজে চলছে, ঠিক যেভাবে অতিথিরা দেখবেন। যেকোনোটায় চাপ দিলে বড় করে দেখতে পাবেন।" : "Every phone is playing its design live, exactly as guests will see it. Tap any one to see it bigger."}</p>
             </div>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {featured.map((d) => <DesignCard key={d.id} design={d} lang={lang} />)}
-            </div>
+            <nav className="sticky top-[4.6rem] z-20 mx-auto mt-8 flex w-fit max-w-full gap-1.5 overflow-x-auto rounded-full bg-white/90 p-1.5 shadow-sm ring-1 ring-ink/10 backdrop-blur no-scrollbar">
+              {TIERS.map((tr) => DESIGNS.some((d) => d.tier === tr.id) && (
+                <a key={tr.id} href={`#tier-${tr.id}`} className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold hover:bg-ink hover:text-paper">
+                  {t(tr.name, lang)} <span className="font-normal opacity-60">৳{num(TIER_PRICE[tr.id], lang)}</span>
+                </a>
+              ))}
+              <a href="#custom" className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-sindoor hover:bg-sindoor hover:text-paper">{bn ? "কাস্টমাইজড" : "Customized"}</a>
+            </nav>
+            {TIERS.map((tr) => {
+              const items = DESIGNS.filter((d) => d.tier === tr.id);
+              if (!items.length) return null;
+              return (
+                <div key={tr.id} id={`tier-${tr.id}`} className="mt-16 scroll-mt-32">
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink/10 pb-4">
+                    <div>
+                      <h3 className="t-h2">{t(tr.name, lang)}</h3>
+                      <p className="t-body mt-1">{t(tr.blurb, lang)}</p>
+                    </div>
+                    <p className="text-right">
+                      <span className="t-num text-3xl text-sindoor">৳{num(TIER_PRICE[tr.id], lang)}</span>
+                      <span className="block text-xs text-ink-soft">{bn ? `${num(items.length, lang)}টি ডিজাইন · একবারই পেমেন্ট` : `${items.length} designs · pay once`}</span>
+                    </p>
+                  </div>
+                  <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+                    {items.map((d) => <LiveDesignCard key={d.id} design={d} lang={lang} />)}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
+
+        <CustomSection bn={bn} showcase={featured} />
 
         {/* OPENINGS */}
         <section className="mx-auto max-w-6xl px-5 py-20">
@@ -183,7 +234,7 @@ export default async function Home() {
               <p className="t-eyebrow !text-turmeric">{bn ? "মূল্য" : "Pricing"}</p>
               <h2 className="t-h2 mt-3">{bn ? "একবারই পেমেন্ট। সাবস্ক্রিপশন নেই, লুকানো খরচও নেই।" : "Pay once. No subscription, no hidden fees."}</h2>
               <p className="mt-3 text-paper/75">
-                {bn ? `স্ট্যান্ডার্ড ৳${num(TIER_PRICE.standard, lang)} · প্রিমিয়াম ৳${num(TIER_PRICE.premium, lang)} · ভিআইপি ৳${num(TIER_PRICE.vip, lang)}` : `Standard ৳${TIER_PRICE.standard} · Premium ৳${TIER_PRICE.premium} · VIP ৳${TIER_PRICE.vip}`}
+                {bn ? `স্ট্যান্ডার্ড ৳${num(TIER_PRICE.standard, lang)} · প্রিমিয়াম ৳${num(TIER_PRICE.premium, lang)} · ভিআইপি ৳${num(TIER_PRICE.vip, lang)} · কাস্টমাইজড: আলোচনা সাপেক্ষে` : `Standard ৳${TIER_PRICE.standard} · Premium ৳${TIER_PRICE.premium} · VIP ৳${TIER_PRICE.vip} · Customized: on request`}
               </p>
             </div>
             <Link href="/pricing" className="btn relative mt-6 shrink-0 bg-turmeric px-6 py-3 text-ink md:mt-0">{bn ? "প্যাকেজগুলো দেখুন" : "Compare packages"}</Link>
@@ -213,10 +264,11 @@ export default async function Home() {
           <div className="rounded-[36px] border border-sindoor/15 bg-gradient-to-br from-sindoor-50 via-white to-turmeric-50 px-8 py-14 text-center">
             <h2 className="t-h2">{bn ? "আপনার দাওয়াতনামা আজই সাজিয়ে ফেলুন" : "Start your Daawatnama today"}</h2>
             <p className="t-lead mx-auto mt-3 max-w-xl">{bn ? "ডিজাইন বাছুন, নাম লিখুন, দেখুন কেমন লাগে। পছন্দ না হলে এক টাকাও লাগবে না।" : "Pick a design, add your names and see how it looks. If you don't love it, you pay nothing."}</p>
-            <Link href="/designs" className="btn btn-primary mt-7 px-7 py-3.5 text-base">{bn ? "ডিজাইন বাছাই করুন" : "Choose a design"} <Icon name="arrow" className="h-4 w-4" /></Link>
+            <Link href="/#designs" className="btn btn-primary mt-7 px-7 py-3.5 text-base">{bn ? "ডিজাইন বাছাই করুন" : "Choose a design"} <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
         </section>
       </main>
+      </BigPreviewProvider>
       <SiteFooter lang={lang} />
     </>
   );
