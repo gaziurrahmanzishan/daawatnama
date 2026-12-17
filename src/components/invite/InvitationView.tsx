@@ -131,7 +131,8 @@ export default function InvitationView({ invitation, viewer, existingRsvps = [],
 
   return (
     <div className="invite relative min-h-full overflow-x-hidden" style={style} lang={lang}>
-      {showcase && <style>{"html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}"}</style>}
+      {/* Invitations scroll without a visible scrollbar, on phones and computers alike. */}
+      {!preview && <style>{"html,body{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}"}</style>}
       {!preview && (
         <Opening
           key={round}
