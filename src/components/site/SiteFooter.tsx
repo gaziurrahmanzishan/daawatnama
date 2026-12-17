@@ -32,6 +32,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
         </div>
       </div>
       <p className="pb-8 text-center text-xs text-ink-soft">© {new Date().getFullYear()} দাওয়াতনামা · Daawatnama · {bn ? "বাংলাদেশে ভালোবাসা দিয়ে বানানো" : "Made with love in Bangladesh"}</p>
+      <p className="-mt-6 pb-8 text-center text-[11px] text-ink-soft/70">{bn ? "বাংলা ফন্ট: লি আদর নৈঋত, লিপিঘর ফন্ট ফাউন্ড্রি" : "Bangla font: Li Ador Noirrit by Lipighor Font Foundry"}</p>
     </footer>
   );
 }

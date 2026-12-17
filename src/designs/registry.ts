@@ -138,7 +138,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-playfair)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     // The flower gate swings open onto the couple on their stage; petals keep falling.
     defaultOpening: "royal",
@@ -191,7 +191,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-fraunces)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     defaultOpening: "video",
     art: "/art/nakshi.webp",
@@ -236,7 +236,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-greatvibes)", display: "var(--f-playfair)", body: "var(--f-poppins)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     // Holud dala doors part under a marigold toran, butterflies fly out, the garland curtains draw back.
     defaultOpening: "royal",
@@ -278,7 +278,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     defaultOpening: "royal",
     art: "/art/jamdani.webp",
@@ -315,7 +315,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-greatvibes)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     // The closed lily bud parts down the middle like two doors onto the misty pond, dragonflies fly out, reed curtains draw back.
     defaultOpening: "royal",
@@ -356,7 +356,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-italiana)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     // Carved wooden doors with lattice and lanterns part down the middle onto the moonlit courtyard pool,
     // white doves fly out, sheer gold-starred curtains draw back.
@@ -393,8 +393,8 @@ const BASE_DESIGNS: Design[] = [
       accent: "#e6397a", accent2: "#00a6a6", line: "#e6397a33",
     },
     fonts: {
-      script: "var(--f-un)", display: "var(--f-un)", body: "var(--f-poppins)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      script: "var(--f-bn)", display: "var(--f-bn)", body: "var(--f-poppins)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     // Painted rickshaw-art doors with a peacock toran part down the middle onto the painted stage,
     // magpie-robins fly out, the painted curtains draw back; the toran drops over the hero and its bulbs light up.
@@ -437,7 +437,7 @@ const BASE_DESIGNS: Design[] = [
     },
     fonts: {
       script: "var(--f-pinyon)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-un)", bnBody: "var(--f-un)",
+      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
     },
     // The deckle-edged envelope: the wax seal cracks, the flap lifts, paper butterflies fly out,
     // the letter slides up, then vellum curtains part onto the linen tabletop.

@@ -22,22 +22,28 @@ const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f
 
 const amiri = Amiri({ subsets: ["arabic"], weight: "400", variable: "--f-amiri", display: "swap", preload: false });
 
-// UN Bangla (UNDP, SIL OFL 1.1): the site-wide Bangla font, self-hosted.
-const unBangla = localFont({
+// Li Ador Noirrit (Lipighor Font Foundry, by Nurul Alom Ador): the site-wide Bangla font, self-hosted.
+// Lipighor's terms: free for commercial design, credit Lipighor, never modify or redistribute the font files.
+const adorNoirrit = localFont({
   src: [
-    { path: "../fonts/UNBangla-Thin.woff2", weight: "200", style: "normal" },
-    { path: "../fonts/UNBangla-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/UNBangla-RegularItalic.woff2", weight: "400", style: "italic" },
-    { path: "../fonts/UNBangla-Bold.woff2", weight: "700", style: "normal" },
-    { path: "../fonts/UNBangla-BoldItalic.woff2", weight: "700", style: "italic" },
+    { path: "../fonts/AdorNoirrit-ExtraLight.woff2", weight: "200", style: "normal" },
+    { path: "../fonts/AdorNoirrit-ExtraLightItalic.woff2", weight: "200", style: "italic" },
+    { path: "../fonts/AdorNoirrit-Light.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/AdorNoirrit-LightItalic.woff2", weight: "300", style: "italic" },
+    { path: "../fonts/AdorNoirrit-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/AdorNoirrit-Italic.woff2", weight: "400", style: "italic" },
+    { path: "../fonts/AdorNoirrit-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/AdorNoirrit-SemiBoldItalic.woff2", weight: "600", style: "italic" },
+    { path: "../fonts/AdorNoirrit-Bold.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/AdorNoirrit-BoldItalic.woff2", weight: "700", style: "italic" },
   ],
-  variable: "--f-un",
+  variable: "--f-bn",
   display: "swap",
   fallback: ["Noto Sans Bengali", "system-ui", "sans-serif"],
 });
 
 export const fontVariables = [
-  unBangla,   fraunces, cormorant, marcellus,
+  adorNoirrit,   fraunces, cormorant, marcellus,
   greatVibes, playfair, poppins, italiana, pinyon, amiri,
 ]
   .map((f) => f.variable)

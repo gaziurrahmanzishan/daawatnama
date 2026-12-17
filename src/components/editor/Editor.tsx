@@ -376,7 +376,7 @@ export default function Editor({ initial, lang, welcome, pricing = {} }: Props) 
           </div>
           )}        </div></Panel>
           <section className="rounded-3xl border-2 border-[#efe5d8] bg-white p-5">
-            <h3 className="text-2xl text-[#7a1f35]" style={{ fontFamily: "var(--f-un)" }}>{issues.length ? L("প্রকাশের আগে", "Before you publish") : L("সব ঠিক আছে ✓", "All set ✓")}</h3>
+            <h3 className="text-2xl text-[#7a1f35]" style={{ fontFamily: "var(--f-bn)" }}>{issues.length ? L("প্রকাশের আগে", "Before you publish") : L("সব ঠিক আছে ✓", "All set ✓")}</h3>
             {issues.length ? (
               <ul className="mt-4 space-y-3">
                 {issues.map((x, i) => (
@@ -442,7 +442,7 @@ export default function Editor({ initial, lang, welcome, pricing = {} }: Props) 
         <div className="mb-5 flex items-end justify-between gap-3">
           <div>
             <p className="text-sm text-ink-soft">{L(`ধাপ ${num(step + 1, lang)} / ${num(STEPS.length, lang)}`, `Step ${step + 1} of ${STEPS.length}`)}</p>
-            <h2 className="mt-1 text-[2rem] leading-tight text-[#7a1f35]" style={{ fontFamily: "var(--f-un)", fontWeight: 700 }}>{cur.title}</h2>
+            <h2 className="mt-1 text-[2rem] leading-tight text-[#7a1f35]" style={{ fontFamily: "var(--f-bn)", fontWeight: 700 }}>{cur.title}</h2>
           </div>
           <span className={`mb-1.5 shrink-0 text-sm font-semibold ${save === "error" ? "text-red-600" : "text-leaf"}`}>
             {save === "saved" ? L("✓ সেভ হয়েছে", "✓ Saved") : save === "saving" ? L("সেভ হচ্ছে…", "Saving…") : save === "dirty" ? "…" : saveErr}

@@ -1,14 +1,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import Logo from "@/components/site/Logo";
 import { requireAdmin } from "@/lib/admin-guard";
 import { applyCatalog, liveCatalog, type CatalogSettings } from "@/lib/catalog";
 import { TIERS, type Tier } from "@/designs/registry";
 
 export const metadata = { title: "Designs & prices" };
 
-const field = "rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm";
+const field = "rounded-xl border border-ink/15 bg-[#fffdf8] px-3 py-2 text-sm shadow-[inset_0_1px_2px_rgba(60,30,15,.06)] outline-none transition focus:border-sindoor-400 focus:bg-white focus:ring-4 focus:ring-sindoor-100";
 const isTier = (x: string): x is Tier => TIERS.some((t) => t.id === x);
 const toPrice = (v: FormDataEntryValue | null) => {
   const s = String(v ?? "").replace(/[^\d]/g, "");
@@ -45,16 +43,8 @@ export default async function AdminDesigns({ searchParams }: PageProps<"/admin/d
   const missingFn = typeof sp.err === "string" && /admin_set_catalog|function|schema cache/i.test(sp.err);
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8">
-      <div className="flex items-center justify-between">
-        <Link href="/dashboard"><Logo /></Link>
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/admin" className="text-ink-soft hover:text-sindoor">← অ্যাডমিন</Link>
-          <span className="rounded-full bg-turmeric/30 px-3 py-1">Admin</span>
-        </div>
-      </div>
-
-      <h1 className="mt-8 text-3xl font-semibold">ডিজাইন ও দাম</h1>
+    <main className="pb-10">
+      <h1 className="text-3xl font-bold">ডিজাইন ও দাম</h1>
       <p className="mt-2 max-w-3xl text-ink-soft">
         এখান থেকে প্রতিটা ক্যাটাগরির দাম ঠিক করুন, কোন ডিজাইন কোন ক্যাটাগরিতে থাকবে সেটা বদলান, চাইলে কোনো ডিজাইনের আলাদা দাম দিন, বা ডিজাইন সাইট থেকে লুকিয়ে রাখুন।
         সেভ করলেই হোম, ডিজাইন, দাম আর পেমেন্ট পেজে নতুন দাম দেখাবে। আগে থেকে যাঁরা পেমেন্ট করে ফেলেছেন, তাঁদের কিছু বদলাবে না।
@@ -68,7 +58,7 @@ export default async function AdminDesigns({ searchParams }: PageProps<"/admin/d
       )}
 
       <form action={saveCatalog} className="mt-8 space-y-8">
-        <section className="card p-6">
+        <section className="panel p-6">
           <h2 className="text-xl font-semibold">ক্যাটাগরির দাম</h2>
           <p className="mt-1 text-sm text-ink-soft">কোনো ডিজাইনের আলাদা দাম না দিলে সে তার ক্যাটাগরির দামেই বিক্রি হবে।</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -84,13 +74,13 @@ export default async function AdminDesigns({ searchParams }: PageProps<"/admin/d
           </div>
         </section>
 
-        <section className="card overflow-x-auto">
+        <section className="panel overflow-x-auto">
           <div className="p-6 pb-2">
             <h2 className="text-xl font-semibold">ডিজাইনগুলো ({all.length}টা)</h2>
             <p className="mt-1 text-sm text-ink-soft">&quot;আলাদা দাম&quot; ফাঁকা রাখলে ক্যাটাগরির দাম বসবে। &quot;লুকান&quot; দিলে ডিজাইনটা সাইটের তালিকায় দেখাবে না, তবে যাঁরা আগেই এটা দিয়ে দাওয়াত বানিয়েছেন, তাঁদের দাওয়াত ঠিকমতো চলবে।</p>
           </div>
           <table className="w-full text-sm">
-            <thead className="bg-paper text-left text-xs text-ink-soft">
+            <thead className="bg-[#fbf6ec] text-left text-xs text-ink-soft">
               <tr><th className="p-3">ডিজাইন</th><th className="p-3">ক্যাটাগরি</th><th className="p-3">আলাদা দাম (৳)</th><th className="p-3">এখনকার দাম</th><th className="p-3">লুকান</th><th className="p-3"></th></tr>
             </thead>
             <tbody>

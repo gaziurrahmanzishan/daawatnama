@@ -1,7 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import Logo from "@/components/site/Logo";
+import { AdminIcon } from "@/components/admin/AdminShell";
 import { requireAdmin } from "@/lib/admin-guard";
 import { sendEmail, siteUrl } from "@/lib/email/send";
 import { paymentRejectedEmail, publishedEmail } from "@/lib/email/templates";
@@ -97,7 +97,7 @@ async function saveSupport(form: FormData) {
 
 const KIND = { personal: "Send Money (পার্সোনাল)", merchant: "Payment (মার্চেন্ট)", agent: "Cash In (এজেন্ট)" };
 const STATUS_BN: Record<string, string> = { pending: "যাচাই বাকি", paid: "পেইড", rejected: "বাতিল" };
-const field = "rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm";
+const field = "rounded-xl border border-ink/15 bg-[#fffdf8] px-3 py-2 text-sm shadow-[inset_0_1px_2px_rgba(60,30,15,.06)] outline-none transition focus:border-sindoor-400 focus:bg-white focus:ring-4 focus:ring-sindoor-100";
 
 export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const sb = await requireAdmin();
@@ -116,59 +116,90 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const mode = bkashMode();
   const env = (k: string) => !!process.env[k];
 
-  const tiles: [string, string | number, string?][] = [
-    ["যাচাই বাকি", stats.orders_pending ?? 0, "text-sindoor"],
-    ["আজকের অর্ডার", stats.orders_today ?? 0],
-    ["মোট পেইড অর্ডার", stats.orders_paid ?? 0],
-    ["এই মাসের আয়", `৳${(stats.revenue_month ?? 0).toLocaleString("en-IN")}`],
-    ["মোট আয়", `৳${(stats.revenue_paid ?? 0).toLocaleString("en-IN")}`],
-    ["দাওয়াত (লাইভ/মোট)", `${stats.published ?? 0}/${stats.invitations ?? 0}`],
-    ["ইউজার", stats.users ?? 0],
-    ["বাতিল", stats.orders_rejected ?? 0],
+  const money = (n?: number) => `৳${(n ?? 0).toLocaleString("en-IN")}`;
+  const pendingList = all.filter((o) => o.status === "pending").slice(0, 4);
+  const kpis: { label: string; value: string | number; hint: string; icon: string; accent: string }[] = [
+    { label: "আজকের অর্ডার", value: stats.orders_today ?? 0, hint: "আজ রাত ১২টা থেকে", icon: "orders", accent: "#e9a826" },
+    { label: "মোট পেইড অর্ডার", value: stats.orders_paid ?? 0, hint: `${stats.orders_rejected ?? 0}টা বাতিল হয়েছে`, icon: "receipts", accent: "#23533f" },
+    { label: "লাইভ দাওয়াত", value: `${stats.published ?? 0}`, hint: `মোট বানানো ${stats.invitations ?? 0}টা`, icon: "site", accent: "#c2361f" },
+    { label: "ইউজার", value: stats.users ?? 0, hint: "সাইন আপ করেছেন", icon: "support", accent: "#1f4e79" },
   ];
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8">
-      <div className="flex items-center justify-between">
-        <Link href="/dashboard"><Logo /></Link>
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/admin/designs" className="font-semibold text-sindoor hover:underline">ডিজাইন ও দাম</Link>
-          <Link href="/admin/emails" className="text-ink-soft hover:text-sindoor">ইমেইল টেমপ্লেট</Link>
-          <span className="rounded-full bg-turmeric/30 px-3 py-1">Admin</span>
-        </div>
-      </div>
-
-      <nav className="mt-6 flex flex-wrap gap-2 text-sm">
-        {[["#overview", "সারসংক্ষেপ"], ["#receipts", "TrxID মেলান"], ["#orders", "অর্ডার"], ["#methods", "পেমেন্ট মেথড"], ["#bkash", "বিকাশ গেটওয়ে"], ["#support", "সাপোর্ট (WhatsApp)"]].map(([h, l]) => (
-          <a key={h} href={h} className="btn btn-ghost px-4 py-1.5">{l}</a>
-        ))}
-      </nav>
-
-      <section id="overview" className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {tiles.map(([label, value, cls]) => (
-          <div key={label} className="card-sm p-4">
-            <p className="text-xs text-ink-soft">{label}</p>
-            <p className={`mt-1 text-2xl font-semibold ${cls ?? ""}`}>{value}</p>
+    <main className="space-y-12 pb-16">
+      <section id="overview" className="scroll-mt-40 lg:scroll-mt-24">
+        <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+          <div className="hero-card relative overflow-hidden rounded-[2rem] p-6 text-paper sm:p-8">
+            <p className="text-sm text-paper/75">এই মাসের আয়</p>
+            <p className="mt-1 text-5xl font-bold tracking-tight sm:text-6xl" style={{ fontFamily: "var(--f-fraunces), var(--f-bn)" }}>{money(stats.revenue_month)}</p>
+            <p className="mt-2 text-sm text-paper/75">শুরু থেকে মোট আয় <b className="text-paper">{money(stats.revenue_paid)}</b></p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a href="#receipts" className="btn bg-paper px-5 py-2 text-sm text-sindoor-600 shadow-lg"><AdminIcon name="receipts" className="h-4 w-4" />TrxID মেলান</a>
+              <Link href="/admin?status=pending#orders" className="btn border border-white/30 bg-white/10 px-5 py-2 text-sm text-paper backdrop-blur hover:bg-white/20"><AdminIcon name="orders" className="h-4 w-4" />অর্ডার দেখুন</Link>
+            </div>
+            <svg viewBox="0 0 40 40" className="pointer-events-none absolute -right-6 -bottom-8 h-44 w-44 opacity-[.13]" aria-hidden>
+              <path d="M4 12 L20 3 L36 12 V32 a4 4 0 0 1 -4 4 H8 a4 4 0 0 1 -4 -4 Z" fill="#fff" />
+              <path d="M4 12 L20 23 L36 12" fill="none" stroke="#9a2716" strokeWidth="2" />
+            </svg>
           </div>
-        ))}
+
+          <div className="panel flex flex-col p-5 sm:p-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">যাচাই বাকি</h2>
+              <span className={`rounded-full px-3 py-0.5 text-sm font-semibold ${stats.orders_pending ? "bg-sindoor-50 text-sindoor-600 ring-1 ring-sindoor-200" : "bg-leaf-50 text-leaf"}`}>{stats.orders_pending ?? 0}টা</span>
+            </div>
+            {pendingList.length ? (
+              <ul className="mt-3 flex-1 divide-y divide-line">
+                {pendingList.map((o) => (
+                  <li key={o.id} className="flex items-center justify-between gap-3 py-2.5">
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold">/{o.slug}</p>
+                      <p className="truncate text-xs text-ink-soft">{o.method} · <span className="font-mono">{o.trx_id}</span></p>
+                    </div>
+                    <span className="shrink-0 font-semibold">৳{o.amount}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-leaf-50 text-leaf"><svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2}><path d="m6 12.5 4 4 8-9" /></svg></span>
+                <p className="mt-2 text-sm text-ink-soft">সব পেমেন্ট দেখা শেষ</p>
+              </div>
+            )}
+            {pendingList.length > 0 && <Link href="/admin?status=pending#orders" className="mt-2 text-sm font-semibold text-sindoor hover:underline">সবগুলো দেখুন →</Link>}
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {kpis.map((k) => (
+            <div key={k.label} className="stat p-4 sm:p-5" style={{ "--accent": k.accent } as React.CSSProperties}>
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm text-ink-soft">{k.label}</p>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: `${k.accent}18`, color: k.accent }}><AdminIcon name={k.icon} className="h-[18px] w-[18px]" /></span>
+              </div>
+              <p className="mt-2 text-3xl font-bold" style={{ fontFamily: "var(--f-fraunces), var(--f-bn)" }}>{k.value}</p>
+              <p className="mt-1 text-xs text-ink-soft">{k.hint}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <section id="receipts" className="mt-10 scroll-mt-6">
-        <h2 className="text-2xl font-semibold">বিকাশ থেকে TrxID মেলান (অটো অনুমোদন)</h2>
-        <p className="mt-1 text-sm text-ink-soft">বিকাশ অ্যাপ বা SMS থেকে টাকা পাওয়ার মেসেজ পুরোটা কপি করে এখানে পেস্ট করুন। চাইলে শুধু TrxID আর টাকার পরিমাণও লিখতে পারেন, প্রতি লাইনে একটা। কাস্টমারের দেওয়া TrxID মিলে গেলে আর টাকা ঠিক থাকলে অর্ডার নিজে থেকেই অনুমোদন হবে, দাওয়াত লাইভ হবে। আগে আপনি দিন বা আগে কাস্টমার দিক, যেকোনো ক্রমেই মিলবে।</p>
+      <section id="receipts" className="scroll-mt-40 lg:scroll-mt-24">
+        <h2 className="flex items-center gap-3 text-2xl font-bold"><span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sindoor-400 to-sindoor-600 text-paper shadow-brand"><AdminIcon name="receipts" /></span>বিকাশ থেকে TrxID মেলান (অটো অনুমোদন)</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">বিকাশ অ্যাপ বা SMS থেকে টাকা পাওয়ার মেসেজ পুরোটা কপি করে এখানে পেস্ট করুন। চাইলে শুধু TrxID আর টাকার পরিমাণও লিখতে পারেন, প্রতি লাইনে একটা। কাস্টমারের দেওয়া TrxID মিলে গেলে আর টাকা ঠিক থাকলে অর্ডার নিজে থেকেই অনুমোদন হবে, দাওয়াত লাইভ হবে। আগে আপনি দিন বা আগে কাস্টমার দিক, যেকোনো ক্রমেই মিলবে।</p>
         {result && (
           <div className={`mt-3 rounded-2xl p-4 text-sm ${result.err ? "bg-red-50 text-red-700" : result.approved ? "bg-leaf/10 text-leaf" : "bg-paper-2"}`}>
             {result.err ? "সেভ করা যায়নি, আবার চেষ্টা করুন।" : result.found === 0 ? "কোনো TrxID খুঁজে পাইনি। মেসেজে \"TrxID\" লেখাটা আছে কিনা দেখুন।" : `${result.found}টা TrxID পেয়েছি · ${result.added}টা নতুন সেভ হয়েছে${result.dup ? ` · ${result.dup}টা আগেই ছিল` : ""} · ${result.approved}টা অর্ডার অটো অনুমোদন হয়েছে`}
           </div>
         )}
-        <form action={addReceipts} className="mt-4 card p-5">
+        <form action={addReceipts} className="mt-4 panel p-5 sm:p-6">
           <textarea name="text" rows={5} required placeholder={"যেমন:\nYou have received Tk 1,290.00 from 017XXXXXXXX. Fee Tk 0.00. Balance Tk 5,420.50. TrxID BKA7H3K9QZ at 10/12/2026 22:10\n\nঅথবা: BKA7H3K9QZ 1290"} className={`${field} w-full font-mono`} />
           <button className="btn btn-primary mt-3 px-6 py-2.5 text-paper">মেলান ও সেভ করুন</button>
         </form>
         {receipts.length > 0 && (
-          <div className="mt-4 overflow-x-auto card">
+          <div className="mt-4 overflow-x-auto panel">
             <table className="w-full text-sm">
-              <thead className="bg-paper text-left text-xs text-ink-soft"><tr><th className="p-3">TrxID</th><th className="p-3">টাকা</th><th className="p-3">প্রেরক</th><th className="p-3">অবস্থা</th><th className="p-3">যোগ করেছেন</th><th className="p-3"></th></tr></thead>
+              <thead className="bg-[#fbf6ec] text-left text-xs text-ink-soft"><tr><th className="p-3">TrxID</th><th className="p-3">টাকা</th><th className="p-3">প্রেরক</th><th className="p-3">অবস্থা</th><th className="p-3">যোগ করেছেন</th><th className="p-3"></th></tr></thead>
               <tbody>
                 {receipts.map((r) => (
                   <tr key={r.id} className="border-t border-ink/5">
@@ -186,20 +217,20 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         )}
       </section>
 
-      <section id="orders" className="mt-10 scroll-mt-6">
+      <section id="orders" className="scroll-mt-40 lg:scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-2xl font-semibold">অর্ডার</h2>
+          <h2 className="flex items-center gap-3 text-2xl font-bold"><span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sindoor-400 to-sindoor-600 text-paper shadow-brand"><AdminIcon name="orders" /></span>অর্ডার</h2>
           <div className="flex gap-1 text-sm">
             {["all", "pending", "paid", "rejected"].map((s) => (
-              <Link key={s} href={s === "all" ? "/admin#orders" : `/admin?status=${s}#orders`} className={`rounded-full px-3 py-1 ${filter === s ? "bg-ink text-paper" : "bg-paper-2"}`}>
+              <Link key={s} href={s === "all" ? "/admin#orders" : `/admin?status=${s}#orders`} className={`rounded-full px-3.5 py-1.5 transition ${filter === s ? "bg-ink text-paper shadow-md" : "bg-white text-ink-soft ring-1 ring-line hover:text-ink"}`}>
                 {s === "all" ? `সব (${all.length})` : `${STATUS_BN[s]} (${all.filter((o) => o.status === s).length})`}
               </Link>
             ))}
           </div>
         </div>
-        <div className="mt-4 overflow-x-auto card">
+        <div className="mt-4 overflow-x-auto panel">
           <table className="w-full text-sm">
-            <thead className="bg-paper text-left text-xs text-ink-soft"><tr><th className="p-3">সময়</th><th className="p-3">দাওয়াত</th><th className="p-3">কাস্টমার</th><th className="p-3">টাকা</th><th className="p-3">মেথড / TrxID / প্রেরক</th><th className="p-3">স্ট্যাটাস</th><th className="p-3"></th></tr></thead>
+            <thead className="bg-[#fbf6ec] text-left text-xs text-ink-soft"><tr><th className="p-3">সময়</th><th className="p-3">দাওয়াত</th><th className="p-3">কাস্টমার</th><th className="p-3">টাকা</th><th className="p-3">মেথড / TrxID / প্রেরক</th><th className="p-3">স্ট্যাটাস</th><th className="p-3"></th></tr></thead>
             <tbody>
               {shown.map((o) => (
                 <tr key={o.id} className="border-t border-ink/5">
@@ -228,10 +259,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         <p className="mt-2 text-xs text-ink-soft">ম্যানুয়াল পেমেন্ট: আপনার বিকাশ/নগদ অ্যাপে TrxID মিলিয়ে &quot;অনুমোদন&quot; চাপুন, দাওয়াত সাথে সাথে লাইভ হবে আর কাস্টমার ইমেইল পাবে। গেটওয়ে দিয়ে আসা পেমেন্ট নিজে থেকেই পেইড হয়।</p>
       </section>
 
-      <section id="methods" className="mt-10 scroll-mt-6">
-        <h2 className="text-2xl font-semibold">পেমেন্ট মেথড</h2>
-        <p className="mt-1 text-sm text-ink-soft">কাস্টমার পেমেন্ট পেজে এই নম্বরগুলো দেখবে। চালু করা মেথডগুলোই দেখাবে। নতুন যোগ করতে শেষ খালি সারিতে লিখে সেভ করুন।</p>
-        <form action={saveMethods} className="mt-4 card space-y-3 p-5">
+      <section id="methods" className="scroll-mt-40 lg:scroll-mt-24">
+        <h2 className="flex items-center gap-3 text-2xl font-bold"><span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sindoor-400 to-sindoor-600 text-paper shadow-brand"><AdminIcon name="methods" /></span>পেমেন্ট মেথড</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">কাস্টমার পেমেন্ট পেজে এই নম্বরগুলো দেখবে। চালু করা মেথডগুলোই দেখাবে। নতুন যোগ করতে শেষ খালি সারিতে লিখে সেভ করুন।</p>
+        <form action={saveMethods} className="mt-4 panel space-y-3 p-5">
           <input type="hidden" name="count" value={methods.length} />
           {[...methods, null].map((m, i) => (
             <div key={m?.id ?? "new"} className={`grid gap-2 rounded-2xl p-3 md:grid-cols-[130px_1fr_190px_1fr_auto_auto] md:items-center ${m ? "bg-paper" : "border border-dashed border-ink/20"}`}>
@@ -252,9 +283,9 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         </form>
       </section>
 
-      <section id="bkash" className="mt-10 scroll-mt-6">
-        <h2 className="text-2xl font-semibold">বিকাশ পেমেন্ট গেটওয়ে (অটো পেমেন্ট)</h2>
-        <div className="mt-4 card p-5">
+      <section id="bkash" className="scroll-mt-40 lg:scroll-mt-24">
+        <h2 className="flex items-center gap-3 text-2xl font-bold"><span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sindoor-400 to-sindoor-600 text-paper shadow-brand"><AdminIcon name="bkash" /></span>বিকাশ পেমেন্ট গেটওয়ে (অটো পেমেন্ট)</h2>
+        <div className="mt-4 panel p-5 sm:p-6">
           <p className="flex flex-wrap items-center gap-2 text-sm">
             স্ট্যাটাস:
             {gw ? <span className="rounded-full bg-leaf/15 px-3 py-1 text-leaf">চালু · {mode === "live" ? "লাইভ" : "স্যান্ডবক্স (টেস্ট)"}</span> : <span className="rounded-full bg-turmeric/30 px-3 py-1">এখনো সেটআপ হয়নি</span>}
@@ -291,10 +322,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         </div>
       </section>
 
-      <section id="support" className="mt-10 scroll-mt-6 pb-16">
-        <h2 className="text-2xl font-semibold">সাপোর্ট (WhatsApp)</h2>
-        <p className="mt-1 text-sm text-ink-soft">চালু করলে ওয়েবসাইট আর ড্যাশবোর্ডের নিচে ডানে একটা সবুজ WhatsApp বাটন দেখাবে। চাপলে কাস্টমার সরাসরি আপনাকে মেসেজ করতে পারবে।</p>
-        <form action={saveSupport} className="mt-4 card grid gap-3 p-5 md:grid-cols-2">
+      <section id="support" className="scroll-mt-40 lg:scroll-mt-24">
+        <h2 className="flex items-center gap-3 text-2xl font-bold"><span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sindoor-400 to-sindoor-600 text-paper shadow-brand"><AdminIcon name="support" /></span>সাপোর্ট (WhatsApp)</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">চালু করলে ওয়েবসাইট আর ড্যাশবোর্ডের নিচে ডানে একটা সবুজ WhatsApp বাটন দেখাবে। চাপলে কাস্টমার সরাসরি আপনাকে মেসেজ করতে পারবে।</p>
+        <form action={saveSupport} className="mt-4 panel grid gap-3 p-5 md:grid-cols-2">
           <label className="text-sm">WhatsApp নম্বর<input name="whatsapp" defaultValue={support.whatsapp} placeholder="01XXXXXXXXX" className={`${field} mt-1 w-full`} /></label>
           <label className="text-sm">শুরুর মেসেজ (ঐচ্ছিক)<input name="message" defaultValue={support.message} placeholder="আসসালামু আলাইকুম, দাওয়াতনামা নিয়ে জানতে চাই।" className={`${field} mt-1 w-full`} /></label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="enabled" defaultChecked={support.enabled} /> সাইটে বাটন দেখাও</label>
