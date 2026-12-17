@@ -117,7 +117,7 @@ export default function Editor({ initial, lang, welcome, pricing = {} }: Props) 
                 {DESIGNS.filter((x) => !pricing[x.id]?.hidden || x.id === design).map((x) => ({ ...x, ...pricing[x.id] })).map((x) => (
                   <button key={x.id} type="button" onClick={() => { setDesign(x.id); set("opening", x.defaultOpening); if (!data.heroImage || data.heroImage.startsWith("/art/")) set("heroImage", x.art); }}
                     className={`overflow-hidden rounded-xl border-2 text-left ${design === x.id ? "border-[#7a1f35]" : "border-transparent ring-1 ring-ink/10"}`}>
-                    <img src={x.art} alt="" className="h-20 w-full object-cover" style={{ filter: x.artFilter }} />
+                    <img src={x.thumb ?? x.art} alt="" className="h-20 w-full object-cover" style={{ filter: x.thumb ? undefined : x.artFilter }} />
                     <span className="block truncate bg-white px-2 py-1 text-[11px]">{t(x.name, lang)} · <b>৳{num(x.price, lang)}</b></span>
                   </button>
                 ))}

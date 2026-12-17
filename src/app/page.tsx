@@ -36,7 +36,7 @@ const FAQ = [
   { bn: ["দাওয়াত কতদিন অনলাইনে থাকবে?", "শেষ অনুষ্ঠানের পরেও অন্তত এক বছর। স্মৃতি হিসেবে রেখে দিতে পারবেন।"], en: ["How long does it stay online?", "At least a year after your last event, so you can keep it as a keepsake."] },
 ];
 
-const FEATURED = ["jamdani", "noor", "nakshi", "genda"];
+const FEATURED = ["shubhojatra", "jamdani", "noor", "nakshi"];
 
 export default async function Home() {
   const [lang, { visible: DESIGNS, all, tierPrice: TIER_PRICE }] = await Promise.all([siteLang(), liveCatalog()]);
