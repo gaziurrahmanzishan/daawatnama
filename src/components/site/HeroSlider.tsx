@@ -32,6 +32,13 @@ export default function HeroSlider({ bn, slides, looks, featured }: {
     return () => clearTimeout(id);
   }, [i, paused, tick, go]);
 
+  // Keeps going on its own; only rests while the browser tab is in the background.
+  useEffect(() => {
+    const onVis = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
   // Keep the active tab in view on phones, where the row scrolls sideways.
   useEffect(() => {
     const row = tabs.current, el = row?.children[i] as HTMLElement | undefined;
@@ -45,7 +52,6 @@ export default function HeroSlider({ bn, slides, looks, featured }: {
   return (
     <section
       className="relative isolate overflow-hidden text-[#f6efe4]"
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => { startX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (startX.current === null) return;
@@ -127,9 +133,9 @@ export default function HeroSlider({ bn, slides, looks, featured }: {
 }
 
 const line = (delay: number) => ({
-  in: { opacity: 0, y: 22, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, delay, ease: EASE } },
-  out: { opacity: 0, y: -14, filter: "blur(4px)", transition: { duration: 0.35 } },
+  in: { opacity: 0, x: 60, filter: "blur(6px)" },
+  show: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.7, delay, ease: EASE } },
+  out: { opacity: 0, x: -60, filter: "blur(4px)", transition: { duration: 0.4, ease: EASE } },
 });
 
 function Phones({ phones, looks, L, chip }: { phones: NonNullable<HeroSlideDef["phones"]>; looks: Record<string, PhoneLook>; L: (x: { bn: string; en: string }) => string; chip?: { bn: string; en: string } }) {
@@ -143,9 +149,9 @@ function Phones({ phones, looks, L, chip }: { phones: NonNullable<HeroSlideDef["
         return (
           <motion.div key={k}
             variants={{
-              in: { opacity: 0, y: 80, rotate: 0, scale: 0.92 },
-              show: { opacity: 1, y: lift[k], rotate: tilt[k], scale: k === 1 ? 1.06 : 1, transition: { duration: 0.9, delay: 0.15 + k * 0.12, ease: EASE } },
-              out: { opacity: 0, y: 40, transition: { duration: 0.3 } },
+              in: { opacity: 0, x: 160, y: lift[k], rotate: tilt[k] + 6, scale: 0.92 },
+              show: { opacity: 1, x: 0, y: lift[k], rotate: tilt[k], scale: k === 1 ? 1.06 : 1, transition: { duration: 0.9, delay: 0.1 + k * 0.1, ease: EASE } },
+              out: { opacity: 0, x: -140, transition: { duration: 0.45, delay: k * 0.04, ease: EASE } },
             }}
             className={`relative w-[34%] shrink-0 ${k === 1 ? "z-10 -mx-[2%]" : "z-0"}`}
           >
@@ -185,7 +191,7 @@ function Groups({ bn }: { bn: boolean }) {
     <div className="mx-auto max-w-[460px] space-y-3">
       {GROUPS.map((g, k) => (
         <motion.div key={k}
-          variants={{ in: { opacity: 0, x: 60 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, delay: 0.15 + k * 0.12, ease: EASE } }, out: { opacity: 0, x: -30, transition: { duration: 0.3 } } }}
+          variants={{ in: { opacity: 0, x: 60 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, delay: 0.15 + k * 0.12, ease: EASE } }, out: { opacity: 0, x: -80, transition: { duration: 0.4 } } }}
           className="flex items-center gap-3 rounded-2xl bg-[#fffaf2] p-3.5 text-ink shadow-[0_20px_40px_-20px_rgba(0,0,0,.7)]"
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#7a1f33] text-sm font-bold text-paper">{num(g.n, bn ? "bn" : "en")}</span>
@@ -217,7 +223,7 @@ function Replies({ bn }: { bn: boolean }) {
   ];
   return (
     <div className="relative mx-auto max-w-[460px]">
-      <motion.div variants={{ in: { opacity: 0, y: 50 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, delay: 0.15, ease: EASE } }, out: { opacity: 0, transition: { duration: 0.3 } } }}
+      <motion.div variants={{ in: { opacity: 0, x: 120 }, show: { opacity: 1, x: 0, transition: { duration: 0.8, delay: 0.15, ease: EASE } }, out: { opacity: 0, x: -100, transition: { duration: 0.4 } } }}
         className="rounded-[26px] bg-[#fffaf2] p-6 text-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,.8)]">
         <p className="text-sm text-ink-soft">{bn ? "বিয়ের উত্তর" : "Wedding replies"}</p>
         <div className="mt-3 grid grid-cols-3 gap-3 text-center">
