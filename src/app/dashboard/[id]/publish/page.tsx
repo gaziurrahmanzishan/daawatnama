@@ -103,7 +103,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
         ) : (
           <section className="card p-6">
             <h2 className="text-xl font-semibold">{bn ? "প্রকাশ করতে পেমেন্ট করুন" : "Pay to publish"}</h2>
-            <p className="mt-1 text-ink-soft">{t(design.name, lang)} · <b className="text-sindoor">৳{num(design.price, lang)}</b> {bn ? "(একবারই)" : "(one time)"}</p>
+            <p className="mt-1 text-ink-soft">{t(design.name, lang)} · {design.regularPrice && <s className="mr-1 text-sm">৳{num(design.regularPrice, lang)}</s>}<b className="text-sindoor">৳{num(design.price, lang)}</b> {bn ? "(একবারই)" : "(one time)"}{design.regularPrice && <span className="ml-2 rounded-full bg-turmeric/30 px-2 py-0.5 text-xs text-ink">{bn ? "অফার চলছে" : "Offer"}</span>}</p>
             {pending ? (
               <div className="mt-5 rounded-2xl bg-turmeric/20 p-4 text-sm">
                 {bn ? `ধন্যবাদ! আপনার পেমেন্ট (TrxID: ${pending.trx_id}) মিলিয়ে দেখছি। সাধারণত ১-২ ঘণ্টার মধ্যেই দাওয়াত চালু হয়ে যায়, হলেই ইমেইলে জানিয়ে দেব।` : `Thank you! We're checking your payment (TrxID: ${pending.trx_id}). It usually goes live within 1-2 hours, and we'll email you when it does.`}

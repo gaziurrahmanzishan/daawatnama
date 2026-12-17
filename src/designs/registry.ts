@@ -18,8 +18,10 @@ export type Design = {
   tagline: BiText;
   occasions: Occasion[];
   tier: Tier;
-  /** Price in BDT, one time per invitation. */
+  /** Price in BDT the customer pays, one time per invitation (the offer price when an offer is on). */
   price: number;
+  /** Set when an offer is running: the normal price, shown struck through. */
+  regularPrice?: number;
   dark: boolean;
   colors: {
     bg: string;
