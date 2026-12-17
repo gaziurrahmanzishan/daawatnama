@@ -11,7 +11,7 @@ import { getPublicSettings, PROVIDERS, whatsappLink, type PaymentMethod, type Su
 
 export const metadata = { title: "Admin" };
 
-type Order = { id: string; created_at: string; slug: string; design: string; owner_email: string; amount: number; method: string; trx_id: string; sender: string; status: string; flag: string | null; invitation_id: string };
+type Order = { id: string; created_at: string; slug: string; design: string; owner_email: string; amount: number; method: string; trx_id: string; sender: string; status: string; flag: string | null; coupon?: string | null; invitation_id: string };
 type ReceiptRow = { id: string; trx_id: string; amount: number | null; sender: string | null; matched_slug: string | null; created_at: string };
 type Stats = { orders_pending: number; orders_paid: number; orders_rejected: number; orders_today: number; revenue_paid: number; revenue_month: number; invitations: number; published: number; users: number };
 
@@ -237,7 +237,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                   <td className="p-3 text-xs">{new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })}</td>
                   <td className="p-3"><a href={`/${o.slug}`} target="_blank" className="underline">/{o.slug}</a><br /><span className="text-xs text-ink-soft">{o.design}</span></td>
                   <td className="p-3 text-xs">{o.owner_email}</td>
-                  <td className="p-3">৳{o.amount}</td>
+                  <td className="p-3">৳{o.amount}{o.coupon && <span className="mt-0.5 block w-fit rounded-md border border-dashed border-sindoor-300 bg-sindoor-50 px-1.5 font-mono text-[11px] text-sindoor-600">{o.coupon}</span>}</td>
                   <td className="p-3 text-xs">{o.method === "bkash-pgw" ? "bKash (অটো)" : o.method} · <b>{o.trx_id}</b>{o.sender ? ` · ${o.sender}` : ""}</td>
                   <td className="p-3"><span className={`rounded-full px-2 py-0.5 text-xs ${o.status === "paid" ? "bg-leaf/15 text-leaf" : o.status === "pending" ? "bg-turmeric/30" : "bg-red-50 text-red-700"}`}>{STATUS_BN[o.status] ?? o.status}</span>
                     {o.status === "pending" && o.flag && <span className="mt-1 block text-xs text-red-600">{o.flag === "amount_low" ? "⚠ টাকা কম এসেছে" : "⚠ এই TrxID আগেই ব্যবহার হয়েছে"}</span>}</td>

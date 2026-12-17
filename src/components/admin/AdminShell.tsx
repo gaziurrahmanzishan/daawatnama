@@ -15,6 +15,7 @@ const ICONS: Record<string, React.ReactNode> = {
   designs: <><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.5-1.2-2.8 0-1 .8-1.6 1.8-1.6h2.1a4 4 0 0 0 4-4c0-3.8-3.8-6.9-8.5-6.9Z" /><circle cx="7.8" cy="11" r="1.1" /><circle cx="10.5" cy="7.4" r="1.1" /><circle cx="15" cy="7.6" r="1.1" /></>,
   emails: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>,
   site: <><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" /></>,
+  coupon: <><path d="M3.5 8.5a2 2 0 0 0 0 7V18a1.5 1.5 0 0 0 1.5 1.5h14A1.5 1.5 0 0 0 20.5 18v-2.5a2 2 0 0 1 0-7V6A1.5 1.5 0 0 0 19 4.5H5A1.5 1.5 0 0 0 3.5 6v2.5Z" /><path d="m9.5 14.5 5-5" /><circle cx="9.8" cy="9.8" r=".9" /><circle cx="14.2" cy="14.2" r=".9" /></>,
   home: <><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1V11Z" /></>,
 };
 
@@ -38,6 +39,7 @@ const SECTIONS: Item[] = [
 ];
 const PAGES: Item[] = [
   { href: "/admin/designs", label: "ডিজাইন ও দাম", icon: "designs" },
+  { href: "/admin/coupons", label: "কুপন কোড", icon: "coupon" },
   { href: "/admin/emails", label: "ইমেইল টেমপ্লেট", icon: "emails" },
 ];
 
