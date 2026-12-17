@@ -238,3 +238,15 @@ body:has(.editor-bar) .wa-float { bottom: 5.5rem; }
 .admin table thead th { font-weight: 500; letter-spacing: .01em; }
 .admin tbody tr { transition: background-color var(--duration-fast); }
 .admin tbody tr:hover { background: #fdf8ef; }
+
+/* Home hero slider */
+.hero-head { font-family: var(--f-bn), serif; font-weight: 800; font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: 1.02; letter-spacing: -.01em; }
+html[lang="en"] .hero-head { font-family: var(--f-fraunces), serif; font-weight: 700; text-transform: uppercase; line-height: .98; letter-spacing: -.02em; }
+.hero-sub { font-family: var(--f-bn), serif; font-weight: 800; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.15; }
+html[lang="en"] .hero-sub { font-family: var(--f-fraunces), serif; font-weight: 700; }
+.hero-lattice { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 2 54 28 28 54 2 28Z M28 14 42 28 28 42 14 28Z' fill='none' stroke='%23f6efe4' stroke-width='1'/%3E%3C/svg%3E"); }
+.hero-kenburns { animation: hero-kb 9s ease-out both; }
+@keyframes hero-kb { from { transform: scale(1.12) translate3d(1.5%, 1%, 0); } to { transform: scale(1) translate3d(0, 0, 0); } }
+.hero-progress { width: 0; animation-name: hero-prog; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes hero-prog { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-kenburns { animation: none; } }
