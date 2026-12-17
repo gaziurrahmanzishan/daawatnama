@@ -41,9 +41,9 @@ function PhoneMock({ art, filter, bn }: { art: string; filter?: string; bn: bool
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(251,246,236,.1) 0%, rgba(251,246,236,.82) 42%, rgba(251,246,236,.95) 70%)" }} />
         <div className="relative flex h-full flex-col items-center justify-end px-3 pb-6 text-center">
           <p className="text-[6px] uppercase tracking-[0.3em] text-[#7a5a44]">{bn ? "বিয়ের দাওয়াত" : "You're invited"}</p>
-          <p className="mt-1 text-[26px] leading-none text-[#8a2232]" style={{ fontFamily: "var(--f-greatvibes), var(--f-un)" }}>Ariyan</p>
+          <p className="mt-1 text-[26px] leading-none text-[#8a2232]" style={{ fontFamily: "var(--f-greatvibes), var(--f-bn)" }}>Ariyan</p>
           <p className="text-[12px] text-[#b8862f]" style={{ fontFamily: "var(--f-cormorant)" }}>&amp;</p>
-          <p className="text-[26px] leading-none text-[#8a2232]" style={{ fontFamily: "var(--f-greatvibes), var(--f-un)" }}>Mehrin</p>
+          <p className="text-[26px] leading-none text-[#8a2232]" style={{ fontFamily: "var(--f-greatvibes), var(--f-bn)" }}>Mehrin</p>
           <span className="mt-2 h-px w-10 bg-[#b8862f]" />
           <p className="mt-1.5 text-[7px] tracking-[0.15em] text-[#3a2416]">{bn ? "১৯ জানুয়ারি ২০২৭" : "19 · 01 · 2027"}</p>
           <span className="mt-3 rounded-full bg-[#8a2232] px-3 py-1 text-[6px] uppercase tracking-[0.2em] text-[#fbf6ec]">{bn ? "দাওয়াত খুলুন" : "Open"}</span>
@@ -77,7 +77,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           <div className="pt-2">
             <p className={`text-xs font-bold uppercase text-sindoor-700 ${bn ? "text-sm tracking-normal" : "tracking-[0.35em]"}`}>{picked ? (bn ? "শুরু করুন" : "Get started") : (bn ? "লগইন" : "Log in")}</p>
             {bn ? (
-              <h1 className="mt-4 font-bold leading-[1.02]" style={{ fontFamily: "var(--f-un)" }}>
+              <h1 className="mt-4 font-bold leading-[1.02]" style={{ fontFamily: "var(--f-bn)" }}>
                 <span className="block text-[3.3rem] text-ink">{picked ? "চলুন," : "আবারও"}</span>
                 <span className="block text-[3.6rem] text-[#b5652a]">{picked ? "শুরু করি।" : "স্বাগতম।"}</span>
               </h1>

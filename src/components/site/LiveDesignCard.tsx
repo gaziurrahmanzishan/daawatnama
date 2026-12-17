@@ -17,6 +17,11 @@ export default function LiveDesignCard({ design, lang }: { design: Design; lang:
       >
         <span className="absolute inset-x-0 bottom-0 top-[18%] rounded-[30px]" style={{ background: `linear-gradient(180deg, ${design.colors.bg}00, ${design.colors.bg}cc 30%, ${design.colors.surface})` }} />
         <LivePhone design={design.id} poster={design.thumb ?? design.art} posterFilter={design.thumb ? undefined : design.artFilter} bg={design.colors.bg} label={item.name} />
+        {design.regularPrice ? (
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-sindoor px-2.5 py-1 text-[11px] font-bold text-paper shadow">
+            {bn ? `${num(Math.round((1 - design.price / design.regularPrice) * 100), lang)}% ছাড়` : `${Math.round((1 - design.price / design.regularPrice) * 100)}% off`}
+          </span>
+        ) : null}
         <span className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/80 px-3 py-1.5 text-[11px] text-paper opacity-0 backdrop-blur transition group-hover:opacity-100">
           {bn ? "বড় করে দেখুন ⤢" : "See it bigger ⤢"}
         </span>
@@ -26,7 +31,10 @@ export default function LiveDesignCard({ design, lang }: { design: Design; lang:
           <h3 className="truncate text-[15px] font-bold text-ink sm:text-base">{item.name}</h3>
           <p className="t-small line-clamp-1 text-xs">{t(design.tagline, lang)}</p>
         </div>
-        <p className="t-num shrink-0 text-base text-sindoor">{price}</p>
+        <p className="shrink-0 text-right leading-tight">
+          <span className="t-num block text-base text-sindoor">{price}</span>
+          {design.regularPrice ? <s className="t-num block text-xs text-ink-soft">৳{num(design.regularPrice, lang)}</s> : null}
+        </p>
       </div>
       <Link href={`/start?design=${design.id}`} className="btn btn-primary mx-1 mt-2 py-2 text-xs sm:text-sm">{bn ? "এটা দিয়ে বানান" : "Use this"}</Link>
     </div>

@@ -1,7 +1,5 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import Logo from "@/components/site/Logo";
 import { requireAdmin } from "@/lib/admin-guard";
 import { applyCatalog, liveCatalog, type CatalogSettings } from "@/lib/catalog";
 import { TIERS } from "@/designs/registry";
@@ -28,16 +26,8 @@ export default async function AdminShowcase({ searchParams }: PageProps<"/admin/
   const { visible, featured } = await liveCatalog();
 
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8">
-      <div className="flex items-center justify-between">
-        <Link href="/dashboard"><Logo /></Link>
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/admin/designs" className="text-ink-soft hover:text-sindoor">ডিজাইন ও দাম</Link>
-          <Link href="/admin" className="text-ink-soft hover:text-sindoor">← অ্যাডমিন</Link>
-        </div>
-      </div>
-
-      <h1 className="mt-8 text-3xl font-semibold">হোমপেজের লাইভ ডিজাইন</h1>
+    <main className="pb-10">
+      <h1 className="text-3xl font-bold">হোমপেজের লাইভ ডিজাইন</h1>
       <p className="mt-2 max-w-3xl text-ink-soft">
         হোমপেজের “আমাদের প্রোডাক্ট নিজে দেখুন” অংশে ফোনের ভেতরে যে ডিজাইনটা নিজে নিজে চলবে, সেটা এখান থেকে বাছুন। সেভ করলেই সাইটে বদলে যাবে।
       </p>

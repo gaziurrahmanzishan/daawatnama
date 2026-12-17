@@ -9,9 +9,9 @@
   --color-sindoor-dark: #9a2716;
   --color-leaf: #23533f;
   --color-turmeric: #e9a826;
-  --font-brand: var(--f-fraunces), var(--f-un), serif;
-  --font-sans: var(--f-un), system-ui, sans-serif;
-  --font-bn-display: var(--f-un), var(--f-un), serif;
+  --font-brand: var(--f-fraunces), var(--f-bn), serif;
+  --font-sans: var(--f-bn), system-ui, sans-serif;
+  --font-bn-display: var(--f-bn), var(--f-bn), serif;
 
   /* ---- Design tokens (ui-design-system: brand ramps, 8pt grid, type scale 1.25, shadows, motion) ---- */
   --color-sindoor-50: #fdf1ee;  --color-sindoor-100: #fadcd5; --color-sindoor-200: #f4b5a7;
@@ -179,8 +179,8 @@ body {
 body:has(.editor-bar) .wa-float { bottom: 5.5rem; }
 
 /* ================= Site typography (marketing + dashboard; invitations keep their own) =================
-   Bangla: UN Bangla only, bold for headings, roomy line-height, never letter-spaced.
-   English: Fraunces for display, UN Bangla's Latin for body.                                         */
+   Bangla: Ador Noirrit only, bold for headings, roomy line-height, never letter-spaced.
+   English: Fraunces for display, Ador Noirrit's Latin for body.                                         */
 @layer base {
   :where(p, li, dd) { text-wrap-style: pretty; }
   :where(h1, h2, h3):not(.invite *) { text-wrap-style: balance; }
@@ -189,24 +189,24 @@ body:has(.editor-bar) .wa-float { bottom: 5.5rem; }
 }
 
 @layer components {
-  .t-display { font-family: var(--f-un), serif; font-weight: 700; font-size: clamp(2.35rem, 5.2vw + .6rem, 4.4rem); line-height: 1.16; letter-spacing: -.005em; }
-  .t-h1      { font-family: var(--f-un), serif; font-weight: 700; font-size: clamp(2rem, 3.4vw + .8rem, 3.25rem); line-height: 1.2; }
-  .t-h2      { font-family: var(--f-un), serif; font-weight: 700; font-size: clamp(1.75rem, 2.6vw + .8rem, 2.6rem); line-height: 1.24; }
-  .t-h3      { font-family: var(--f-un), serif; font-weight: 700; font-size: 1.2rem; line-height: 1.4; }
+  .t-display { font-family: var(--f-bn), serif; font-weight: 700; font-size: clamp(2.35rem, 5.2vw + .6rem, 4.4rem); line-height: 1.16; letter-spacing: -.005em; }
+  .t-h1      { font-family: var(--f-bn), serif; font-weight: 700; font-size: clamp(2rem, 3.4vw + .8rem, 3.25rem); line-height: 1.2; }
+  .t-h2      { font-family: var(--f-bn), serif; font-weight: 700; font-size: clamp(1.75rem, 2.6vw + .8rem, 2.6rem); line-height: 1.24; }
+  .t-h3      { font-family: var(--f-bn), serif; font-weight: 700; font-size: 1.2rem; line-height: 1.4; }
   .t-lead    { font-size: clamp(1.05rem, .4vw + .95rem, 1.2rem); line-height: 1.75; color: var(--color-ink-soft); }
   .t-body    { font-size: 1rem; line-height: 1.75; color: var(--color-ink-soft); }
   .t-small   { font-size: .875rem; line-height: 1.6; color: var(--color-ink-soft); }
   .t-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .875rem; font-weight: 700; line-height: 1.3; color: var(--color-sindoor-600); }
   .t-eyebrow::before { content: ""; width: 1.75rem; height: 1.5px; border-radius: 2px; background: currentColor; opacity: .55; }
   .t-center .t-eyebrow::after, .t-eyebrow.centered::after { content: ""; width: 1.75rem; height: 1.5px; border-radius: 2px; background: currentColor; opacity: .55; }
-  .t-num     { font-family: var(--f-fraunces), var(--f-un), serif; font-weight: 600; font-variant-numeric: lining-nums; }
+  .t-num     { font-family: var(--f-fraunces), var(--f-bn), serif; font-weight: 600; font-variant-numeric: lining-nums; }
 
   html[lang="en"] .t-display { font-family: var(--f-fraunces), serif; font-weight: 600; line-height: 1.04; letter-spacing: -.025em; }
   html[lang="en"] .t-h1      { font-family: var(--f-fraunces), serif; font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
   html[lang="en"] .t-h2      { font-family: var(--f-fraunces), serif; font-weight: 600; line-height: 1.12; letter-spacing: -.015em; }
   html[lang="en"] .t-h3      { font-family: var(--f-fraunces), serif; font-weight: 600; letter-spacing: -.005em; }
   html[lang="en"] .t-eyebrow { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
-  html[lang="bn"] .t-num     { font-family: var(--f-un), serif; font-weight: 700; }
+  html[lang="bn"] .t-num     { font-family: var(--f-bn), serif; font-weight: 700; }
 
   .section-head { max-width: 44rem; }
   .section-head.t-center { margin-inline: auto; text-align: center; }
@@ -215,3 +215,26 @@ body:has(.editor-bar) .wa-float { bottom: 5.5rem; }
   .icon-tile { display: inline-flex; height: 3rem; width: 3rem; align-items: center; justify-content: center; border-radius: 1rem;
     background: linear-gradient(160deg, var(--color-sindoor-50), #fff); color: var(--color-sindoor-600); box-shadow: inset 0 0 0 1px var(--color-sindoor-100); }
 }
+
+/* ---- Admin studio: deep sindoor-to-ink rail with a faint woven jaal, raised stat cards. ---- */
+.admin-rail {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(194 54 31 / .38), transparent 60%),
+    radial-gradient(90% 50% at 100% 100%, rgb(233 168 38 / .14), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 2l12 12-12 12L2 14z' fill='none' stroke='%23fff' stroke-opacity='.045'/%3E%3Ccircle cx='14' cy='14' r='1.4' fill='%23e9a826' fill-opacity='.12'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #3a1410 0%, #221410 45%, #17120e 100%);
+}
+.admin .panel { border-radius: var(--radius-2xl); background: #fff; border: 1px solid rgb(29 27 22 / .07); box-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 12px 32px -18px rgb(60 30 15 / .28), 0 2px 6px -2px rgb(60 30 15 / .06); }
+.admin .stat { position: relative; overflow: hidden; border-radius: var(--radius-xl); background: linear-gradient(180deg, #fff, #fffaf2); border: 1px solid rgb(29 27 22 / .07); box-shadow: 0 10px 24px -16px rgb(60 30 15 / .3), 0 1px 2px rgb(60 30 15 / .05); transition: transform var(--duration-base) var(--ease-out-soft), box-shadow var(--duration-base) var(--ease-out-soft); }
+.admin .stat:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -18px rgb(60 30 15 / .38), 0 2px 4px rgb(60 30 15 / .06); }
+.admin .stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent, var(--color-sindoor-500)); }
+.admin .hero-card {
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgb(233 168 38 / .35), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 3l15 15-15 15L3 18z' fill='none' stroke='%23fff' stroke-opacity='.07'/%3E%3Cpath d='M18 12l6 6-6 6-6-6z' fill='%23fff' fill-opacity='.05'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #9a2716 0%, #c2361f 45%, #7a1f12 100%);
+  box-shadow: 0 24px 48px -24px rgb(154 39 22 / .75), inset 0 1px 0 rgb(255 255 255 / .18);
+}
+.admin table thead th { font-weight: 500; letter-spacing: .01em; }
+.admin tbody tr { transition: background-color var(--duration-fast); }
+.admin tbody tr:hover { background: #fdf8ef; }

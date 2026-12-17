@@ -17,7 +17,7 @@ export type Look = {
   events: "card" | "ticket" | "framed";
   /** Faint page pattern behind everything. */
   pattern: "none" | "jali" | "dots" | "waves" | "grain" | "stars" | "stripes" | "lattice" | "petals";
-  /** How names are set: script, caps (spaced capitals), serif (large serif). Bangla always uses UN Bangla. */
+  /** How names are set: script, caps (spaced capitals), serif (large serif). Bangla always uses Ador Noirrit. */
   names: "script" | "caps" | "serif";
   /** Corner style for panels. */
   radius: "round" | "soft" | "square";

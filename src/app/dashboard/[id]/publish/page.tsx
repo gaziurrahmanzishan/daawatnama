@@ -11,6 +11,8 @@ import { inviteTitle } from "@/lib/invite";
 import type { InvitationData } from "@/lib/types";
 import { bkashConfigured } from "@/lib/bkash";
 import { activeMethods, getPublicSettings, PROVIDERS } from "@/lib/settings";
+import { checkCoupon, cleanCoupon } from "@/lib/coupon";
+import { redirect } from "next/navigation";
 
 async function submitPayment(form: FormData) {
   "use server";
@@ -19,9 +21,13 @@ async function submitPayment(form: FormData) {
   const inv = String(form.get("inv"));
   const { data: row } = await sb.from("invitations").select("design,slug,data").eq("id", inv).single();
   if (!row) return;
+  const code = cleanCoupon(form.get("coupon"));
+  const coupon = code ? await checkCoupon(sb, code, inv) : null;
+  if (code && !coupon?.ok) redirect(`/dashboard/${inv}/publish?coupon=${encodeURIComponent(code)}`);
   const order = {
     invitation_id: inv,
-    amount: (await liveDesign(row.design)).price,
+    amount: coupon?.ok ? coupon.price : (await liveDesign(row.design)).price,
+    ...(coupon?.ok ? { coupon: coupon.code } : {}),
     method: String(form.get("method") || "bkash").slice(0, 20),
     trx_id: String(form.get("trx") || "").trim().slice(0, 40),
     sender: String(form.get("sender") || "").trim().slice(0, 20),
@@ -59,7 +65,7 @@ async function setStatus(form: FormData) {
 
 export default async function PublishPage({ params, searchParams }: PageProps<"/dashboard/[id]/publish">) {
   const { id } = await params;
-  const { pay } = await searchParams;
+  const { pay, coupon: couponIn } = await searchParams;
   const { sb } = await getUser();
   const lang = await siteLang();
   const bn = lang === "bn";
@@ -68,7 +74,11 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
     sb.from("orders").select("*").eq("invitation_id", id).order("created_at", { ascending: false }),
     sb.rpc("is_admin"),
   ]);
-  const design = await liveDesign(inv!.design);
+  const baseDesign = await liveDesign(inv!.design);
+  const couponCode = cleanCoupon(couponIn);
+  const coupon = couponCode && !inv!.paid ? await checkCoupon(sb, couponCode, id) : null;
+  // The price the customer pays now: the coupon price when a code works, else the design's (offer) price.
+  const design = coupon?.ok ? { ...baseDesign, price: coupon.price, regularPrice: baseDesign.regularPrice ?? coupon.full } : baseDesign;
   const h = await headers();
   const origin = process.env.NEXT_PUBLIC_SITE_URL || `https://${h.get("host")}`;
   const link = `${origin}/${inv!.slug}`;
@@ -103,7 +113,15 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
         ) : (
           <section className="card p-6">
             <h2 className="text-xl font-semibold">{bn ? "প্রকাশ করতে পেমেন্ট করুন" : "Pay to publish"}</h2>
-            <p className="mt-1 text-ink-soft">{t(design.name, lang)} · <b className="text-sindoor">৳{num(design.price, lang)}</b> {bn ? "(একবারই)" : "(one time)"}</p>
+            <p className="mt-1 text-ink-soft">{t(design.name, lang)} · {design.regularPrice && <s className="mr-1 text-sm">৳{num(design.regularPrice, lang)}</s>}<b className="text-sindoor">৳{num(design.price, lang)}</b> {bn ? "(একবারই)" : "(one time)"}{design.regularPrice && <span className="ml-2 rounded-full bg-turmeric/30 px-2 py-0.5 text-xs text-ink">{coupon?.ok ? (bn ? "কুপন" : "Coupon") : bn ? "অফার চলছে" : "Offer"}</span>}</p>
+            {!pending && (
+              <form method="get" className="mt-4 flex flex-wrap items-center gap-2">
+                <input name="coupon" defaultValue={couponCode} placeholder={bn ? "কুপন কোড থাকলে লিখুন" : "Coupon code"} className="min-w-0 flex-1 rounded-xl border border-ink/15 px-3 py-2.5 font-mono text-sm uppercase" />
+                <button className="btn btn-ghost px-5 py-2.5 text-sm">{bn ? "কুপন দিন" : "Apply"}</button>
+                {coupon?.ok && <p className="w-full text-sm text-leaf">✓ {bn ? `কুপন ${coupon.code} বসেছে, এখন দিতে হবে ৳${num(coupon.price, lang)}` : `Coupon ${coupon.code} applied, you now pay ৳${coupon.price}`} · <a href="?" className="underline">{bn ? "সরান" : "Remove"}</a></p>}
+                {couponCode && coupon && !coupon.ok && <p className="w-full text-sm text-red-600">{bn ? "এই কুপনটা কাজ করছে না। বানান ঠিক আছে কিনা, বা মেয়াদ শেষ কিনা দেখুন।" : "This coupon doesn't work. Check the spelling, or it may have expired."}</p>}
+              </form>
+            )}
             {pending ? (
               <div className="mt-5 rounded-2xl bg-turmeric/20 p-4 text-sm">
                 {bn ? `ধন্যবাদ! আপনার পেমেন্ট (TrxID: ${pending.trx_id}) মিলিয়ে দেখছি। সাধারণত ১-২ ঘণ্টার মধ্যেই দাওয়াত চালু হয়ে যায়, হলেই ইমেইলে জানিয়ে দেব।` : `Thank you! We're checking your payment (TrxID: ${pending.trx_id}). It usually goes live within 1-2 hours, and we'll email you when it does.`}
@@ -113,6 +131,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
                 {gateway && (
                   <form action="/api/bkash/create" method="post" className="mt-5">
                     <input type="hidden" name="inv" value={id} />
+                    {coupon?.ok && <input type="hidden" name="coupon" value={coupon.code} />}
                     <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#e2136e] py-3.5 font-semibold text-white shadow-md transition hover:brightness-110">
                       {bn ? `বিকাশ দিয়ে পে করুন · ৳${num(design.price, lang)}` : `Pay with bKash · ৳${design.price}`}
                     </button>
@@ -137,6 +156,7 @@ export default async function PublishPage({ params, searchParams }: PageProps<"/
                     </ol>
                     <form action={submitPayment} className="mt-4 grid gap-3 sm:grid-cols-2">
                       <input type="hidden" name="inv" value={id} />
+                      {coupon?.ok && <input type="hidden" name="coupon" value={coupon.code} />}
                       <select name="method" className="rounded-xl border border-ink/15 px-3 py-2.5 text-sm">
                         {[...new Set(methods.map((m) => m.provider))].map((p) => <option key={p} value={p}>{PROVIDERS[p].name}</option>)}
                       </select>
