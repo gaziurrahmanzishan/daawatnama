@@ -288,7 +288,7 @@ const BASE_DESIGNS: Design[] = [
       bnDisplay: "var(--f-tiro)", bnBody: "var(--f-bn)",
     },
     defaultOpening: "loom",
-    art: "/art/taant/cloth-black.svg",
+    art: "/art/taant/panel-black.svg",
     layers: {
       fabric: "/art/taant/cloth-black.svg",
       border: "/art/taant/paar-black.svg",

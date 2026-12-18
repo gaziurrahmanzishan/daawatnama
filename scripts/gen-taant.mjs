@@ -54,9 +54,44 @@ function border(name, ground, edge, pal) {
   writeFileSync(new URL(name, OUT), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`);
 }
 
+/** The centre medallion of the loom opening, as a stepped diamond (matches MOTIFS.medallion). */
+function medallion(n) {
+  const rows = [];
+  for (let y = -n; y <= n; y++) {
+    let row = "";
+    for (let x = -n; x <= n; x++) {
+      const d = Math.abs(x) + Math.abs(y), axis = x === 0 || y === 0;
+      let ch = ".";
+      if (d === 0) ch = "w";
+      else if (d <= 2) ch = "r";
+      else if (d === 3 || d === 5 || d === 8) ch = "g";
+      else if (d === 6 && (x + y) % 2 === 0) ch = "r";
+      else if (d === 9 && axis) ch = "g";
+      else if (d === 10 && (axis || Math.abs(x) === Math.abs(y))) ch = "g";
+      else if (d === 7 && x % 3 === 0) ch = "w";
+      row += ch;
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+/** Hero picture until a photo is added: a woven panel with the medallion, kalkas and border teeth. */
+function panel(name, ground, thread, pal) {
+  const W = 600, H = 800, px = 14;
+  const M = medallion(10), mw = M[0].length * px;
+  let s = `<rect width="${W}" height="${H}" fill="${ground}"/>` + threads(W, H, thread, 4);
+  s += grid(M, pal, px, (W - mw) / 2, (H - mw) / 2 - 40);
+  for (const [x, y] of [[60, 70], [W - 60 - 9 * 6, 70], [60, H - 70 - 13 * 6], [W - 60 - 9 * 6, H - 70 - 13 * 6]]) s += grid(KALKA, pal, 6, x, y, 0.85);
+  for (let i = 0; i < 12; i++) s += grid(BUTI, pal, 4, 20 + i * 48, 18, 0.9) + grid(BUTI, pal, 4, 20 + i * 48, H - 54, 0.9);
+  writeFileSync(new URL(name, OUT), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`);
+}
+
 const DARK = { g: "#d4a94e", r: "#c23a3a", w: "#efe4cf" };
 const LIGHT = { g: "#b8892f", r: "#9c2430", w: "#2a1d16" };
 cloth("cloth-black.svg", "#14100e", "#ffffff0a", DARK);
 cloth("cloth-ivory.svg", "#f4eddf", "#6b4a2a0d", { ...LIGHT, w: "#9c2430" });
 border("paar-black.svg", "#14100e", "#efe4cf", DARK);
+panel("panel-black.svg", "#14100e", "#ffffff0c", DARK);
+panel("panel-ivory.svg", "#f4eddf", "#6b4a2a10", { ...LIGHT, w: "#f4eddf" });
 console.log("wrote public/art/taant/");
