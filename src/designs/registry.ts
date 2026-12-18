@@ -289,10 +289,10 @@ const BASE_DESIGNS: Design[] = [
     },
     defaultOpening: "loom",
     art: "/art/taant/panel-black.svg",
-    // Photos: Gaziur's generated loom, shuttle, border and weavers' hands. The black cloth is drawn in code.
+    // Photos: Gaziur's generated loom, shuttle, black cloth, border and weavers' hands.
     layers: {
       loom: "/art/taant/loom.webp", shuttle: "/art/taant/shuttle.webp", hero: "/art/taant/loom.webp",
-      fabric: "/art/taant/cloth-black.svg",
+      fabric: "/art/taant/cloth-black.webp",
       border: "/art/taant/paar.webp",
       closing: "/art/taant/hands.webp",
     },
