@@ -20,7 +20,10 @@ export const EXTRA_DESIGNS: Design[] = [
     fonts: { script: "var(--f-cormorant)", display: "var(--f-cormorant)", body: "var(--f-cormorant)", bnDisplay: "var(--f-tiro)", bnBody: "var(--f-bn)" },
     defaultOpening: "loom",
     art: "/art/taant/panel-ivory.svg",
-    layers: { fabric: "/art/taant/cloth-ivory.svg", border: "/art/taant/paar-black.svg" },
+    layers: {
+      loom: "/art/taant/loom.webp", shuttle: "/art/taant/shuttle.webp", hero: "/art/taant/hands.webp",
+      fabric: "/art/taant/cloth-ivory.webp", border: "/art/taant/paar.webp", closing: "/art/taant/loom.webp",
+    },
   },
   {
     id: "rajmahal", family: "jamdani",
