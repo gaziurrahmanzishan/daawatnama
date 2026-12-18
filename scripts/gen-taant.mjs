@@ -23,14 +23,15 @@ const threads = (w, h, color, step = 3) => {
 };
 
 function cloth(name, ground, thread, pal) {
-  const W = 160, H = 160;
+  // Kept quiet on purpose: small, soft motifs far apart, so text on top always reads.
+  const W = 240, H = 240;
   const body = [
     `<rect width="${W}" height="${H}" fill="${ground}"/>`,
     threads(W, H, thread),
-    grid(BUTI, pal, 3, 26, 26),
-    grid(BUTI, pal, 3, 106, 106),
-    grid(TARA, pal, 2, 111, 31, 0.8),
-    grid(TARA, pal, 2, 31, 111, 0.8),
+    grid(BUTI, pal, 2, 51, 51, 0.45),
+    grid(BUTI, pal, 2, 171, 171, 0.45),
+    grid(TARA, pal, 1.4, 173.7, 53.7, 0.3),
+    grid(TARA, pal, 1.4, 53.7, 173.7, 0.3),
   ].join("");
   writeFileSync(new URL(name, OUT), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`);
 }

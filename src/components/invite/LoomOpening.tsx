@@ -119,14 +119,13 @@ export default function LoomOpening({ design, lang, title, subtitle, guestName, 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: textAt + 0.5, duration: 0.8 }}>
             {subtitle}
           </motion.p>
+          {!open && (
+            <motion.p className="pointer-events-none mt-10 text-sm tracking-[0.3em]" style={{ color: "#cdbb9c" }}
+              initial={{ opacity: 0 }} animate={{ opacity: [0.35, 1, 0.35] }} transition={{ delay: textAt + 0.8, duration: 2, repeat: Infinity }}>
+              {t(UI.tapToOpen, lang)}
+            </motion.p>
+          )}
         </div>
-
-        {!open && (
-          <motion.p className="pointer-events-none absolute inset-x-0 bottom-12 text-center text-sm tracking-[0.3em]" style={{ color: "#cdbb9c" }}
-            initial={{ opacity: 0 }} animate={{ opacity: [0.35, 1, 0.35] }} transition={{ delay: textAt + 0.8, duration: 2, repeat: Infinity }}>
-            {t(UI.tapToOpen, lang)}
-          </motion.p>
-        )}
       </motion.div>
 
       {/* the roller the cloth winds onto */}
