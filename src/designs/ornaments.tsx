@@ -1,5 +1,6 @@
 /* Hand-drawn SVG ornaments, one family per design. All original artwork. */
 import type { Design } from "./registry";
+import { MOTIFS, paletteFor, size as gridSize, Teeth, ThreadLine, Weave } from "./weave";
 
 type P = { design: Design; className?: string };
 
@@ -58,6 +59,20 @@ export function Divider({ design, className }: P) {
   const cls = `mx-auto block h-10 w-64 ${className ?? ""}`;
   if (design.layers?.divider) return <img src={design.layers.divider} alt="" aria-hidden className={`${cls} object-contain`} />;
   switch (design.family ?? design.id) {
+    case "taant": {
+      // A woven kalka between two butis, joined by a running thread.
+      const pal = paletteFor(design.colors, design.dark);
+      const k = gridSize(MOTIFS.kalka, 2.6), b = gridSize(MOTIFS.buti, 2);
+      return (
+        <svg viewBox="0 0 260 40" className={cls} aria-hidden>
+          <ThreadLine x1={10} x2={80} y={19} px={2} color={pal.g} />
+          <ThreadLine x1={182} x2={252} y={19} px={2} color={pal.g} />
+          <Weave grid={MOTIFS.buti} pal={pal} px={2} x={92} y={20 - b.h / 2} />
+          <Weave grid={MOTIFS.kalka} pal={pal} px={2.6} x={130 - k.w / 2} y={20 - k.h / 2} />
+          <Weave grid={MOTIFS.buti} pal={pal} px={2} x={168 - b.w} y={20 - b.h / 2} />
+        </svg>
+      );
+    }
     case "nakshi":
       return (
         <svg viewBox="0 0 260 40" className={cls} aria-hidden>
@@ -205,6 +220,19 @@ export function HeroFrame({ design }: { design: Design }) {
   const { accent, accent2, ink } = design.colors;
   const svgCls = "pointer-events-none absolute inset-0 h-full w-full";
   switch (design.family ?? design.id) {
+    case "taant": {
+      // The sari's border (paar) woven across the top and bottom of the hero.
+      const pal = paletteFor(design.colors, design.dark);
+      const band = (flip: boolean) => (
+        <svg viewBox="0 0 400 34" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none absolute inset-x-0 h-9 w-full ${flip ? "bottom-0 -scale-y-100" : "top-0"}`} aria-hidden>
+          <rect width="400" height="34" fill={design.colors.bg} />
+          <rect y="2" width="400" height="2" fill={pal.w} opacity="0.7" />
+          {Array.from({ length: 17 }, (_, i) => <Weave key={i} grid={MOTIFS.buti} pal={pal} px={1.8} x={4 + i * 24} y={7} />)}
+          <Teeth width={400} px={2} y={24} color={pal.g} down />
+        </svg>
+      );
+      return <>{band(false)}{band(true)}</>;
+    }
     case "nakshi":
       return (
         <svg viewBox="0 0 400 560" preserveAspectRatio="none" className={svgCls} aria-hidden>

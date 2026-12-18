@@ -10,6 +10,19 @@ import type { Design } from "./registry";
  */
 export const EXTRA_DESIGNS: Design[] = [
   {
+    // The light version of the তাঁতঘর Jamdani: ivory muslin ground with a black woven border.
+    id: "sadajamdani", family: "taant",
+    name: { bn: "সাদা জামদানি", en: "Ivory Jamdani" },
+    tagline: { bn: "সাদা মসলিনে কালো পাড়, সোনালি জরি", en: "Ivory muslin, a black border, gold zari" },
+    occasions: ["wedding", "walima", "engagement", "anniversary"],
+    tier: "vip", price: 2190, dark: false,
+    colors: { bg: "#f4eddf", surface: "#fbf7ee", ink: "#2a1d16", muted: "#7a6552", accent: "#8f1d26", accent2: "#b8892f", line: "#b8892f55" },
+    fonts: { script: "var(--f-cormorant)", display: "var(--f-cormorant)", body: "var(--f-cormorant)", bnDisplay: "var(--f-tiro)", bnBody: "var(--f-bn)" },
+    defaultOpening: "loom",
+    art: "/art/taant/cloth-ivory.svg",
+    layers: { fabric: "/art/taant/cloth-ivory.svg", border: "/art/taant/paar-black.svg" },
+  },
+  {
     id: "rajmahal", family: "jamdani",
     name: { bn: "রাজমহল", en: "Rajmahal" },
     tagline: { bn: "মুঘল প্রাসাদের খিলানে রাজকীয় দাওয়াত", en: "A Mughal palace welcome" },
