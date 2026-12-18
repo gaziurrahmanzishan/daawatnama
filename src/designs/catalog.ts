@@ -22,7 +22,7 @@ export const EXTRA_DESIGNS: Design[] = [
     art: "/art/taant/panel-ivory.svg",
     layers: {
       loom: "/art/taant/loom.webp", shuttle: "/art/taant/shuttle.webp", hero: "/art/taant/hands.webp",
-      fabric: "/art/taant/cloth-ivory.webp", border: "/art/taant/paar.webp", closing: "/art/taant/loom.webp",
+      fabric: "/art/taant/cloth-ivory.webp", border: "/art/taant/paar-black.svg", venue: "/art/taant/paar-band.webp", closing: "/art/taant/loom.webp",
     },
   },
   {

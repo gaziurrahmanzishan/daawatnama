@@ -293,7 +293,8 @@ const BASE_DESIGNS: Design[] = [
     layers: {
       loom: "/art/taant/loom.webp", shuttle: "/art/taant/shuttle.webp", hero: "/art/taant/loom.webp",
       fabric: "/art/taant/cloth-black.webp",
-      border: "/art/taant/paar.webp",
+      // At the page edges a code-drawn border stays crisp; the woven border photo heads each event card.
+      border: "/art/taant/paar-black.svg", venue: "/art/taant/paar-band.webp",
       closing: "/art/taant/hands.webp",
     },
   },
