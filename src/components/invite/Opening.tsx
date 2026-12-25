@@ -11,6 +11,7 @@ import Opening3D, { type Opening3DProps } from "./Openings3D";
 import VideoOpening from "./VideoOpening";
 import PaperEnvelope from "./PaperEnvelope";
 import GateOpening from "./GateOpening";
+import LoomOpening from "./LoomOpening";
 
 
 type Props = {
@@ -40,6 +41,9 @@ export default function Opening(props: Props) {
       const fallbackKind = design.defaultOpening === "video" ? "royal" : design.defaultOpening;
       if (!design.video) return render(fallbackKind);
       return <VideoOpening design={design} lang={props.lang} src={design.video} poster={design.videoPoster} loopEnd={design.videoLoop} monogram={props.monogram} title={props.title} subtitle={props.subtitle} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} fallback={render(fallbackKind)} />;
+    }
+    if (kind === "loom") {
+      return <LoomOpening design={design} lang={props.lang} title={props.title} subtitle={props.subtitle} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} />;
     }
     if (kind === "royal" && G?.gate) {
       return <GateOpening design={design} lang={props.lang} gate={G.gate} stage={G.stage} guestName={props.guestName} onOpen={props.onOpen} onDone={finish} />;

@@ -1,6 +1,7 @@
 /** Opening animations a guest sees before the invitation. Shared by server and client code. */
 export const OPENINGS: { id: string; name: { bn: string; en: string } }[] = [
   { id: "video", name: { bn: "সিনেমাটিক ভিডিও", en: "Cinematic video" } },
+  { id: "loom", name: { bn: "তাঁতে বোনা", en: "Woven on the loom" } },
   { id: "royal", name: { bn: "রাজকীয় বাক্স (3D)", en: "Royal box (3D)" } },
   { id: "garland", name: { bn: "গাঁদার মালা (3D)", en: "Marigold curtain (3D)" } },
   { id: "bloom", name: { bn: "শাপলা ফোটা (3D)", en: "Lily bloom (3D)" } },

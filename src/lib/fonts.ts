@@ -8,6 +8,7 @@ import {
   Italiana,
   Pinyon_Script,
   Amiri,
+  Tiro_Bangla,
 } from "next/font/google";
 import localFont from "next/font/local";
 
@@ -19,6 +20,9 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--f-playfair"
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--f-poppins", display: "swap", preload: false });
 const italiana = Italiana({ subsets: ["latin"], weight: "400", variable: "--f-italiana", display: "swap", preload: false });
 const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f-pinyon", display: "swap", preload: false });
+
+// Tiro Bangla: a calm, bookish Bangla serif for headings in the Jamdani (তাঁতঘর) theme.
+const tiroBangla = Tiro_Bangla({ subsets: ["bengali", "latin"], weight: "400", style: ["normal", "italic"], variable: "--f-tiro", display: "swap", preload: false });
 
 const amiri = Amiri({ subsets: ["arabic"], weight: "400", variable: "--f-amiri", display: "swap", preload: false });
 
@@ -44,7 +48,7 @@ const adorNoirrit = localFont({
 
 export const fontVariables = [
   adorNoirrit,   fraunces, cormorant, marcellus,
-  greatVibes, playfair, poppins, italiana, pinyon, amiri,
+  greatVibes, playfair, poppins, italiana, pinyon, amiri, tiroBangla,
 ]
   .map((f) => f.variable)
   .join(" ");

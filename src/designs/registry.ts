@@ -91,6 +91,8 @@ export type Design = {
     coupleStage?: string;
     /** Image-built wedding gate opening (see GateOpening); used instead of the royal box. */
     gate?: import("@/components/invite/GateOpening").GateLayers;
+    /** Weaver's workshop photo behind the "loom" opening, and the shuttle that runs across it. */
+    loom?: string; shuttle?: string;
     /** Keep a few petals falling the whole time instead of one shower. */
     petalLoop?: boolean;
   };
@@ -267,40 +269,33 @@ const BASE_DESIGNS: Design[] = [
     },
   },
   {
+    // তাঁতঘর: the invitation is woven on a Jamdani loom (black ground, gold zari, red). Motifs are drawn
+    // in code (src/designs/weave.tsx) as stepped thread-grids, the way jamdani weavers add them by hand.
     id: "jamdani",
+    family: "taant",
     name: { bn: "জামদানি", en: "Jamdani" },
-    tagline: { bn: "সোনালি জরির রাজকীয় আমন্ত্রণ", en: "A royal weave of gold" },
+    tagline: { bn: "তাঁতে বোনা দাওয়াত, সুতোয় সুতোয় ভালোবাসা", en: "An invitation woven thread by thread" },
     occasions: ["wedding", "walima", "engagement"],
     tier: "vip",
     price: TIER_PRICE.vip,
-    dark: false,
+    dark: true,
     colors: {
-      bg: "#fbf8f1", surface: "#fffdf8", ink: "#3b1a14", muted: "#86624c",
-      accent: "#9e1b2c", accent2: "#c9a043", line: "#c9a04366",
+      bg: "#14100e", surface: "#1f1814", ink: "#efe4cf", muted: "#b8a68b",
+      accent: "#d4a94e", accent2: "#c23a3a", line: "#d4a94e40",
     },
     fonts: {
-      script: "var(--f-pinyon)", display: "var(--f-marcellus)", body: "var(--f-cormorant)",
-      bnDisplay: "var(--f-bn)", bnBody: "var(--f-bn)",
+      script: "var(--f-cormorant)", display: "var(--f-cormorant)", body: "var(--f-cormorant)",
+      bnDisplay: "var(--f-tiro)", bnBody: "var(--f-bn)",
     },
-    defaultOpening: "royal",
-    art: "/art/jamdani.webp",
-    skin: { heading: "satin", button: "silk", storyCards: true },
+    defaultOpening: "loom",
+    art: "/art/taant/panel-black.svg",
+    // Photos: Gaziur's generated loom, shuttle, black cloth, border and weavers' hands.
     layers: {
-      cover: "/art/jamdani/envelope.webp", coverAspect: 941 / 1672,
-      stage: "/art/jamdani/corridor.webp", hero: "/art/jamdani/hero-stage.webp",
-      card: "/art/jamdani/card-gold.webp", curtain: "/art/jamdani/curtain-white.webp",
-      border: "/art/jamdani/border-paisley.webp", rope: "/art/jamdani/rope.webp", bead: "/art/jamdani/bead.webp",
-      doves: { up: "/art/jamdani/dove2-up.webp", down: "/art/jamdani/dove2-down.webp" },
-      fabric: "/art/jamdani/fabric-motif.webp",
-      closing: "/art/jamdani/closing.webp", venue: "/art/jamdani/venue-gate.webp", drape: "/art/jamdani/drape.webp",
-      divider: "/art/jamdani/divider.webp", corner: "/art/jamdani/corner.webp", wreath: "/art/jamdani/wreath.webp", medallion: "/art/jamdani/medallion.webp",
-      outfits: { women: "/art/jamdani/outfit-women.webp", men: "/art/jamdani/outfit-men.webp" },
-      props: { rsvp: "/art/jamdani/letterbox.webp", wishes: "/art/jamdani/giftbox.webp", contacts: "/art/jamdani/paanbox.webp" },
-      icons: {
-        rings: "/art/jamdani/icons/rings.webp", dinner: "/art/jamdani/icons/plate.webp", camera: "/art/jamdani/icons/camera.webp",
-        music: "/art/jamdani/icons/shehnai.webp", car: "/art/jamdani/icons/car.webp", mosque: "/art/jamdani/icons/moon.webp", star: "/art/jamdani/icons/moon.webp",
-      },
-      petals: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `/art/jamdani/petals/petal${i}.webp`),
+      loom: "/art/taant/loom.webp", shuttle: "/art/taant/shuttle.webp", hero: "/art/taant/loom.webp",
+      fabric: "/art/taant/cloth-black.webp",
+      // At the page edges a code-drawn border stays crisp; the woven border photo heads each event card.
+      border: "/art/taant/paar-black.svg", venue: "/art/taant/paar-band.webp",
+      closing: "/art/taant/hands.webp",
     },
   },
   {
